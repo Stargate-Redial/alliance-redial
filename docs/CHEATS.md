@@ -19,6 +19,7 @@ See also the [player guide](GUIDE.md) and the [known issues](KNOWN_ISSUES.md).
 |---|---|
 | US QWERTY | `` ` `` / `~`, left of `1` |
 | French AZERTY | `²` (left of `1`) or `ù` (right of `M`) |
+| German QWERTZ | `ö` (right of `L`) |
 
 On other layouts it is the key Windows calls `VK_OEM_3` (the `` ` `` key of a US keyboard). To use another key,
 close the game and add a line such as `F8=ConsoleToggle` under `[Engine.Input]` in
@@ -147,6 +148,7 @@ Voir aussi le [guide du joueur](GUIDE.md#français) et les [problèmes connus](K
 |---|---|
 | AZERTY français | `²` (à gauche de `1`) ou `ù` (à droite de `M`) |
 | QWERTY américain | `` ` `` / `~`, à gauche de `1` |
+| QWERTZ allemand | `ö` (à droite de `L`) |
 
 Sur les autres dispositions, c'est la touche que Windows appelle `VK_OEM_3` (la touche `` ` `` d'un clavier
 américain). Pour utiliser une autre touche, fermez le jeu et ajoutez une ligne comme `F8=ConsoleToggle` sous

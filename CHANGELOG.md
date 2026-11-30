@@ -73,7 +73,8 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - M07C: skipping the intro cutscene early no longer opens the puzzle wall by itself.
 - Editor icons (music, objective and vehicle-sound markers) are hidden in the game world.
 - The 2005 Mission Info page opens by itself the first time you arrive in a mission.
-- Shell casings fly out of the Tau'ri guns (P90, pistol, shotgun), as in 2005.
+- Mission Info: with no objective to show, the page shows only the BRIEFING tab; with neither objective nor briefing it does not open by itself.
+- Shell casings fly out of the Tau'ri guns (P90, pistol, shotgun), as in 2005 (the P90's now drop downward, see the additions).
 - Hummvee wheels turn and sit on the ground on scripted rides.
 - Killed characters always end up lying down; none stays frozen standing on a ledge.
 - **Crouching characters crouch on their legs too.** A character crouching in place (the player seen by others
@@ -108,6 +109,24 @@ Each entry says why it exists. No game data is in this repository; all fixes are
   you reach the artifact, but the level only listened for it after Carter and Teal'c's lines: a C4 planted earlier
   went unheard and the level never ended. The level now remembers that the C4 was planted (and went off), with the
   2005 designers' own setting for such waits.
+- **M13B: running ahead of Jacob no longer blocks the Tok'ra hangar.** At the start Jacob walks to his first post and
+  waits there until you come within a few steps of him. A player who ran past him (to the bridge guards and on to the
+  far end of the hangar) was waited for at that post for good: no ring reinforcements, no Tel'tak scene, no way on. A
+  Tok'ra guide (Jacob here, the guard at the start of M13A) who has waited 20 seconds in vain at a post his script
+  walked him to now comes to fetch you, as the 2005 guides already did at their other waits, then walks back to his
+  post: follow him. Three more ways to get stuck there
+  are fixed. Jacob, shoved off his path during the fight on the Tel'tak platform, found no route for his next move and
+  his script stopped for good (no end scene, no way on to M13C): a guide with no route now first walks to the nearest
+  path point in sight. Loading the mission's checkpoint (Retry, Continue, Load Game) left the opening script waiting
+  for the level start, so the ring guards never came: the level-start checkpoints of M13B and M13C now load like a
+  level start, and so do those of M19B, M19C and M19D (made as you arrive; loaded after a death, they left out the
+  Jaffa waves that M19B's way on waits for). The same went for the "Level start" save written when you arrive from the previous map, in every
+  mission: Retry or Continue from it left the opening scripts waiting (in M13C you stayed frozen, with no intro and
+  Jacob idle); it now starts the level again as on that arrival, with the health and inventory you arrived with (in
+  M13C the intro talk and Jacob's lead start again). And quick saves now also keep the level's events
+  that have already happened (here the bridge guards' and the ring guards' deaths), so a quick load no longer makes
+  the level's scripts wait for them again; a quick save made with an earlier version can still stop there: load the
+  mission's checkpoint instead.
 - **M13C: killing the last Jaffa captain before Jacob gets there no longer blocks the end.** Jacob is meant to
   remember that the captain is already dead, but the game only kept the last 64 events and the level's constant
   tremors used them up within minutes: Jacob then waited for good and the final scene never started. The game now
@@ -219,6 +238,25 @@ Each entry says why it exists. No game data is in this repository; all fixes are
   stone blocks): the 2005 meshes have no simple physics shapes, so ragdolls sank through them standing upright.
   Static meshes that the maps leave blocking now use their triangles for physics; as a side effect, physics vehicles
   also collide with them.
+- **Bodies are thrown by the hit that kills them, as in 2005.** When a character dies, the 2005 game pushes the
+  body along the killing hit as it goes limp: in the 2005 playthrough videos a staff blast throws a Jaffa back and
+  over and a P90 burst flings one about a metre. In the port's engine that push had no effect, so every body dropped
+  straight down whatever killed it. The push now goes through UT2004's own way of starting a ragdoll: along the
+  hit (a grenade pushes away from the blast), harder for heavier hits, turning the body about the point hit. Its
+  strength is tuned on the 2005 videos and capped (a grenade throws a body a few metres), because the 2005 values
+  do not carry over to UT2004's physics. Online, every player's PC throws the body the same way from the same hit.
+- **Shooting a body moves it again, as in 2005.** The 2005 game pushes a dead body along every hit it takes; in the
+  port's engine that push had no effect, so bodies lay still under fire. The push now goes through UT2004's ragdoll
+  velocity: a burst drags a body along, a staff blast shoves it, a grenade nearby pushes it away. Its strength is
+  tuned on the same scale as the killing hit and capped, so automatic fire never sends a body flying. Online, a hit
+  moves the body on the PC that handles it, so other players may not see the same push.
+- **A Hand of Light kill lifts the body again, as in 2005.** A character that dies burning under Daniel's Hand of
+  Light is pulled up by the head for two seconds before it vanishes. In the port the pull had no effect and the
+  glowing body, its collision off, sank through the ground. It now rises by most of its own height and drifts away
+  from the viewer before it vanishes; the strength is tuned, the 2005 values do not carry over. Online, only the
+  host of a listen server sees it; other players see a plain death, as in the 2005 code.
+- **Dead bodies no longer creep down gentle slopes.** Ragdoll friction is raised from the 2005 value (0.4) to 0.8:
+  on gentle ground a body now stops where it falls, and it still slides or rolls down steep slopes.
 - **Characters no longer sink into some static-mesh floors.** A few collision models of the 2005 meshes are not
   solid under the floor their mesh shows, so characters stood or walked in it up to the waist: the grated walkway
   where the squad starts M20A, ground pieces of the M02A/M02B jungle and of the M13D caves, the M02B bridge, a log
@@ -339,10 +377,12 @@ Each entry says why it exists. No game data is in this repository; all fixes are
   model). The game's own C4 pickup model is now held instead, and it is gone from the hand once the last charge is placed.
 - Level changes no longer crash the game at random (reported on GitHub): after a dialogue the game could free a script object that the map-change cleanup still read, which crashed the game when you left a level or loaded a checkpoint (seen going from M02D to M04A). 56 of the 73 maps have such dialogues.
 - Mission 10: Anubis's mothership is no longer cut off in the sky (UT2004's far view limit sliced it; the maps now carry a distant copy of it), the staff cannon no longer shows Teal'c's head in first person, and the cannon's aim no longer rolls over a full turn.
+- **Mission 10: the staff cannon shoots down the Al'kesh again.** Aimed high, the cannon fired its bolts backwards: they burst at Teal'c's feet (a charged shot could kill him) and never reached the Al'kesh, so it could not be destroyed. A shot goes to the point under the crosshair, found along a line from the camera; looking up, the cannon's camera drops behind the barrels and that line struck Teal'c himself, seated at the controls (Perception's engine left the gunner out of it). The line now starts level with the barrels: the bolts fly where the cannon points, five hits bring the Al'kesh down and the depot fight goes on. The same applies to every gun the player mans (cannons, turrets, gun seats).
 - The 2005 Mission Info page: long objectives wrap instead of running off the page, the page that opens by itself at the start of a mission shows a Continue prompt (Enter, Use, Esc, a click or A on the controller), it opens once you have control, and the Briefing tab is hidden when it is empty.
 - The Stargate's chevrons light up one at a time as the gate is dialled, in series order (first lock upper right, the top one last), with a glow on the chevron and its lamp, on every gate (also the one behind the main menu). The glow texture is built on your PC at install time from your own copy of the game; nothing from the game is shipped.
 - Online: fixes "This server runs a different Stargate Redial version" when joining the official servers after updating to 0.1.5. The game's packages are now compiled with a fixed configuration, so every install matches the servers whatever your UT2004 settings. Update and you can play online again; the official servers move to v0.1.6.
-- **No more crash when a mission part ends after a fight (reported going from M02A to M02B).** The
+
+- **No more crash when a mission part ends after a fight (reported going from M02A to M02B).** The
   squad's and enemies' spoken messages kept references to characters the game had already destroyed; when the next map
   loaded, UT2004's memory clean-up followed them into freed memory and the game closed. These references are now
   released at every map change (single player; online games are not affected).
@@ -362,9 +402,42 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - **The tutorial's rotating red alarm beacons turn again (restored).** The three red beacons of the final alarm in
   M00 sat still because UT2004 does not turn an object that rides a moving lift; the red beam now sweeps walls, doors
   and characters as in 2005.
+- Cutscenes: with bloom on, the black letterbox bars stay black (the glow of gates, chevrons and fires spread over them).
+- Checkpoints show "Checkpoint Saved <place>", the 2005 text (was "Checkpoint reached: <place>").
+- Staff weapon, first person: while it charges, its crackling arcs show around the staff's head, as in the 2005 PC footage, and the staff hides the parts behind it (only a glint showed in the gap). Third person is unchanged.
+- **Mission 16 map leftovers.** In M16C, a Death Glider model left over from a cut fly-past no longer hangs
+  motionless in the sky above the valley, and nine groups of pines that stood partly in the air on the
+  hillsides are lowered so their trunks reach the ground (a few groups on the steepest slopes still stand
+  partly above it: lowering them further would sink their uphill trees). In M16E, a box left high above
+  the camp tent by an editor brush that was deleted without rebuilding the map is no longer drawn.
+- **Online: no more crash when the server changes map.** At the end of a match a player's game could close on
+  the loading screen of the next map (the player then dropped out of the server). On a client the menus and HUD of
+  the level being left were never released, so they kept that level and characters already destroyed in memory,
+  and UT2004's memory clean-up followed them into freed memory. They are now released whenever a client or a
+  listen-server host leaves a level, as single player already did. Servers and players both need this version.
+- **Online: no more crash when a Zat pulse is on a character at the moment it dies.** On a player's PC the pulse
+  touched the body again while its ragdoll was being set up, and the Zat's disintegration of a fallen body removed
+  it halfway through ("Assertion failed: ragIx != INDEX_NONE" or "!actor->bDeleteMe"). That touch is now ignored
+  during the setup; a later Zat hit still makes the body disappear, as in 2005.
 
 ## Additions for PC playability and modern standards
 
+- **Grass on the Mission 02 jungle maps.** The Xbox build has none there, the PC version's playthrough shows knee-high grass
+  on the grassy ground of M02A to M02D. Grass clumps (the game's own M02_deco_grass_03_clamp mesh) now grow where the grass ground layers are
+  painted and fade out with distance. They reach about 45 metres and fade out softly over the last 25 (they
+  stopped at 25 metres before); further costs too much frame rate (the engine draws every clump).
+- **Lamp beams and transport rings as in the PC version's playthrough.** The 63 Jaffa lamp posts of M02A to
+  M02D send up their pale light beam (drawn unlit, at four times the texture's opacity; it did not show before).
+  The transport rings are matte dark metal instead of bright chrome, with no reflection layer, as in the PC
+  playthrough. Built on your PC from your own copy of the game.
+- **Haaken energy shield as in the PC version's playthrough.** Both of the shield's materials are missing from
+  the 2005 data, so the Xbox build drew six grey rods and no blades. The fan of 24 blades now glows white-violet
+  and see-through on both sides (the game's own `GEN_shockwave` texture, drawn additively) and the six spines
+  are black, close to the PC footage. Same for every Haaken shield, the player's included.
+- **Mission 07 B: the palace tower stays in view on the way to the palace.** The 2005 map tells the yard south of
+  the West Gate checkpoint not to draw the part of the city the tower is seen through, so the 300-metre tower
+  vanished about 176 m from the palace objective and popped back in a few steps further on. That yard now draws it.
+  Frame rate unchanged in the measured views.
 - **Online, other players now visibly react to hits** (purely visual): in 2005 the hit reactions (the flinch when
   shot) played on the server only, so a network client saw the other characters stay upright. The server now tells the other
   machines about each hit and they play the same 2005 animations (at most one flinch every 0.3 s, so a burst of
@@ -388,6 +461,22 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - **PC key names in prompts and hints** ("Press [E]" instead of Xbox buttons), following the player's bindings.
 - **Keyboard and mouse controls**: rebindable actions, QWERTY/AZERTY presets chosen from the Windows keyboard layout,
   a Sprint key (Shift) in addition to the original double-tap.
+- **QWERTZ keyboard preset** (German, Austrian, Swiss and most Central European keyboards). Y and Z swap places on
+  these keyboards, so with the QWERTY keys *Take Cover* (Z) sat in the top row and *Team Chat* (Y) next to the
+  movement keys. The QWERTZ preset puts Take Cover on Y, next to X, and Team Chat on Z; every other key is the QWERTY
+  one. A new install picks it from the Windows keyboard layout. An existing install keeps its keys: choose QWERTZ
+  under Options → Controls → Keyboard Layout, or in the installer's Keyboard option.
+- **The game in French and German.** Menus, HUD, subtitles, objectives, briefings, hints, chapter names and the
+  interlude subtitles can be shown in French or German; the voices stay in English. These are first drafts, open to
+  proofreading by the community: the German one is by Gate Wanderers, the French one by the Stargate Redial project.
+  A text that has no translation yet shows in English. A new install starts in your Windows display language when it
+  is French or German (or in the language you chose in the installer window); an existing install keeps its language
+  (English). Change it under Options → Language: the new language applies at the next start from the game's
+  shortcuts. The installer and launcher window follows your Windows language too (English, French or
+  German), with links to switch. Online, players with different languages still play together, and the messages
+  the game sends (kills, flags, pickups, character changes) show in each player's own language; player names,
+  the server name and its message of the day stay as written. A translated subtitle line that is one line too
+  long for the box is drawn a little smaller, and long menu captions and key names are narrowed to fit.
 - **Options from the pause menu** (Perception's commented-out button restored).
 - **Any resolution and aspect ratio** (16:9, 21:9, 4K): the menus keep the 2005 4:3 layout, scaled, not stretched,
   centred over the full-width scene (no black bars on wide screens); Hor+ field of view; frame-rate cap up to 240 or unlimited; VSync; FOV setting.
@@ -430,16 +519,28 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - **Tree shadows** (addition; the 2005 build had none): trees cast a shadow on the ground, shaped like the
   tree and falling away from the sun (or the moon in the night jungle). In 2005 the jungle palms were left
   out of the maps' lighting, and terrain lighting is far too coarse to show a tree's shadow, so trees stood
-  on evenly lit ground. The twelve nearest trees get a shadow (about 1 ms per frame); the *Shadows* row of
+  on evenly lit ground. The forty nearest trees within about 380 metres get a shadow; the *Shadows* row of
   the Video page turns them off together with the character shadows.
 - **Shadows for every character** (addition): the SGC staff, the Tok'ra, Jacob and the other non-combat characters
   had no shadow in 2005 (their classes never asked for one), unlike SG-1 and the enemies. They now get the same
   shadow, switched by the *Shadows* row of the Video page. The invisible Reetou stays without one.
 - **Shadows for rocks, statues, walls and other outdoor scenery** (addition): big rocks, statues, wall pieces,
   ruins, houses, tents, crates and similar scenery standing on open ground now cast a shadow on it too, like
-  the trees (the six nearest pieces within about 130 metres), in the campaign and in multiplayer. In 2005
+  the trees (the forty nearest pieces within about 300 metres), in the campaign and in multiplayer. In 2005
   their shadow was baked into the map lighting, which on open ground is stored far too coarsely to show it.
   Same *Shadows* row of the Video page.
+- **Shadows fade in and out with distance** (addition): tree and scenery shadows no longer appear or vanish at once
+  at the edge of their range or when a nearer tree or piece takes a shadow over; they fade over the last 75 to
+  115 metres, far out in the distance fog. Character shadows are drawn out to 76 metres and vehicle shadows out
+  to 95 metres (23 metres for characters in 2005, 29 for vehicles in UT2004) and fade out over their last 30 %.
+- **Draw distance at its maximum** (addition): the Xbox build stopped drawing each piece of scenery at its own
+  distance, 20 to 400 metres (rocks, ruins, plants, walls, doors: 10,498 pieces in the 73 maps), and hid whole
+  parts of a level depending on where you stood, so scenery appeared a short way ahead of you. Everything is now
+  drawn as far as the map's own distance fog lets you see. No more sudden fog switch in a few map pockets: where
+  a bit of a map belonged to no zone, the distance fog of the whole view went off and on in one step as you
+  walked in and out of it (a far rock looked soft, then crisp a few steps later); those pockets now have the fog
+  of the zones around them (16 maps where all zones share one fog: M02A-D, M07A-B, M13A, M13C, M14A-C and five
+  multiplayer maps).
 - **Smoother skies**: the 2005 skies are small compressed textures stretched over the whole sky, so their
   4x4 compression blocks showed as square steps. On your PC the installer decodes the 29 sky textures (domes,
   bands, clouds, mist), smooths the block steps while keeping stars and outlines sharp, and stores them
@@ -492,6 +593,17 @@ Each entry says why it exists. No game data is in this repository; all fixes are
   next to them (thrown at cover a few steps away) and run from their own grenade, they let go of a staff charge
   when the blast would reach them, and on DM-Langara they no longer run from a grenade onto the track in front of
   a train.
+- **Bots look for the other players on big maps** (DeathMatch and Team DeathMatch; not in the 2005 build). A bot
+  that has had no enemy for a few seconds (and spawned at least 10 seconds ago) and has nobody within about 40 m
+  heads for roughly where the nearest enemy is, instead of wandering after items: bots and players alike, at most
+  two bots after the same one, and nobody is sought in his first 10 seconds after a spawn. It still has to see or
+  hear him to fight. On small maps the bots nearly always have someone in sight, so nothing changes there; on
+  DM-Hatak a player is no longer left alone for minutes, and bot Team DeathMatch matches there are about a third
+  shorter. A server can leave Team DeathMatch out with `?SGBSoftTDM=0`. In every mode a bot stuck at the top of a
+  ladder (it could not step off toward its next spot) now lets go of it.
+- **Even teams with bots** (Team DeathMatch and the other team games; not in the 2005 build): the number of bots a
+  server fills in is now always even, so both teams have as many. Team DeathMatch on DM-Subterranean, whose seven
+  usable starts gave 4 against 3 in every match, is now 3 against 3. Deathmatch and Last Man Standing are unchanged.
 - **Project label on the main menu**: "Stargate Redial V0.1" and "by the Stargate Database team - stargatedatabase.link"
   in the bottom-right corner of the screen (outside the original 4:3 art on wide screens). Not in the 2005 build.
 
@@ -505,6 +617,14 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - **Installer: a game running from another folder no longer blocks the install.** The installer refused to run
   ("close UT2004.exe, UCC.exe first") whenever any UT2004, UCC or UnrealEd ran on the PC, even from another UT2004
   folder. It now counts only the ones started from the UT2004 folder it installs into (and names that folder).
+- **Installer: a failed compile says why.** When UT2004's compiler stopped early, the install log showed only
+  "Exiting due to error". The log of that step (`compile.log`) now also holds the compiler's last messages and the
+  end of its `UCC.log`, which name the file it could not load.
+- **Installer: an incomplete UT2004 is found before the long steps.** Before it starts, the installer checks that
+  every file UT2004's own packages load during the compile is in your UT2004 folder (about a second). A missing
+  file, for example `Animations\ThunderCrash.ukx` (loaded by `XGame.u`), used to stop the install about ten
+  minutes in with "Exiting due to error". The installer now stops at once, names each missing file and the
+  package that needs it, and asks you to repair or reinstall UT2004, or to copy the file from another install.
 - **Updates replace the update-check launcher**: an updated install kept the `SGAlliance\Launcher\Stargate
   Redial.exe` of its first version (the installer took it for unchanged: same size and same file date in every
   release zip). It is now compared by content and replaced when it changed.
@@ -521,8 +641,16 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - **Server names in the server lists**: the LAN and Internet lists show each server's name in a first column, as
   UT2004's browser does (a long name ends with "..."); the column titles read Server, Map, Game Type, Players.
 - **Version check in the server lists**: each server announces its Stargate Redial release; the LAN and Internet lists
-  dim a server of another release and mark it "v0.1.1 required" (or "Other version"), and joining one anyway says
-  "This server runs Stargate Redial v... You have v..." instead of UT2004's "Server refused to send" message.
+  dim a server of another release; a Version column gives every server's release ("v0.1.8", or "?" for a server older
+  than the rule), so the name stays readable; the line under the list gives the full name of the row you point at or
+  select and, for another release, "This server requires v0.1.7."; joining one anyway says
+  "This server runs Stargate Redial v... You have v..." instead of UT2004's "Server refused to send" message. The columns
+  are sized to what the list holds (the server name gets the most room; the map is shown without its DM-/CTF- prefix
+  and the game mode in the player's language). The Players column counts bots: "0+6/16" (UT2004 itself only counts
+  humans), and the line under the list says "6 bots"; the server publishes the rules NumBots and BotNames for this.
+- Also, on the website (not a game change): an online server browser on Stargate Database shows which Redial servers
+  are up, their version, map and players, and lets you copy the address to join:
+  https://stargatedatabase.link/en/games/alliance/servers/
 - **Faster typed text**: tutorial hints and mission briefings type three times faster than in 2005
   (`[SGGUI.SGScrollText] TypeSpeed=1` restores the 2005 speed). As in 2005, Enter, pad A or a click shows the whole
   text at once, and a second press continues.
@@ -663,13 +791,17 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - Blood (option OFF by default). Options, Video, Blood: pools of blood under bodies and splats on walls and floors where a character is hit. The spray of the flesh-hit blood effect, which looked like a fountain, is also toned down (not in 2005).
 - A hand on the Zat in first person (not in 2005, where the Zat has no hand). The hand holds the grip and sits on the model without clipping. The Goa'uld use the Jaffa hand set for their hand on the weapon.
 - Shell casings also fly out of the M60 emplacements (M16A, M16B, M16G) and the Hummvee's gatling gun (not in 2005).
+- The P90's shell casings drop downward, out of the bottom of the gun as on the real weapon, in first and third person (not in 2005: the 2005 casing data, shared with the pistol and the shotgun, which keep it, throws them up and to the right).
+- **Bodies and battle marks stay longer.** In single player a body is removed only once it has been dead for 120 seconds and no one can see it (2005: 30 seconds; multiplayer is unchanged). Bullet holes, scorch marks and blood pools stay 60 seconds, even while you look away, instead of 5 seconds, and no longer vanish a second after they leave the screen; at most 150 stay at once and the oldest goes first (change, not in 2005).
 - Xbox-style controllers work out of the box: the controller is turned on when the game starts, RT fires and LT uses the alternate fire (both ways Windows reports the triggers), and the pad buttons no longer repeat on their own when a menu opens.
 - Controller and keyboard/mouse work side by side: the on-screen button prompts follow the last device you used.
 - Menus are fully playable with the controller: left stick and d-pad move, A selects, B goes back, Start pauses, and YES/NO pages move left and right.
 - Squad orders with the controller as on the 2005 Xbox: hold RB, pick a squad member with the d-pad or the left stick, release on the target. A hint line shows how (keyboard: hold X and use the mouse wheel), and CLEAR ORDER is no longer cut at the screen edge.
 - Options, Controls, Controller: Off / On / Detect (restart). A controller switched on after the game started is not seen until the game restarts; Detect restarts the game to find it.
 - The installer option --gamepad on|off now also records your choice, so the game's own start-up detection does not turn the controller back on after --gamepad off.
-- **New option: Unlimited Sprint** (Options, Controls; Off by default). On: the sprint has no stamina limit and does not
+- **Music and speech are encoded at a higher quality**: Ogg Vorbis quality 7 instead of 5 (change, not in 2005, where the sound is 4-bit ADPCM). The installer re-encodes the music and speech of an install made at the old quality; the audio takes about 80 MB more disk space (38 %) and the same time to convert.
+
+- **New option: Unlimited Sprint** (Options, Controls; Off by default). On: the sprint has no stamina limit and does not
   stop when you strafe or turn sharply; releasing forward or crouching still stops it. Single-player story mode only:
   online, the normal sprint rules always apply.
 - **Loading screen with a controller**: while you play with a controller, the loading screen is the 2005 one with the
@@ -757,12 +889,34 @@ decision), except where a PC line is broken. Visible differences from the 2005 X
   commands only). Hold keeps each squad member where he or she stands, with the 2005 yellow arrow over each spot
   and the 2005 message; Follow me brings them back. A hold order is kept by saves and quick saves, as the 2005
   saves did. Existing players get H and G only where those keys are free. The GUIDE explains every squad order.
+- **Ambient one-shot sounds (birds, drips, wind, machinery) play at the volume the level designers set for each of them.** UT2004 played every one at full volume. The 2005 maps hold a volume range per sound (most are at 100, some at 20 to 60); it is applied as a percentage of the full level, so quiet sounds are quiet again (the 2005 scale of this value is not known, so values above 100 stay at the full level and an unset 0 keeps the full level; change, not in 2005).
+- **Interludes between missions** (about half an hour of recorded 2005 dialogue that no 2005 map plays): when a
+  mission ends, its 2005 interlude or briefing plays before the next mission loads, over the 2005 loading art, with
+  the speaker's name, the 2005 portrait of the SG-1 member speaking and the mission's music low underneath (missions
+  2 to 4, 4 to 7, 7 to 10, 10 to 12, 12 to 13, 13 to 14, 16 to 17, 17 to 18, 18 to 19 and 19 to 20). New Game starts
+  with the prologue's voices and the last mission ends with the coda. Missions 1 and 5, whose maps are missing from
+  the 2005 archive, are audio chapters in Chapter Selection and play between the missions around them. Enter, Esc, a
+  click or any controller button skips. With subtitles, written by the project from the 2005 recordings and
+  included in the installer. (Change, not in 2005: the 2005 build has these recordings but never plays them; the PC build
+  played at least the mission 2 one over a still image.)
+- **Hi-detail 2005 models in place of the simple ones.** Next to the simplified models the maps place, the 2005
+  build keeps the hi-detail versions they were made from (Mission 10, Mission 13, Mission 16 and the SGC sets, the
+  SGC ones with full-size textures), placed by no map. In 28 maps (M00, M04a, M10A to M10D, M13A to M13C, M15A, M16A
+  to M16G, M17A, M17B, M17D, M18A, M18B, M18D and the multiplayer maps Kelownan Train, Langara, Subterranean, Worst
+  Case Scenario and Abydos vs SGC), 4,077 placed models now draw the hi-detail version, with the collision of the
+  simple one (unchanged gameplay) and the 2005 baked lighting; 15 small *_PS2 textures give way to their 2005
+  originals at 4x the resolution. Changes, not in 2005: their metal is drawn without its env-map gloss (UT2004 draws it
+  unlit, so it glowed in dark corners), and the Mission 10 textures, brighter than the copies the maps were lit for,
+  are toned to match. Left as they were: the Mission 13 crystals (their 2005 shader is missing, they came out darker),
+  the main menu scene and five props whose hi-detail version has a wrong texture. The multiplayer maps change too:
+  servers and players need the same version.
 
 ## Unavoidable differences
 
 - Effects that needed the Xbox's pixel shaders are approximated: the bloom, the pause-menu blur and the sniper scope's
   live lens are reproduced on the Direct3D 9 and Direct3D 11 renderers (on by default, as in 2005; off on OpenGL);
-  screen-space refraction is not.
+  screen-space refraction is not: the particles that used it are invisible for fire and explosion heat, and show a
+  faint, subtle haze for the sci-fi effects (the hyperspace exit in mission 10, the Haaken shield).
 - Saves use the port's own format: Xbox saves are not imported; when a save is loaded, a scripted character restarts
   its current scripted action from its beginning (the Xbox resumed mid-action); saves from a newer version of the port
   are refused with a message.

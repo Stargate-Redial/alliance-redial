@@ -45,8 +45,8 @@ Contents: [Install](#install) · [Installer details](#installer-details) · [Fir
 4. Click **Play**. Later, start **Stargate Redial - The Alliance** from the Start menu or the desktop (or in
    `<UT2004>\SGAlliance`). While it runs, its taskbar button has the Redial name and icon.
 
-The game is installed as a UT2004 mod: your UT2004 itself is not changed. Your keyboard layout (QWERTY or
-AZERTY) is detected, and an Xbox-style controller is switched on (the game also does it by itself when it starts).
+The game is installed as a UT2004 mod: your UT2004 itself is not changed. Your keyboard layout (QWERTY, AZERTY or
+QWERTZ) is detected, and an Xbox-style controller is switched on (the game also does it by itself when it starts).
 
 ### Windows warnings
 
@@ -115,7 +115,7 @@ app\tools\sgredial.exe --help
 | `--skies keep` | keeps the 2005 sky textures (by default the installer smooths their compression blocks and stores them uncompressed) |
 | `--desktop-shortcut` | also puts the launcher on your desktop (the Start menu always gets it) |
 | `--no-update-check` | the Play shortcut starts the game directly, without checking for a new version |
-| `--keyboard qwerty\|azerty` | key preset (default: from your Windows keyboard layout; the game's Options > Controls page can switch it later) |
+| `--keyboard qwerty\|azerty\|qwertz` | key preset (default: from your Windows keyboard layout; the game's Options > Controls page can switch it later) |
 | `--gamepad on\|off` | forces the controller on or off and records your choice (the game otherwise turns on a controller it finds at start) |
 | `--reset-keys` (or `--reset-video`, `--reset-pad`) | restores the default keys, video settings or pad layout; installs and updates otherwise keep yours |
 | `--verify` | on an installed, up-to-date mod: checks every installed file by its SHA-256 |
@@ -299,6 +299,9 @@ layout (the Xbox's white and black buttons are LB and RB, as on the Xbox 360).
 | Console | `` ` `` (left of 1) | `²` or `ù` | — |
 | Screenshot | F12 | F12 | — |
 
+QWERTZ keyboards (German, Austrian, Swiss and most Central European ones) have their own preset: the QWERTY keys,
+except *Take cover* on Y (next to X) and team chat on Z.
+
 Good to know:
 
 - **Screenshot: F12** (row *Screenshot* of the Controls page, to change the key). The pictures are saved in the
@@ -307,8 +310,6 @@ Good to know:
   works consoles and revives a downed teammate ("administer first aid").
 - **Sprint** drains the stamina bar; it refills when you stop. The double-tap of forward, the 2005 way, still
   works.
-  The **Unlimited Sprint** option (Options, Controls; Off by default) removes the stamina limit and keeps the sprint
-  going when you strafe or turn sharply; it applies to the single-player story mode only.
 - **Squad orders** (single player). While an order is on, the member's plate on the left of the screen shows a
   letter: **F** = fire order, **C** = cover order (a sign, not a key).
   - **Concentrate fire, tap X** with an enemy under the crosshair: the whole squad fires at it. Each member shows
@@ -319,7 +320,7 @@ Good to know:
     her special attack or a grenade. Release X with no enemy in your sights: that member waits up to 45 seconds
     for your next X tap on an enemy. Release X on **CLEAR ORDER**: every fire order is cancelled.
     Another way to pick one member (the tutorial's): aim at him or her and tap X, then tap X on the enemy.
-  - **Take cover** (Z, AZERTY W): the whole squad looks for cover and shows **C**; press it again to leave cover.
+  - **Take cover** (Z, AZERTY W, QWERTZ Y): the whole squad looks for cover and shows **C**; press it again to leave cover.
     With the crosshair on one member, only that member takes cover.
   - **Hold position** (H): each member stays where he or she stands (a yellow arrow marks each spot) and fights
     from there while you move on. **Follow me** (G) cancels it and the squad comes back to you.
@@ -337,7 +338,7 @@ Good to know:
 
 ### Changing keys
 
-On the Controls page, *Keyboard Layout* switches between the QWERTY (WASD) and AZERTY (ZQSD) presets. In the
+On the Controls page, *Keyboard Layout* switches between the QWERTY (WASD), AZERTY (ZQSD) and QWERTZ (WASD) presets. In the
 action list: Enter or a double click, then press the new key or mouse button (Escape cancels); Delete removes an
 action's keys; Insert restores the layout's defaults. A key taken from another action is moved, and the page says
 so. Escape always opens the pause menu, so it cannot be lost. Changes apply at once.
@@ -393,7 +394,7 @@ with *Save* (Enter).
 ### Controls
 
 Keyboard Layout, the action list ([Changing keys](#changing-keys)), Mouse Sensitivity, Invert Mouse, Mouse
-Smoothing (Off = raw mouse movement), Unlimited Sprint (Off by default; single-player story mode only), and the controller rows ([Controller](#controller)).
+Smoothing (Off = raw mouse movement), and the controller rows ([Controller](#controller)).
 
 ## Difficulty
 
@@ -560,7 +561,7 @@ opens it; `installer-window.log` there is everything the window showed). The gam
 - **Window or full screen**: Video → Display. To start in a window, close the game and set
   `StartupFullscreen=False` under `[WinDrv.WindowsClient]` in `<UT2004>\SGAlliance\System\SGAlliance.ini`.
 - **The movement keys are in the wrong place**: Options → Controls → Keyboard Layout, or run the installer with
-  `--keyboard azerty` (or `qwerty`) and `--reset-keys`.
+  `--keyboard azerty` (or `qwerty`, `qwertz`) and `--reset-keys`.
 - **The controller does nothing**: Options → Controls → Controller On, or Detect (restart) if it was switched on after the
   game started. Other controllers than Xbox-style ones may need Steam Input or a similar tool.
 - **Too dark**: Brightness on the Video page. With Direct3D 9 it only works in full screen; OpenGL and
@@ -644,7 +645,7 @@ Sommaire : [Installation](#installation) · [Détails de l'installeur](#détails
    l'icône de Redial.
 
 Le jeu est installé comme un mod d'UT2004 : votre UT2004 lui-même n'est pas modifié. La disposition de votre
-clavier (QWERTY ou AZERTY) est détectée, et une manette de type Xbox est activée (le jeu le fait aussi tout seul au démarrage).
+clavier (QWERTY, AZERTY ou QWERTZ) est détectée, et une manette de type Xbox est activée (le jeu le fait aussi tout seul au démarrage).
 
 #### Avertissements de Windows
 
@@ -718,7 +719,7 @@ app\tools\sgredial.exe --help
 | `--skies keep` | garde les textures de ciel de 2005 (par défaut l'installeur lisse leurs blocs de compression et les stocke sans compression) |
 | `--desktop-shortcut` | place aussi le lanceur sur votre bureau (le menu Démarrer le reçoit toujours) |
 | `--no-update-check` | le raccourci Jouer lance directement le jeu, sans chercher de nouvelle version |
-| `--keyboard qwerty\|azerty` | disposition des touches (par défaut d'après le clavier Windows ; la page Options > Controls du jeu peut la changer ensuite) |
+| `--keyboard qwerty\|azerty\|qwertz` | disposition des touches (par défaut d'après le clavier Windows ; la page Options > Controls du jeu peut la changer ensuite) |
 | `--gamepad on\|off` | force la manette activée ou désactivée et enregistre votre choix (sinon le jeu active une manette trouvée au démarrage) |
 | `--reset-keys` (ou `--reset-video`, `--reset-pad`) | rétablit les touches, les réglages vidéo ou la disposition de la manette par défaut ; sinon installations et mises à jour gardent les vôtres |
 | `--verify` | sur un mod installé et à jour : vérifie chaque fichier installé par son SHA-256 |
@@ -912,6 +913,9 @@ d'origine de 2005 (les boutons blanc et noir de la Xbox sont LB et RB, comme sur
 | Console | `²` ou `ù` | `` ` `` (à gauche de 1) | — |
 | Capture d'écran | F12 | F12 | — |
 
+Les claviers QWERTZ (allemands, autrichiens, suisses et de la plupart de l'Europe centrale) ont leur propre
+préréglage : les touches QWERTY, sauf *Se mettre à couvert* sur Y (à côté de X) et le chat d'équipe sur Z.
+
 Bon à savoir :
 
 - **Capture d'écran : F12** (ligne *Screenshot* de la page Controls, pour changer la touche). Les images sont
@@ -920,8 +924,6 @@ Bon à savoir :
   portes, actionne les consoles et ranime un équipier à terre (« administer first aid »).
 - **Sprinter** vide la barre d'endurance, qui se recharge à l'arrêt. Le double appui sur avancer, la méthode de
   2005, fonctionne toujours.
-  L'option **Sprint illimité** (Options, Controls ; désactivée par défaut) supprime la limite d'endurance et garde le
-  sprint quand on se déplace sur le côté ou qu'on tourne brusquement ; elle ne joue qu'en mode histoire solo.
 - **Ordres à l'équipe** (solo). Tant qu'un ordre est en cours, la plaque de l'équipier, à gauche de l'écran,
   affiche une lettre : **F** = ordre de tir, **C** = ordre de mise à couvert (un repère, pas une touche).
   - **Tir concentré, appui bref sur X** avec un ennemi sous le réticule : toute l'équipe tire dessus. Chaque
@@ -933,7 +935,7 @@ Bon à savoir :
     45 secondes votre prochain appui sur X visant un ennemi. Relâchez X sur **CLEAR ORDER** : tous les
     ordres de tir sont annulés. Autre façon de choisir un équipier (celle du tutoriel) : visez-le et appuyez sur X,
     puis appuyez sur X en visant l'ennemi.
-  - **Se mettre à couvert** (W, QWERTY Z) : toute l'équipe cherche un abri et affiche **C** ; un nouvel appui
+  - **Se mettre à couvert** (W, QWERTY Z, QWERTZ Y) : toute l'équipe cherche un abri et affiche **C** ; un nouvel appui
     la fait sortir de couverture. Avec le réticule sur un équipier, lui seul se met à couvert.
   - **Tenir la position** (H) : chaque équipier reste où il est (une flèche jaune marque chaque place) et combat
     de là pendant que vous avancez. **Me suivre** (G) l'annule et l'équipe revient vers vous. L'ordre de tenir la
@@ -955,7 +957,7 @@ Bon à savoir :
 
 #### Changer les touches
 
-Sur la page Controls, *Keyboard Layout* passe d'un préréglage à l'autre : QWERTY (WASD) ou AZERTY (ZQSD). Dans
+Sur la page Controls, *Keyboard Layout* passe d'un préréglage à l'autre : QWERTY (WASD), AZERTY (ZQSD) ou QWERTZ (WASD). Dans
 la liste des actions : Entrée ou un double-clic, puis appuyez sur la nouvelle touche ou le bouton de souris
 (Échap annule) ; Suppr retire les touches d'une action ; Inser rétablit les touches par défaut de la disposition.
 Une touche prise à une autre action lui est retirée, et la page le signale. Échap ouvre toujours le menu pause,
@@ -1013,7 +1015,7 @@ s'appliquent avec *Save* (Entrée).
 #### Contrôles
 
 Keyboard Layout, la liste des actions ([Changer les touches](#changer-les-touches)), Mouse Sensitivity, Invert
-Mouse, Mouse Smoothing (Off = mouvement brut de la souris), Unlimited Sprint (désactivé par défaut ; mode histoire solo uniquement), et les lignes de la manette ([Manette](#manette)).
+Mouse, Mouse Smoothing (Off = mouvement brut de la souris), et les lignes de la manette ([Manette](#manette)).
 
 ### Difficulté
 
@@ -1198,7 +1200,7 @@ du jeu est
 - **Fenêtre ou plein écran** : Video → Display. Pour démarrer en fenêtre, fermez le jeu et mettez
   `StartupFullscreen=False` sous `[WinDrv.WindowsClient]` dans `<UT2004>\SGAlliance\System\SGAlliance.ini`.
 - **Les touches de déplacement ne sont pas au bon endroit** : Options → Controls → Keyboard Layout, ou relancez
-  l'installeur avec `--keyboard azerty` (ou `qwerty`) et `--reset-keys`.
+  l'installeur avec `--keyboard azerty` (ou `qwerty`, `qwertz`) et `--reset-keys`.
 - **La manette ne fait rien** : Options → Controls → Controller On, ou Detect (restart) si elle a été allumée après le
   lancement du jeu. Les manettes qui ne sont pas de type Xbox peuvent demander Steam Input ou un outil semblable.
 - **Trop sombre** : Brightness sur la page Video. Avec Direct3D 9, seulement en plein écran ; OpenGL et

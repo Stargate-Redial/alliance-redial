@@ -13,7 +13,7 @@
 
 The unreleased *Stargate SG-1: The Alliance* (an Xbox prototype from December 2005), as a native PC port. It runs
 on the **Unreal Tournament 2004** engine with the OldUnreal patch, so you need UT2004 to play. A [Stargate Redial](https://github.com/Stargate-Redial)
-fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.1.7**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
+fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.1.6**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Apart from its title picture, no game data is included: the installer rebuilds the game on your PC from your
 > own copy of the 2019 release. Fan project, not affiliated with or endorsed by MGM, Perception, JoWooD,
@@ -92,19 +92,7 @@ See [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) and the [CHANGELOG](CHANGELOG.md).
 
 A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 
-**🆕 New in V0.1.7**
-- **Crash fix**: the game no longer closes when a mission part ends after a fight (reported going from M02A to M02B). The 2005 scripts kept references to characters the game had destroyed; they are released at every map change.
-- **Gameplay fixes**: the M02A intro and M13A's execution scene no longer wait for events nothing sends; vehicles stop at closed doors in M02A instead of driving through them; the objective marker stays on its target while you drive; objectives without text are never shown; Mission Info opens on BRIEFING alone when there is no objective; in the M00 tutorial the final alarm is heard throughout the base and every firing-range target that is hit finishes falling and counts.
-- **Controller loading screen**: with a controller, the loading screen is the 2005 one with the controller layout; the first mission you load keeps it, paused, until you press A (or Enter, Space, Esc, a click).
-- **New option, Unlimited Sprint** (Options, Controls; Off by default): no stamina limit and no stop when you strafe or turn sharply. Single-player story mode only.
-- **Shorter muzzle effects**: the muzzle light goes out 0.08 s after a shot, the flame lasts 0.1 s and the smoke 0.3 s (P90, pistol, sniper rifle, shotgun, Kull disruptor).
-- **No more placeholder crosses**: UT2004's coloured "+" icon no longer shows where an effect has no picture (M10 hyperspace exit, M00 range lights, Haaken shield).
-- **Energy-effect haze**: the hyperspace exit and the Haaken shield show a faint heat haze made by the installer; fire and explosion heat stay invisible (the Xbox's refraction cannot be reproduced).
-- **Audio quality**: music and speech are encoded at a higher quality (about 80 MB more disk space), and ambient sounds (birds, drips, wind, machinery) play at the volume the level designers set.
-- **Restored**: the three rotating red alarm beacons of the M00 final alarm turn again, and the firing-range lamps have their grey arms again.
-- Online games need the same version on both sides: the official servers move to v0.1.7.
-
-**🧩 Restored from the 2005 data**
+**🧩 The 2005 game, restored and fixed**
 - Last Man Standing is back in the multiplayer mode list.
 - About 150 recorded voice lines that the 2005 game never played are back in the squad's chatter.
 - The SG-1 crew's lip sync plays in every mission, where the 2005 build had it in only a few.
@@ -117,10 +105,28 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   landings, also for other players online. Characters no longer slide upright before they start walking.
 - Characters standing still no longer make footstep noises that kept enemies suspicious: in M13C the Jaffa blow
   the crystal wall open after Carter's "Incoming", as in 2005.
+- Bodies are thrown by the hit that kills them again (back and over by a staff blast, away by a burst or a
+  grenade) instead of dropping straight down.
+- Shooting a dead body moves it again (a burst drags it, a staff blast shoves it), and a Hand of Light kill lifts the
+  glowing body before it vanishes instead of sinking into the ground.
+- Dead bodies no longer creep down gentle slopes (ragdoll friction raised from the 2005 value); they still roll down
+  steep ones.
+- Fixed a multiplayer crash when a Zat pulse is on a character at the moment it dies.
+- Server lists: a Version column shows each server's version (servers of another version are greyed), and the line
+  under the list gives the full name of the server you point at and the version it requires. The Players column
+  includes bots ("0+6/16").
+- Also, on the website (not a game change): an online server browser on Stargate Database shows which Redial servers
+  are up, their version, map and players, and lets you copy the address to join:
+  https://stargatedatabase.link/en/games/alliance/servers/
 - Mission 10 (the mines) can be finished: the SuperSoldier follows Teal'c onto the bait ledge instead of standing
   still after the dialogue.
 - Three more story soft-locks fixed: two cutscenes at once in M12D no longer leave a black screen, and the C4
   planted early in M17D or the last Jaffa captain killed before Jacob arrives in M13C no longer block the level.
+- M13B (the Tok'ra hangar): if you run ahead of Jacob, he comes back for you after 20 seconds instead of waiting at
+  the entrance for good; follow him and the mission goes on. Retrying from the M13B, M13C, M19B, M19C or M19D
+  level-start checkpoint no longer
+  blocks those missions either, and Retry or Continue from the "Level start" save of any mission (made when you
+  arrive from the previous map) now starts the level again as on arrival (in M13C you no longer stay frozen).
 - Teal'c's charged staff strike no longer leaves you stuck in mid-air, a crash in the M17A fight at the SGC is fixed,
   and the M00 firing range explains how to order the team to fire (an order given during the doctor's explanation
   now counts).
@@ -137,11 +143,12 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 - M07C: skipping the intro cutscene early no longer opens the puzzle wall by itself.
 - Editor icons (music, objective and vehicle-sound markers) are hidden in the game world.
 - The 2005 Mission Info page opens by itself the first time you arrive in a mission.
-- Shell casings fly out of the Tau'ri guns (P90, pistol, shotgun), as in 2005.
+- Shell casings fly out of the Tau'ri guns (P90, pistol, shotgun), as in 2005 (the P90's now drop downward, below).
 - Hummvee wheels turn and sit on the ground on scripted rides.
 - Killed characters always end up lying down; none stays frozen standing on a ledge.
 - Level changes no longer crash the game at random (reported on GitHub): after a dialogue the game could free a script object that the map-change cleanup still read, which crashed the game when you left a level or loaded a checkpoint (seen going from M02D to M04A). 56 of the 73 maps have such dialogues.
 - Mission 10: Anubis's mothership is no longer cut off in the sky (UT2004's far view limit sliced it; the maps now carry a distant copy of it), the staff cannon no longer shows Teal'c's head in first person, and the cannon's aim no longer rolls over a full turn.
+- Mission 10: the staff cannon shoots down the Al'kesh again; aimed high, it fired its bolts backwards at Teal'c instead of up at the ship.
 - The 2005 Mission Info page: long objectives wrap instead of running off the page, the page that opens by itself at the start of a mission shows a Continue prompt (Enter, Use, Esc, a click or A on the controller), it opens once you have control, and the Briefing tab is hidden when it is empty.
 - The Stargate's chevrons light up one at a time as the gate is dialled, in series order (first lock upper right, the top one last), with a glow on the chevron and its lamp, on every gate (also the one behind the main menu). The glow texture is built on your PC at install time from your own copy of the game; nothing from the game is shipped.
 - Xbox-style controllers work out of the box: the controller is turned on when the game starts, RT fires and LT uses the alternate fire (both ways Windows reports the triggers), and the pad buttons no longer repeat on their own when a menu opens.
@@ -151,13 +158,28 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 - Options, Controls, Controller: Off / On / Detect (restart). A controller switched on after the game started is not seen until the game restarts; Detect restarts the game to find it.
 - The installer option --gamepad on|off now also records your choice, so the game's own start-up detection does not turn the controller back on after --gamepad off.
 - Online: fixes "This server runs a different Stargate Redial version" when joining the official servers after updating to 0.1.5. The game's packages are now compiled with a fixed configuration, so every install matches the servers whatever your UT2004 settings. Update and you can play online again; the official servers move to v0.1.6.
+- The interludes and briefings between missions are heard in the campaign: about half an hour of 2005 recordings that no
+  2005 map plays, over the 2005 loading art with the speaker's name and portrait, and with subtitles (written by the
+  project from the recordings, included). New Game starts with the prologue and the last mission ends with the coda.
+- Hi-detail 2005 models that no map used now replace the simple ones in 28 maps (Mission 10, Mission 13, Mission
+  16, the SGC scenes and five multiplayer maps), with the same collision: rounder pipes and railings, real steps,
+  riveted machinery, sharper SGC textures. The multiplayer maps change too: servers and players need the same version.
+- Mission 16 leftovers are gone: the Death Glider hanging in the M16C sky, the pines standing partly in the air on
+  its hillsides, and the box floating above the M16E camp tent.
+- Cutscenes keep their black bars with bloom on, checkpoints say "Checkpoint Saved" as in 2005, and the staff
+  weapon shows its crackling arcs in first person while it charges.
 
-**🛠️ Changes (not in 2005)**
+**🛠️ Changes not in the 2005 game**
 - The event horizon is round (not in 2005). In the 2005 data the horizon is an upright oval that spills over the inner ring at the top and bottom of the gate; it is now a circle that fits the opening.
 - The gate's symbol ring is brought forward (not in 2005). In the 2005 data the ring sits 33-38 units deep, behind the horizon; it is moved 33 units forward so the symbols show.
 - Blood (option OFF by default). Options, Video, Blood: pools of blood under bodies and splats on walls and floors where a character is hit. The spray of the flesh-hit blood effect, which looked like a fountain, is also toned down (not in 2005).
 - A hand on the Zat in first person (not in 2005, where the Zat has no hand). The hand holds the grip and sits on the model without clipping. The Goa'uld use the Jaffa hand set for their hand on the weapon.
 - Shell casings also fly out of the M60 emplacements (M16A, M16B, M16G) and the Hummvee's gatling gun (not in 2005).
+- The P90's shell casings drop downward, out of the bottom of the gun as on the real weapon (not in 2005, where they flew up and to the right).
+- Bodies and battle marks stay longer: in single player a body stays 120 seconds before it can be removed (2005: 30), and bullet holes, scorch marks and blood pools stay 60 seconds, even when you look away (2005: 5 seconds, gone a second after leaving the screen); at most 150 at once (not in 2005).
+- As in the PC version's playthrough: knee-high grass on the Mission 02 jungle maps, the light beams of the Jaffa lamp
+  posts there, matte dark metal transport rings and the Haaken energy shield's glowing blades.
+- Mission 07 B: the palace tower stays in view on the way to the palace instead of vanishing and popping back in.
 
 **🖥️ Made for PC**
 - Mouse and keyboard, or an Xbox controller with the original 2005 layout.
@@ -170,6 +192,13 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   shape on the ground, and every character has a shadow. The emissive glow the Xbox switched off is back on the
   lights and consoles, windows shatter again, and an optional depth of field blurs the scenery around your scope's
   target.
+- Draw distance and shadows at their maximum: scenery no longer appears a short way ahead of you, the Mission 02
+  grass reaches further and fades out softly, tree and scenery shadows reach about 300 metres (the forty nearest of
+  each) and fade in far away instead of popping, character and vehicle shadows reach 76 and 95 metres, and the fog
+  no longer switches at once in a few map pockets.
+- A QWERTZ keyboard preset (German, Austrian, Swiss and most Central European keyboards) next to QWERTY and AZERTY:
+  Take Cover is on Y, next to X, and team chat on Z. A new install picks it from the Windows keyboard layout; an
+  existing install keeps its keys (choose QWERTZ under Options → Controls → Keyboard Layout, or in the installer).
 - A sharper loading picture in full screen: the installer makes a 4x larger copy of the 2005 picture on your PC.
 - The weapon panel shows the clip and the reserve (e.g. 30 / 250), and characters no longer sink into some floors.
 - Fixes for 2005 placeholders: no stray arms around the C4 in first person, a grey ribbon device icon instead of the
@@ -208,14 +237,24 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   up with a grenade thrown at a nearby wall or a charged staff blast at point-blank range, charge an enemy out of
   reach instead of sniping across Ha'tak's decks, no longer chase each other through the rings, and no longer dodge
   a grenade onto Langara's tracks in front of a train.
+- No more crash on the loading screen when a server changes map at the end of a match (the player then dropped
+  out of the server).
+- Bots look for the other players on big maps (Deathmatch and Team Deathmatch) instead of wandering after items,
+  and a bot stuck at the top of a ladder lets go of it.
+- Team games with bots have even teams: Team Deathmatch on Subterranean is 3 against 3 instead of 4 against 3.
 
 **⚙️ Easy to live with**
+- **French and German**: menus, HUD, subtitles, objectives and briefings in French or German (the voices stay in
+  English). First drafts, open to proofreading by the community. A new install follows your Windows language;
+  Options → Language changes it. Online, game messages show in each player's own language.
 - One-click automatic updates, with your settings and saves kept.
 - Your solo progress at a glance: a percentage in the Single Player menu, a tick on every chapter you finished,
   and Chapter Selection opens on the one you are at.
 - *Continue* in the Single Player menu too, and no profile to manage: the game makes one for you.
 - A quicker first launch: the installer prepares the game's map list itself, so the game no longer builds it on the
   logo screen. A UT2004 started from another folder no longer blocks the install.
+- An incomplete UT2004 is caught before the install starts: the installer names the missing file at once instead
+  of failing ten minutes in.
 
 ---
 
@@ -248,8 +287,8 @@ Open an [issue](https://github.com/Stargate-Redial/alliance-redial/issues) or as
 
 ## 🗺️ Roadmap (ideas, no promises)
 
-- **French translation**: subtitles, menus, HUD and objectives in French (the voices stay in English), with a
-  language choice in the options and in the installer.
+- **Translations**: French and German arrived in v0.1.8 as first drafts; proofreading by the community and other
+  languages are welcome.
 - **Replicators**: the 2005 build still holds unused Replicator code and models (the spider-like Replicator, the
   Queen, a playable Replicator with its own HUD) from a cut mission. We will see whether they can be brought
   back to life.
@@ -323,7 +362,7 @@ Made by the **Stargate Database team** · [stargatedatabase.link](https://starga
 
 Le prototype inédit *Stargate SG-1: The Alliance* (version Xbox de décembre 2005), en portage PC natif. Il tourne
 sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous faut donc UT2004 pour jouer. Un projet de fans
-[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.1.7**. Retrouvez la communauté sur
+[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.1.6**. Retrouvez la communauté sur
 [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Hormis son image de titre, aucune donnée du jeu n'est incluse : l'installeur reconstruit le jeu sur votre PC à
@@ -408,19 +447,7 @@ Voir [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md#français) et le [CHANGELOG](CHANGEL
 
 Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste complète) :
 
-**🆕 Nouveau dans la V0.1.7**
-- **Plantage corrigé** : le jeu ne se ferme plus quand une partie de mission se termine après un combat (signalé de M02A vers M02B). Les scripts de 2005 gardaient des références à des personnages déjà détruits ; elles sont libérées à chaque changement de carte.
-- **Corrections de jeu** : l'intro de M02A et la scène d'exécution de M13A n'attendent plus des événements que rien n'envoie ; les véhicules s'arrêtent devant les portes fermées de M02A au lieu de les traverser ; le marqueur d'objectif reste sur sa cible quand on conduit ; les objectifs sans texte ne s'affichent plus ; Mission Info s'ouvre sur BRIEFING seul quand il n'y a pas d'objectif ; dans le tutoriel M00, l'alarme finale s'entend dans toute la base et chaque cible du stand de tir touchée finit sa chute et compte.
-- **Écran de chargement à la manette** : avec une manette, l'écran de chargement est celui de 2005 avec le schéma de la manette ; la première mission chargée le garde, en pause, jusqu'à un appui sur A (ou Entrée, Espace, Échap, un clic).
-- **Nouvelle option, Sprint illimité** (Options, Controls ; désactivée par défaut) : plus de limite d'endurance et plus d'arrêt quand on se déplace sur le côté ou qu'on tourne brusquement. Mode histoire solo uniquement.
-- **Effets de bouche plus courts** : la lumière de bouche s'éteint 0,08 s après le tir, la flamme dure 0,1 s et la fumée 0,3 s (P90, pistolet, fusil de précision, fusil à pompe, disrupteur Kull).
-- **Plus de croix de remplacement** : l'icône « + » colorée d'UT2004 n'apparaît plus là où un effet n'a pas d'image (sortie d'hyperespace de M10, lampes du stand de M00, bouclier Haaken).
-- **Voile des effets d'énergie** : la sortie d'hyperespace et le bouclier Haaken montrent un léger voile de chaleur fabriqué par l'installeur ; la chaleur du feu et des explosions reste invisible (la réfraction de la Xbox ne peut pas être reproduite).
-- **Qualité audio** : la musique et les voix sont encodées en meilleure qualité (environ 80 Mo d'espace disque en plus), et les sons d'ambiance (oiseaux, gouttes, vent, machines) jouent au volume réglé par les level designers.
-- **Restauré** : les trois gyrophares rouges de l'alarme finale de M00 tournent de nouveau, et les lampes du stand de tir retrouvent leur bras gris.
-- Le jeu en ligne demande la même version des deux côtés : les serveurs officiels passent en v0.1.7.
-
-**🧩 Restauré à partir des données de 2005**
+**🧩 Le jeu de 2005, restauré et corrigé**
 - Last Man Standing est de retour dans la liste des modes multijoueur.
 - Environ 150 répliques enregistrées que le jeu de 2005 ne jouait jamais reviennent dans les échanges de l'équipe.
 - La synchro labiale de l'équipe SG-1 joue dans toutes les missions, alors que la version de 2005 ne l'avait que
@@ -435,11 +462,28 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   glissent plus debout avant de se mettre à marcher.
 - Les personnages immobiles ne font plus de bruits de pas qui tenaient les ennemis en alerte : dans M13C, les Jaffas
   font sauter le mur de cristal après le « Incoming » de Carter, comme en 2005.
+- Les corps sont de nouveau projetés par le coup qui les tue (renversés en arrière par une décharge de lance,
+  repoussés par une rafale ou une grenade) au lieu de s'effondrer sur place.
+- Tirer sur un corps le fait de nouveau bouger (une rafale le traîne, une décharge de lance le repousse), et un
+  ennemi tué par la Main de lumière s'élève, lumineux, avant de disparaître au lieu de s'enfoncer dans le sol.
+- Les corps ne glissent plus le long des pentes douces (frottement des corps relevé par rapport à 2005) ; ils
+  roulent toujours le long des pentes raides.
+- Correction d'un plantage en multijoueur quand une décharge de Zat touche un personnage au moment où il meurt.
+- Listes de serveurs : une colonne Version indique la version de chaque serveur (ceux d'une autre version sont grisés), et la ligne
+  sous la liste donne le nom complet du serveur pointé et la version qu'il demande. La colonne Joueurs compte aussi les bots (« 0+6/16 »).
+- Aussi, sur le site (pas un changement du jeu) : un navigateur de serveurs en ligne sur Stargate Database montre
+  les serveurs Redial ouverts, leur version, leur carte et leurs joueurs, et permet de copier l'adresse pour les
+  rejoindre : https://stargatedatabase.link/fr/jeux/alliance/serveurs/
 - La mission 10 (les mines) peut être terminée : le Super Soldat suit Teal'c sur la corniche servant d'appât au lieu
   de rester immobile après le dialogue.
 - Trois autres blocages de la campagne corrigés : deux cinématiques à la fois en M12D ne laissent plus un écran noir,
   et le C4 posé trop tôt en M17D ou le dernier capitaine jaffa tué avant l'arrivée de Jacob en M13C ne bloquent plus
   le niveau.
+- M13B (le hangar tok'ra) : si vous courez devant Jacob, il revient vous chercher au bout de 20 secondes au lieu de
+  vous attendre pour toujours à l'entrée ; suivez-le et la mission continue. Reprendre au point de contrôle de M13B
+  ou de M13C, ou de début de M19B, M19C ou M19D, ne bloque plus non plus ces missions, et « Réessayer » ou « Continuer » depuis la sauvegarde de début
+  de niveau d'une mission (« Level start », faite à l'arrivée depuis la carte précédente) relance maintenant le
+  niveau comme à l'arrivée (en M13C, vous ne restez plus figé).
 - La frappe chargée de la lance de Teal'c ne vous laisse plus bloqué en l'air, un plantage pendant le combat au SGC
   de M17A est corrigé, et le stand de tir de M00 explique comment donner l'ordre de tir à l'équipe (un ordre donné
   pendant les explications de la doctoresse compte maintenant).
@@ -457,11 +501,12 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
 - M07C : passer la cinématique d'introduction trop tôt n'ouvre plus tout seul le mur de l'énigme.
 - Les icônes d'éditeur (marqueurs de musique, d'objectif et de son de véhicule) sont cachées dans le jeu.
 - La page Mission Info de 2005 s'ouvre toute seule à la première arrivée dans une mission.
-- Des douilles sortent des armes Tau'ri (P90, pistolet, fusil à pompe), comme en 2005.
+- Des douilles sortent des armes Tau'ri (P90, pistolet, fusil à pompe), comme en 2005 (celles du P90 tombent maintenant vers le bas, voir plus bas).
 - Les roues du Hummvee tournent et touchent le sol pendant les trajets scriptés.
 - Les personnages tués finissent toujours allongés ; aucun ne reste figé debout sur un rebord.
 - Les changements de niveau ne font plus planter le jeu au hasard (signalé sur GitHub) : après un dialogue, le jeu pouvait libérer un objet de script que le nettoyage du changement de carte lisait encore, ce qui faisait planter en quittant un niveau ou en chargeant un point de contrôle (vu entre M02D et M04A). 56 des 73 cartes ont de tels dialogues.
 - Mission 10 : le vaisseau-mère d'Anubis n'est plus coupé dans le ciel (la limite de vue lointaine d'UT2004 le tranchait ; les cartes portent maintenant une copie lointaine), le canon à lance n'affiche plus la tête de Teal'c à la première personne, et la visée du canon ne fait plus un tour complet.
+- Mission 10 : le canon à lance abat de nouveau l'Al'kesh ; visé haut, il tirait ses décharges en arrière, sur Teal'c, au lieu de les envoyer vers le vaisseau.
 - La page Mission Info de 2005 : les longs objectifs passent à la ligne au lieu de déborder, la page qui s'ouvre toute seule au début d'une mission affiche une invite Continue (Entrée, Utiliser, Échap, un clic ou A à la manette), elle s'ouvre une fois que vous avez la main, et l'onglet Briefing est caché quand il est vide.
 - Les chevrons de la Porte des étoiles s'allument un par un pendant la composition, dans l'ordre de la série (premier verrou en haut à droite, celui du haut en dernier), avec une lueur sur le chevron et sa lampe, sur toutes les portes (aussi celle derrière le menu principal). La texture de lueur est fabriquée sur votre PC à l'installation à partir de votre propre copie du jeu ; rien du jeu n'est distribué.
 - Les manettes de type Xbox marchent d'office : la manette est activée au démarrage du jeu, RT tire et LT déclenche le tir secondaire (quelle que soit la façon dont Windows signale les gâchettes), et les boutons ne se répètent plus tout seuls à l'ouverture d'un menu.
@@ -471,13 +516,31 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
 - Options, Controls, Controller : Off / On / Detect (restart). Une manette allumée après le lancement du jeu n'est pas vue avant un redémarrage ; Detect relance le jeu pour la trouver.
 - L'option d'installation --gamepad on|off enregistre maintenant aussi votre choix : la détection du jeu au démarrage ne rallume plus la manette après --gamepad off.
 - En ligne : corrige le message « Ce serveur utilise une autre version de Stargate Redial » quand on rejoint les serveurs officiels après la mise à jour en 0.1.5. Les paquets du jeu sont maintenant compilés avec une configuration fixe : chaque installation correspond aux serveurs, quels que soient vos réglages d'UT2004. Mettez à jour et vous pouvez rejouer en ligne ; les serveurs officiels passent en v0.1.6.
+- Les interludes et briefings entre les missions s'entendent dans la campagne : environ une demi-heure
+  d'enregistrements de 2005 qu'aucune carte de 2005 ne joue, sur l'image de chargement de 2005 avec le nom et le
+  portrait de celui qui parle, et sous-titrés (sous-titres écrits par le projet à partir des enregistrements,
+  inclus). *New Game* commence par le prologue et la dernière mission finit par sa coda.
+- Des modèles détaillés de 2005 qu'aucune carte n'utilisait remplacent maintenant les modèles simplifiés dans 28
+  cartes (missions 10, 13 et 16, les scènes du SGC et cinq cartes multijoueur), avec les mêmes collisions : tuyaux et
+  rambardes arrondis, vraies marches, machines rivetées, textures du SGC plus nettes. Les cartes multijoueur changent
+  aussi : serveurs et joueurs ont besoin de la même version.
+- Les restes de la mission 16 ont disparu : le planeur de la mort suspendu dans le ciel de M16C, les pins à moitié
+  en l'air sur ses collines, et la caisse qui flottait au-dessus de la tente du camp de M16E.
+- Les cinématiques gardent leurs bandes noires avec le bloom, les points de contrôle affichent « Checkpoint Saved »
+  comme en 2005, et la lance montre ses arcs crépitants à la première personne pendant qu'elle se charge.
 
-**🛠️ Changements (pas dans le jeu de 2005)**
+**🛠️ Changements absents du jeu de 2005**
 - L'horizon des événements est rond (pas dans le jeu de 2005). Dans les données de 2005, l'horizon est un ovale debout qui déborde sur l'anneau intérieur en haut et en bas de la porte ; c'est maintenant un cercle qui épouse l'ouverture.
 - L'anneau de symboles de la porte est avancé (pas dans le jeu de 2005). Dans les données de 2005, l'anneau est enfoncé de 33 à 38 unités, derrière l'horizon ; il est avancé de 33 unités pour que les symboles se voient.
 - Le sang (option DÉSACTIVÉE par défaut). Options, Video, Blood : flaques de sang sous les corps et éclaboussures sur les murs et le sol là où un personnage est touché. Le jet de sang d'un impact sur la chair, qui ressemblait à une fontaine, est aussi atténué (pas dans le jeu de 2005).
 - Une main sur le Zat à la première personne (pas dans le jeu de 2005, où le Zat n'a pas de main). La main tient la poignée et se pose sur le modèle sans le traverser. Les Goa'uld utilisent le jeu de mains des Jaffas pour leur main sur l'arme.
 - Des douilles sortent aussi des emplacements de M60 (M16A, M16B, M16G) et de la mitrailleuse gatling du Hummvee (pas dans le jeu de 2005).
+- Les douilles du P90 tombent vers le bas, par le dessous de l'arme comme sur le vrai P90 (pas dans le jeu de 2005, où elles partaient vers le haut et la droite).
+- Les corps et les traces de combat restent plus longtemps : en solo, un corps reste 120 secondes avant de pouvoir disparaître (2005 : 30), et les impacts de balles, traces d'explosion et flaques de sang restent 60 secondes, même quand on détourne le regard (2005 : 5 secondes, effacés une seconde après avoir quitté l'écran) ; 150 au plus en même temps (pas dans le jeu de 2005).
+- Comme dans la vidéo de la version PC : de l'herbe à hauteur de genou sur les cartes de jungle de la mission 02, le
+  faisceau de lumière des lampadaires jaffas de ces cartes, des anneaux de transport en métal sombre mat et les lames
+  lumineuses du bouclier d'énergie Haaken.
+- Mission 07 B : la tour du palais reste visible sur le chemin du palais au lieu de disparaître puis de réapparaître.
 
 **🖥️ Pensé pour le PC**
 - Souris et clavier, ou manette Xbox avec la disposition d'origine de 2005.
@@ -490,6 +553,15 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   du décor extérieur projettent leur forme au sol, et chaque personnage a son ombre. La lueur émissive coupée sur Xbox
   revient sur les lumières et les consoles, les vitres éclatent de nouveau, et une profondeur de champ en option floute
   le décor autour de la cible de votre lunette.
+- Distance d'affichage et ombres au maximum : le décor n'apparaît plus à quelques pas devant vous, l'herbe de la
+  mission 02 porte plus loin et s'estompe en douceur, les ombres des arbres et du décor portent à environ 300 mètres
+  (les quarante plus proches de chaque sorte) et apparaissent en fondu au loin au lieu de surgir, les ombres des
+  personnages et des véhicules portent à 76 et 95 mètres, et le brouillard ne change plus d'un coup dans quelques
+  recoins des cartes.
+- Un préréglage clavier QWERTZ (claviers allemands, autrichiens, suisses et de la plupart de l'Europe centrale) en
+  plus de QWERTY et AZERTY : se mettre à couvert est sur Y, à côté de X, et le chat d'équipe sur Z. Une nouvelle
+  installation le choisit d'après la disposition du clavier Windows ; une installation existante garde ses touches
+  (choisissez QWERTZ dans Options → Controls → Keyboard Layout, ou dans l'installeur).
 - Une image de chargement plus nette en plein écran : l'installeur fabrique sur votre PC une copie 4 fois plus grande
   de l'image de 2005.
 - Le panneau d'arme affiche le chargeur et la réserve (par exemple 30 / 250), et les personnages ne s'enfoncent plus
@@ -534,14 +606,26 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   plus sauter avec une grenade lancée contre un mur tout proche ou une décharge de lance à bout portant, foncent sur
   un ennemi hors de portée au lieu de le canarder d'un pont à l'autre du Ha'tak, ne se poursuivent plus à travers les
   anneaux, et n'esquivent plus une grenade en se jetant sur la voie de Langara devant un train.
+- Plus de plantage sur l'écran de chargement quand un serveur change de carte à la fin d'une partie (le joueur
+  sortait alors du serveur).
+- Les bots partent à la recherche des autres joueurs sur les grandes cartes (Deathmatch et Team Deathmatch) au
+  lieu d'errer après les objets, et un bot coincé en haut d'une échelle la lâche.
+- Les parties en équipe avec des bots ont des équipes égales : le Team Deathmatch de Subterranean se joue à 3
+  contre 3 au lieu de 4 contre 3.
 
 **⚙️ Simple au quotidien**
+- **Français et allemand** : menus, HUD, sous-titres, objectifs et briefings en français ou en allemand (les voix
+  restent en anglais). Premières versions, ouvertes à la relecture par la communauté. Une nouvelle installation suit
+  la langue de Windows ; Options → Language la change. En ligne, les messages du jeu s'affichent dans la langue
+  de chacun.
 - Mises à jour automatiques en un clic, avec vos réglages et vos sauvegardes conservés.
 - Votre progression solo d'un coup d'œil : un pourcentage dans le menu Solo, une coche sur chaque chapitre terminé,
   et la sélection de chapitre qui s'ouvre sur celui où vous en êtes.
 - *Continue* aussi dans le menu Solo, et aucun profil à gérer : le jeu en crée un pour vous.
 - Un premier lancement plus rapide : l'installeur prépare lui-même la liste des cartes du jeu, que le jeu ne
   construit donc plus sur l'écran du logo. Un UT2004 lancé depuis un autre dossier ne bloque plus l'installation.
+- Un UT2004 incomplet est repéré avant le début de l'installation : l'installeur nomme tout de suite le fichier
+  manquant au lieu d'échouer au bout de dix minutes.
 
 ---
 
@@ -578,8 +662,8 @@ joignez `<UT2004>\System\UT2004.log` (voir [Signaler un problème](docs/GUIDE.md
 
 ### 🗺️ Feuille de route (idées, sans promesse)
 
-- **Traduction française** : sous-titres, menus, HUD et objectifs en français (les voix restent en anglais),
-  avec un choix de langue dans les options et dans l'installeur.
+- **Traductions** : le français et l'allemand sont arrivés dans la v0.1.8 en premières versions ; la relecture par
+  la communauté et d'autres langues sont les bienvenues.
 - **Réplicateurs** : la version de 2005 contient encore du code et des modèles de Réplicateurs inutilisés (le
   Réplicateur araignée, la reine, un Réplicateur jouable avec son propre HUD), issus d'une mission coupée. Nous
   regarderons s'il est possible de leur redonner vie.

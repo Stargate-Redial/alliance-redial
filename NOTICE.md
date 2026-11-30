@@ -11,7 +11,8 @@ JoWooD Productions, Microsoft or Epic Games, nor by any other rights holder.
 *Unreal Engine* are trademarks of Epic Games. *Xbox* is a trademark of Microsoft. They are used here only to
 describe what this software works with.
 
-**No game data is included or distributed**, apart from one title picture (see *Game material* below).
+**No game data is included or distributed**, apart from one title picture and the subtitles of the interlude
+conversations (see *Game material* below).
 Neither this repository nor the installer contains any other executable, package, map, texture, mesh, animation,
 sound, music, speech, script source, configuration or other file from the game, or any file generated from them. The installer works on a copy of the 2019 release that the
 user obtains independently; every converted file is created locally on the user's machine and stays there.
@@ -39,8 +40,8 @@ par aucun autre ayant droit. *Stargate SG-1* et les noms et marques associés ap
 *Unreal Tournament* et *Unreal Engine* sont des marques d'Epic Games ; *Xbox* est une marque de Microsoft. Ils
 ne sont cités que pour décrire ce avec quoi ce logiciel fonctionne.
 
-**Aucune donnée du jeu n'est incluse ni distribuée**, hormis une image de titre (voir *Game material*
-ci-dessous). L'installeur travaille sur une copie de la publication de
+**Aucune donnée du jeu n'est incluse ni distribuée**, hormis une image de titre et les sous-titres des
+conversations des intermèdes (voir *Game material* ci-dessous). L'installeur travaille sur une copie de la publication de
 2019 que l'utilisateur se procure lui-même ; chaque fichier converti est créé sur sa machine et y reste. Si vous
 êtes ayant droit et vous opposez à ce projet, ouvrez une issue ou contactez les mainteneurs : le projet s'y
 conformera.
@@ -53,14 +54,40 @@ avis n'est pas un avis juridique.
 ## Game material
 
 The installer window shows one title picture: the splash screen of the 2005 prototype *Stargate SG-1: The
-Alliance* (Perception), cropped. It is shown for identification only; all rights belong to their owners. It is the
-only material from the game in the installer, and the notice above still applies: this project is not affiliated
-with or endorsed by any rights holder.
+Alliance* (Perception), cropped. It is shown for identification only; all rights belong to their owners.
+
+The installer also carries the subtitles of the interlude conversations (`SGInterludes.int`, installed into the mod's
+`System` folder). The Stargate Redial project wrote them from the dialogue recordings of the 2005 prototype; the
+2005 build has no subtitles for these lines. The dialogue and its text belong to their owners; the subtitles are
+provided so that the conversations can be followed, for identification and accessibility only.
+
+The installer also carries translations of the game's text (`install/l10n/<language>/`, installed into the
+mod's `System` folder; the game shows them when that language is chosen in Options or in the launcher). They were
+made from the project's translation table. Translations: French, the Stargate Redial project; German, Gate
+Wanderers. The original text belongs to its owners; the translations are provided so that more players can follow
+the game, for accessibility only.
+
+The title picture, these subtitles and these translations are the only material from the game in the installer, and
+the notice above still applies: this project is not affiliated with or endorsed by any rights holder.
 
 *En français :* la fenêtre de l'installeur affiche une image de titre : l'écran de démarrage du prototype de 2005
 *Stargate SG-1: The Alliance* (Perception), recadré. Elle n'est montrée qu'à des fins d'identification ; tous les
-droits appartiennent à leurs propriétaires. C'est le seul élément du jeu présent dans l'installeur, et l'avis
-ci-dessus s'applique toujours : ce projet n'est ni affilié à, ni soutenu par aucun ayant droit.
+droits appartiennent à leurs propriétaires.
+
+L'installeur contient aussi les sous-titres des conversations des intermèdes (`SGInterludes.int`, installé dans le
+dossier `System` du mod). Le projet Stargate Redial les a écrits à partir des enregistrements des dialogues du
+prototype de 2005 ; la version de 2005 n'a pas de sous-titres pour ces répliques. Les dialogues et leur texte
+appartiennent à leurs propriétaires ; les sous-titres ne servent qu'à suivre les conversations, à des fins
+d'identification et d'accessibilité.
+
+L'installeur contient aussi des traductions du texte du jeu (`install/l10n/<langue>/`, installées dans le dossier
+`System` du mod ; le jeu les affiche quand cette langue est choisie dans les Options ou dans le lanceur). Elles ont
+été faites à partir de la table de traduction du projet. Traductions : français, le projet Stargate Redial ;
+allemand, Gate Wanderers. Le texte original appartient à ses propriétaires ; les traductions ne servent qu'à rendre
+le jeu accessible à plus de joueurs.
+
+L'image de titre, ces sous-titres et ces traductions sont les seuls éléments du jeu présents dans l'installeur, et l'avis ci-dessus
+s'applique toujours : ce projet n'est ni affilié à, ni soutenu par aucun ayant droit.
 
 The README on GitHub shows one frame of the E3 2005 trailer (JoWooD Productions / Perception), with a play button
 added, as a link to the trailer on YouTube, and three screenshots of the game running with Redial. They are shown
