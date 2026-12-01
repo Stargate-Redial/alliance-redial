@@ -3,7 +3,7 @@
 
 <p align="center">
   <a href="docs/img/shot1.jpg"><img src="docs/img/shot1.jpg" width="32%" alt="Carter, O'Neill and Teal'c in the SGC control room (campaign)"></a>
-  <a href="docs/img/shot2.jpg"><img src="docs/img/shot2.jpg" width="32%" alt="Teal'c and Carter at the Stargate in the jungle at night (campaign)"></a>
+  <a href="docs/img/shot2.jpg"><img src="docs/img/shot2.jpg" width="32%" alt="Teal'c at the Stargate in the Mission 2 jungle at night, grass everywhere (campaign)"></a>
   <a href="docs/img/shot3.jpg"><img src="docs/img/shot3.jpg" width="32%" alt="Daniel Jackson with a Zat'nik'tel in the crystal caves (campaign)"></a>
 </p>
 
