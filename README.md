@@ -38,6 +38,11 @@ fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. 
    *Play*. Next time, start the game from its Start menu or desktop shortcut: it checks for updates automatically and installs them in one
    click.
 
+**Linux (unofficial):** the [Gate Wanderers](https://gatewanderers.de/redial/) community maintains an Arch Linux
+package, [`stargate-redial` on the AUR](https://aur.archlinux.org/packages/stargate-redial). It downloads the same
+files, checks them and our release signature, then builds the game on your PC to run with Proton/Wine. Questions
+about that package go to its maintainers.
+
 ## 🎬 The 2005 trailer
 
 <p align="center">
@@ -326,6 +331,7 @@ Open an [issue](https://github.com/Stargate-Redial/alliance-redial/issues) or as
 - **CVLT OF OSIRIS**, who dumped this Xbox build and released it in 2019, and **Hidden Palace**, who documented
   it.
 - **Perception**, who made *The Alliance* on **Epic Games'** Unreal Engine 2.5.
+- **Gate Wanderers**, for the German translation, their servers and the Arch Linux package.
 
 ---
 
@@ -389,6 +395,11 @@ sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous fau
 4. **Installez, puis jouez.** La fenêtre trouve seule le `.7z` et UT2004 : cliquez sur *Installer* (quelques
    minutes), puis sur *Jouer*. Les fois suivantes, lancez le jeu par son raccourci du menu Démarrer ou du bureau : il cherche seul les
    mises à jour et les installe en un clic.
+
+**Linux (non officiel) :** la communauté [Gate Wanderers](https://gatewanderers.de/redial/) maintient un paquet
+Arch Linux, [`stargate-redial` sur l'AUR](https://aur.archlinux.org/packages/stargate-redial). Il télécharge les
+mêmes fichiers, vérifie leurs empreintes et notre signature, puis construit le jeu sur votre PC pour le lancer avec
+Proton/Wine. Pour toute question sur ce paquet, adressez-vous à ses mainteneurs.
 
 ### 🎬 La bande-annonce de 2005
 
@@ -707,6 +718,7 @@ joignez `<UT2004>\System\UT2004.log` (voir [Signaler un problème](docs/GUIDE.md
 - **CVLT OF OSIRIS**, qui a extrait cette version Xbox et l'a publiée en 2019, et **Hidden Palace**, qui l'a
   documentée.
 - **Perception**, qui a créé *The Alliance* sur l'Unreal Engine 2.5 d'**Epic Games**.
+- **Gate Wanderers**, pour la traduction allemande, leurs serveurs et le paquet Arch Linux.
 
 ---
 
