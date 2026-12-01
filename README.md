@@ -178,7 +178,8 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 - The P90's shell casings drop downward, out of the bottom of the gun as on the real weapon (not in 2005, where they flew up and to the right).
 - Bodies and battle marks stay longer: in single player a body stays 120 seconds before it can be removed (2005: 30), and bullet holes, scorch marks and blood pools stay 60 seconds, even when you look away (2005: 5 seconds, gone a second after leaving the screen); at most 150 at once (not in 2005).
 - As in the PC version's playthrough: knee-high grass on the Mission 02 jungle maps, the light beams of the Jaffa lamp
-  posts there, matte dark metal transport rings and the Haaken energy shield's glowing blades.
+  posts there, matte dark metal transport rings, the Haaken energy shield's glowing blades, and sparks when bullets hit
+  metal grates or the armour of Jaffa, Haaken and Kull (armour hits also ring like metal now instead of bleeding).
 - Mission 07 B: the palace tower stays in view on the way to the palace instead of vanishing and popping back in.
 
 **🖥️ Made for PC**
@@ -193,7 +194,7 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   lights and consoles, windows shatter again, and an optional depth of field blurs the scenery around your scope's
   target.
 - Draw distance and shadows at their maximum: scenery no longer appears a short way ahead of you, the Mission 02
-  grass reaches further and fades out softly, tree and scenery shadows reach about 300 metres (the forty nearest of
+  grass grows everywhere up to the fog (baked by the installer, an option), tree and scenery shadows reach about 300 metres (the forty nearest of
   each) and fade in far away instead of popping, character and vehicle shadows reach 76 and 95 metres, and the fog
   no longer switches at once in a few map pockets.
 - A QWERTZ keyboard preset (German, Austrian, Swiss and most Central European keyboards) next to QWERTY and AZERTY:
@@ -539,7 +540,8 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
 - Les corps et les traces de combat restent plus longtemps : en solo, un corps reste 120 secondes avant de pouvoir disparaître (2005 : 30), et les impacts de balles, traces d'explosion et flaques de sang restent 60 secondes, même quand on détourne le regard (2005 : 5 secondes, effacés une seconde après avoir quitté l'écran) ; 150 au plus en même temps (pas dans le jeu de 2005).
 - Comme dans la vidéo de la version PC : de l'herbe à hauteur de genou sur les cartes de jungle de la mission 02, le
   faisceau de lumière des lampadaires jaffas de ces cartes, des anneaux de transport en métal sombre mat et les lames
-  lumineuses du bouclier d'énergie Haaken.
+  lumineuses du bouclier d'énergie Haaken, et des étincelles quand les balles touchent une grille métallique ou l'armure
+  des Jaffas, des Haakens et des Kulls (l'armure touchée sonne aussi comme du métal au lieu de saigner).
 - Mission 07 B : la tour du palais reste visible sur le chemin du palais au lieu de disparaître puis de réapparaître.
 
 **🖥️ Pensé pour le PC**
@@ -554,7 +556,7 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   revient sur les lumières et les consoles, les vitres éclatent de nouveau, et une profondeur de champ en option floute
   le décor autour de la cible de votre lunette.
 - Distance d'affichage et ombres au maximum : le décor n'apparaît plus à quelques pas devant vous, l'herbe de la
-  mission 02 porte plus loin et s'estompe en douceur, les ombres des arbres et du décor portent à environ 300 mètres
+  mission 02 pousse partout jusqu'au brouillard (préparée par l'installeur, en option), les ombres des arbres et du décor portent à environ 300 mètres
   (les quarante plus proches de chaque sorte) et apparaissent en fondu au loin au lieu de surgir, les ombres des
   personnages et des véhicules portent à 76 et 95 mètres, et le brouillard ne change plus d'un coup dans quelques
   recoins des cartes.

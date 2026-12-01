@@ -23,7 +23,7 @@ Contents: [Install](#install) · [Installer details](#installer-details) · [Fir
   1 GB), from <https://archive.org/details/StargateSG1TheAlliance20051215>. You do not need to extract it.
 - **The installer**: `Stargate-Redial-Alliance-v0.1-win64.zip` from the
   [Releases page](https://github.com/Stargate-Redial/alliance-redial/releases).
-- About **9 GB** of free space and an **Internet connection** during the installation (it downloads helper
+- About **11.5 GB** of free space (9 GB without the baked Mission 2 grass) and an **Internet connection** during the installation (it downloads helper
   programs from their official pages, checked against known hashes).
 
 ### Steps
@@ -39,7 +39,8 @@ Contents: [Install](#install) · [Installer details](#installer-details) · [Fir
      and links to the patch page.
    - **Install**: *Put a shortcut on the desktop* is ticked (untick it if you do not want one; the Start menu
      always gets one), keep *Check for updates when the game starts* ticked (see
-     [Updating](#updating-and-uninstalling)), then click *Install*.
+     [Updating](#updating-and-uninstalling)) and *Grass everywhere in Mission 2 (+2.4 GB disk, +1.4 GB memory)* ticked (untick it to save 2.4 GB of disk and
+     1.4 GB of memory: the grass then grows only near you), then click *Install*.
 3. Wait. The window shows each step with a tick, the overall progress and the time left: about 3 minutes on an
    8-core PC, 5 to 6 minutes on a 4-core one, plus the extraction of the archive. *Cancel* stops safely.
 4. Click **Play**. Later, start **Stargate Redial - The Alliance** from the Start menu or the desktop (or in
@@ -78,7 +79,8 @@ The exact figures, the installer's options, what it writes on your PC, and how u
   <https://www.oldunreal.com/downloads/ut2004/full-game-installers/>.
 - Nothing else: Python, ffmpeg and 7-Zip are **not** needed. The installer needs an Internet connection: it
   downloads an ffmpeg build for the audio (about 28 MB, once) from its official page, checked against a pinned
-  SHA-256 hash. Plan about 9 GB of free space (work folder up to 6.5 GB, mod 2.5 GB).
+  SHA-256 hash. Plan about 11.5 GB of free space (work folder up to 6.5 GB, mod 4.9 GB, 2.5 GB without the
+  baked Mission 2 grass).
 
 ### Install details
 
@@ -115,6 +117,7 @@ app\tools\sgredial.exe --help
 | `--skies keep` | keeps the 2005 sky textures (by default the installer smooths their compression blocks and stores them uncompressed) |
 | `--desktop-shortcut` | also puts the launcher on your desktop (the Start menu always gets it) |
 | `--no-update-check` | the Play shortcut starts the game directly, without checking for a new version |
+| `--no-baked-grass` | does not bake the Mission 2 grass (saves 2.4 GB of disk and up to 1.4 GB of memory; the grass then grows only near you) |
 | `--keyboard qwerty\|azerty\|qwertz` | key preset (default: from your Windows keyboard layout; the game's Options > Controls page can switch it later) |
 | `--gamepad on\|off` | forces the controller on or off and records your choice (the game otherwise turns on a controller it finds at start) |
 | `--reset-keys` (or `--reset-video`, `--reset-pad`) | restores the default keys, video settings or pad layout; installs and updates otherwise keep yours |
@@ -620,7 +623,7 @@ Sommaire : [Installation](#installation) · [Détails de l'installeur](#détails
   (environ 1 Go), sur <https://archive.org/details/StargateSG1TheAlliance20051215>. Inutile de la décompresser.
 - **L'installeur** : `Stargate-Redial-Alliance-v0.1-win64.zip` sur la
   [page Releases](https://github.com/Stargate-Redial/alliance-redial/releases).
-- Environ **9 Go** d'espace libre et une **connexion Internet** pendant l'installation (des programmes d'aide
+- Environ **11,5 Go** d'espace libre (9 Go sans l'herbe précalculée de la mission 2) et une **connexion Internet** pendant l'installation (des programmes d'aide
   sont téléchargés depuis leurs pages officielles et vérifiés par leur empreinte).
 
 #### Étapes
@@ -637,7 +640,8 @@ Sommaire : [Installation](#installation) · [Détails de l'installeur](#détails
      fenêtre l'indique avec un lien vers la page du patch.
    - **Installation** : *Mettre un raccourci sur le bureau* est cochée (décochez-la si vous n'en voulez pas ; le
      menu Démarrer en reçoit toujours un), laissez cochée *Vérifier les mises à jour au lancement du jeu* (voir
-     *Mise à jour et désinstallation*), puis cliquez sur *Installer*.
+     *Mise à jour et désinstallation*) et *Herbe partout dans la mission 2 (+2,4 Go de disque, +1,4 Go de mémoire)* (décochez-la pour économiser 2,4 Go de disque et 1,4 Go de
+     mémoire : l'herbe ne pousse alors qu'autour de vous), puis cliquez sur *Installer*.
 3. Patientez. La fenêtre coche chaque étape et montre l'avancement et le temps restant : environ 3 minutes sur
    un PC à 8 cœurs, 5 à 6 minutes avec 4 cœurs, plus l'extraction de l'archive. *Annuler* arrête proprement.
 4. Cliquez sur **Jouer**. Plus tard, lancez **Stargate Redial - The Alliance** depuis le menu Démarrer ou le
@@ -680,7 +684,8 @@ jour et de la désinstallation.
   d'OldUnreal, <https://www.oldunreal.com/downloads/ut2004/full-game-installers/>.
 - Rien d'autre : ni Python, ni ffmpeg, ni 7-Zip. L'installeur a besoin d'Internet : il télécharge depuis sa page
   officielle, en vérifiant son SHA-256, un ffmpeg pour l'audio (environ 28 Mo, une seule fois). Prévoyez environ
-  9 Go d'espace libre (dossier de travail jusqu'à 6,5 Go, mod 2,5 Go).
+  11,5 Go d'espace libre (dossier de travail jusqu'à 6,5 Go, mod 4,9 Go, 2,5 Go sans l'herbe précalculée de la
+  mission 2).
 
 #### Détails de l'installation
 
@@ -719,6 +724,7 @@ app\tools\sgredial.exe --help
 | `--skies keep` | garde les textures de ciel de 2005 (par défaut l'installeur lisse leurs blocs de compression et les stocke sans compression) |
 | `--desktop-shortcut` | place aussi le lanceur sur votre bureau (le menu Démarrer le reçoit toujours) |
 | `--no-update-check` | le raccourci Jouer lance directement le jeu, sans chercher de nouvelle version |
+| `--no-baked-grass` | ne précalcule pas l'herbe de la mission 2 (économise 2,4 Go de disque et jusqu'à 1,4 Go de mémoire ; l'herbe ne pousse alors qu'autour de vous) |
 | `--keyboard qwerty\|azerty\|qwertz` | disposition des touches (par défaut d'après le clavier Windows ; la page Options > Controls du jeu peut la changer ensuite) |
 | `--gamepad on\|off` | force la manette activée ou désactivée et enregistre votre choix (sinon le jeu active une manette trouvée au démarrage) |
 | `--reset-keys` (ou `--reset-video`, `--reset-pad`) | rétablit les touches, les réglages vidéo ou la disposition de la manette par défaut ; sinon installations et mises à jour gardent les vôtres |

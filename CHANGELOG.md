@@ -419,13 +419,26 @@ Each entry says why it exists. No game data is in this repository; all fixes are
   touched the body again while its ragdoll was being set up, and the Zat's disintegration of a fallen body removed
   it halfway through ("Assertion failed: ragIx != INDEX_NONE" or "!actor->bDeleteMe"). That touch is now ignored
   during the setup; a later Zat hit still makes the body disappear, as in 2005.
+- **Bullets on armour hit metal.** The 2005 data marks the armour of the Jaffa (head, neck, shoulders, chest
+  and feet, depending on the rank), of the Haaken (shoulders, arms, torso) and of the Kull (all over) as metal: a
+  bullet there makes the metal impact sound and draws no blood. The port's engine never found which bone a bullet
+  hit (its bone search finds nothing on the game's characters), so every hit counted as flesh: blood puffs and
+  flesh sounds on solid armour. The port now finds the bone itself; unarmoured parts (legs, forearms...) still
+  bleed. Damage is unchanged.
 
 ## Additions for PC playability and modern standards
 
 - **Grass on the Mission 02 jungle maps.** The Xbox build has none there, the PC version's playthrough shows knee-high grass
   on the grassy ground of M02A to M02D. Grass clumps (the game's own M02_deco_grass_03_clamp mesh) now grow where the grass ground layers are
-  painted and fade out with distance. They reach about 45 metres and fade out softly over the last 25 (they
-  stopped at 25 metres before); further costs too much frame rate (the engine draws every clump).
+  painted. By default the installer bakes them, at full density, into large static meshes on your PC (about
+  30 seconds; 2.4 GB on disk, 1 to 1.4 GB more memory on these maps): the grass covers every painted slope and
+  clearing up to the fog, lit by the moon like the engine's grass, and the frame rate is higher than with the
+  engine's grass (the M02A meadow on the test PC: 144 (about 210 without the cap) frames per second on foot, 144 (about 225 to 250 without the cap) in a vehicle, with the
+  usual 144 cap). With the installer option *Grass everywhere in Mission 2 (+2.4 GB disk, +1.4 GB memory)* unticked (or `bBakedGrass=False` under
+  `[SGBase.SGDrawDistance]` in `SGAlliance.ini`), the maps keep the engine's grass, which UT2004 draws one clump at
+  a time: full height up to about 23 metres, gone by 30 on foot; in a vehicle (the camera sits 15 metres behind
+  it) the grass around the vehicle stays as dense as on foot, a lighter edge reaches 53 metres and a sparse low
+  carpet of wide clumps reaches 114 metres (about 130 frames per second in a vehicle in the meadow on the test PC).
 - **Lamp beams and transport rings as in the PC version's playthrough.** The 63 Jaffa lamp posts of M02A to
   M02D send up their pale light beam (drawn unlit, at four times the texture's opacity; it did not show before).
   The transport rings are matte dark metal instead of bright chrome, with no reflection layer, as in the PC
@@ -434,6 +447,10 @@ Each entry says why it exists. No game data is in this repository; all fixes are
   the 2005 data, so the Xbox build drew six grey rods and no blades. The fan of 24 blades now glows white-violet
   and see-through on both sides (the game's own `GEN_shockwave` texture, drawn additively) and the six spines
   are black, close to the PC footage. Same for every Haaken shield, the player's included.
+- **Sparks on armour and metal grates, as in the PC version's playthrough.** In the PC footage, bullets on Jaffa
+  armour throw sparks; the 2005 data gives metal-grate surfaces no hit effect at all. Bullets on Jaffa, Haaken and
+  Kull armour and on metal grates (the M12 smelter cladding, gratings...) now throw small metal sparks, the game's
+  own hit effect for metal walls.
 - **Mission 07 B: the palace tower stays in view on the way to the palace.** The 2005 map tells the yard south of
   the West Gate checkpoint not to draw the part of the city the tower is seen through, so the 300-metre tower
   vanished about 176 m from the palace objective and popped back in a few steps further on. That yard now draws it.
