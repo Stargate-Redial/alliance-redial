@@ -73,6 +73,10 @@ change in a later version if the project decides so.
   window too.
 - **Direct3D 11 is experimental** (Options → Video → Renderer): with anti-aliasing, character shadows can show
   square blocks, and text is softer than with Direct3D 9.
+- **Our Direct3D 9 effects** (anti-aliasing, sharpening, ambient occlusion, per-pixel lighting) work with Direct3D 9
+  only. With motion blur on, the ambient occlusion is not drawn on the scenery.
+- **HD textures**: an original texture package that differs from the one an HD file was made from keeps its original
+  textures (the installer logs it). HD 4K needs more video memory than HD 2K and lowers the frame rate.
 - **Controller**: read through DirectInput. LT and RT pressed together cancel out, there is no rumble, the
   controller switched on after the game started needs Options, Controls, Controller, Detect (restart), only the first game controller is read, and the layout
   assumes an Xbox-style controller.
@@ -189,6 +193,11 @@ des bugs du portage. Certains pourront changer dans une version future si le pro
   l'applique aussi en fenêtre.
 - **Direct3D 11 est expérimental** (Options → Video → Renderer) : avec l'anticrénelage, les ombres des
   personnages peuvent montrer des blocs carrés, et le texte est moins net qu'avec Direct3D 9.
+- **Nos effets Direct3D 9** (anticrénelage, netteté, occlusion ambiante, éclairage par pixel) ne marchent qu'avec
+  Direct3D 9. Avec le flou de mouvement, l'occlusion ambiante n'est pas dessinée sur le décor.
+- **Textures HD** : un paquet de textures d'origine différent de celui à partir duquel un fichier HD a été fait garde
+  ses textures d'origine (l'installeur le note dans son journal). La HD 4K prend plus de mémoire vidéo que la HD 2K et
+  fait baisser la fréquence d'images.
 - **Manette** : lue par DirectInput. LT et RT pressées ensemble s'annulent, il n'y a pas de vibrations, la manette
   allumée après le lancement du jeu demande Options, Controls, Controller, Detect (restart), seule la première manette est lue, et la disposition suppose une
   manette de type Xbox.

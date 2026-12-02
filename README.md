@@ -13,7 +13,7 @@
 
 The unreleased *Stargate SG-1: The Alliance* (an Xbox prototype from December 2005), as a native PC port. It runs
 on the **Unreal Tournament 2004** engine with the OldUnreal patch, so you need UT2004 to play. A [Stargate Redial](https://github.com/Stargate-Redial)
-fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.1.6**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
+fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.1.9**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Apart from its title picture, no game data is included: the installer rebuilds the game on your PC from your
 > own copy of the 2019 release. Fan project, not affiliated with or endorsed by MGM, Perception, JoWooD,
@@ -34,8 +34,8 @@ fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. 
 3. **The installer.** Download `Stargate-Redial-Alliance-v<version>-win64.zip` from the
    [Releases page](https://github.com/Stargate-Redial/alliance-redial/releases), extract it and run
    **Stargate Redial Setup.exe** (if SmartScreen appears: *More info*, then *Run anyway*).
-4. **Install, then play.** The window finds the `.7z` and UT2004 by itself: click *Install* (a few minutes), then
-   *Play*. Next time, start the game from its Start menu or desktop shortcut: it checks for updates automatically and installs them in one
+4. **Install, then play.** The window finds the `.7z` and UT2004 by itself: choose the textures (HD 2K by default;
+   Original downloads nothing), click *Install* (a few minutes), then *Play*. Next time, start the game from its Start menu or desktop shortcut: it checks for updates automatically and installs them in one
    click.
 
 **Linux (unofficial):** the [Gate Wanderers](https://gatewanderers.de/redial/) community maintains an Arch Linux
@@ -96,6 +96,27 @@ See [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) and the [CHANGELOG](CHANGELOG.md).
 ## ✨ What Redial brings
 
 A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
+
+**🎨 New in v0.1.9: the graphics update**
+- **Optional HD textures, 2K or 4K** (not in 2005): the 2005 textures upscaled, for a sharper world, characters,
+  weapons, vehicles and interface. They are published in a separate repository,
+  [alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), and downloaded only if you choose them: HD 2K is the
+  installer's default (about 1.2 GB to download, 3 GB on disk), HD 4K adds four-times textures for close-ups (1.5 GB
+  more, 5.8 GB on disk), Original downloads nothing. Change the level at any time without reinstalling (Options →
+  Video → HD Textures, or *Change only the textures* in the installer window): only the files you do not have are
+  downloaded, and fixes to the HD files arrive by themselves when you start the game. Online, players with and
+  without HD textures play together.
+- **A sharp interface** with the HD textures: HUD, menus, portraits, loading screens and fonts, at their 2005 size.
+- **Graphics Quality presets** Low / Medium / High / Extra (Custom when you change one setting) at the top of Options →
+  Video, and a **Grass** row for Mission 2 (Off / Near / Medium / Everywhere, no reinstall; the baked grass now
+  follows the foliage setting).
+- **Our own Direct3D 9 effects** (not in 2005): anti-aliasing (Auto: MSAA 4x with smooth grass edges where the
+  graphics card supports it, else our Post smoothing), sharpening, ambient occlusion (Extra preset) and per-pixel
+  lighting of characters, weapons and vehicles with their 2005 normal maps. The installer puts our `d3d9.dll` in
+  UT2004's `System` folder (inactive outside Stargate Redial); a `d3d9.dll` of another tool (ReShade, dgVoodoo...) is
+  kept as `d3d9_sgaa_next.dll` and still works; uninstalling puts it back.
+- **Motion blur** as an option with a strength slider, off by default (not in 2005).
+- **One Video page** that scrolls (mouse wheel, scroll bar, keys, controller), with an Effects section.
 
 **🧩 The 2005 game, restored and fixed**
 - Last Man Standing is back in the multiplayer mode list.
@@ -166,6 +187,7 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 - The interludes and briefings between missions are heard in the campaign: about half an hour of 2005 recordings that no
   2005 map plays, over the 2005 loading art with the speaker's name and portrait, and with subtitles (written by the
   project from the recordings, included). New Game starts with the prologue and the last mission ends with the coda.
+- In the interludes, Thor, Walter and the Grey show their 2005 portrait next to their name, like the SG-1 team.
 - Hi-detail 2005 models that no map used now replace the simple ones in 28 maps (Mission 10, Mission 13, Mission
   16, the SGC scenes and five multiplayer maps), with the same collision: rounder pipes and railings, real steps,
   riveted machinery, sharper SGC textures. The multiplayer maps change too: servers and players need the same version.
@@ -173,8 +195,14 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   its hillsides, and the box floating above the M16E camp tent.
 - Cutscenes keep their black bars with bloom on, checkpoints say "Checkpoint Saved" as in 2005, and the staff
   weapon shows its crackling arcs in first person while it charges.
+- Breakable walls and crates are lit as in 2005: the M17B breakable wall no longer glows bright yellow and the M18A
+  crates no longer go black (the characters' fill lights reached them).
+- The Hummvee's roof camouflage net is back: it showed as a plain grey grid.
 
 **🛠️ Changes not in the 2005 game**
+- Every speaker of the interludes has a portrait (not in 2005): General Hammond, Jacob Carter, Jonas Quinn, Oma
+  Desala, Shifu, Sgt. Siler, Anubis and the First Prime of Anubis show a picture from the TV series next to their
+  name, framed like the 2005 portraits of the SG-1 team (© MGM, credits under Legal).
 - The event horizon is round (not in 2005). In the 2005 data the horizon is an upright oval that spills over the inner ring at the top and bottom of the gate; it is now a circle that fits the opening.
 - The gate's symbol ring is brought forward (not in 2005). In the 2005 data the ring sits 33-38 units deep, behind the horizon; it is moved 33 units forward so the symbols show.
 - Blood (option OFF by default). Options, Video, Blood: pools of blood under bodies and splats on walls and floors where a character is hit. The spray of the flesh-hit blood effect, which looked like a fountain, is also toned down (not in 2005).
@@ -248,12 +276,17 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 - Bots look for the other players on big maps (Deathmatch and Team Deathmatch) instead of wandering after items,
   and a bot stuck at the top of a ladder lets go of it.
 - Team games with bots have even teams: Team Deathmatch on Subterranean is 3 against 3 instead of 4 against 3.
+- Sounds that were lost online are heard on every PC: other players' and bots' automatic fire, Zat hits, grenade
+  blasts and your own staff shot. Other players' bullet impacts now show and sound on your screen, and the game mixes
+  128 sounds at once by default (with 32, busy fights dropped sounds).
 
 **⚙️ Easy to live with**
-- **French and German**: menus, HUD, subtitles, objectives and briefings in French or German (the voices stay in
-  English). First drafts, open to proofreading by the community. A new install follows your Windows language;
+- **French and German**: menus, HUD, subtitles, objectives, briefings and interlude titles in French or German (the
+  voices stay in English). First drafts, open to proofreading by the community. A new install follows your Windows language;
   Options → Language changes it. Online, game messages show in each player's own language.
-- One-click automatic updates, with your settings and saves kept.
+- One-click automatic updates, with your settings and saves kept. The update window shows your options (grass, HD
+  textures, keyboard, controller) with your previous choices, and an update no longer deletes the baked Mission 2
+  grass.
 - Your solo progress at a glance: a percentage in the Single Player menu, a tick on every chapter you finished,
   and Chapter Selection opens on the one you are at.
 - *Continue* in the Single Player menu too, and no profile to manage: the game makes one for you.
@@ -275,7 +308,8 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 
 - The installer is not signed: Windows SmartScreen may warn you. Click *More info*, then *Run anyway*.
 - Windows 11 *Smart App Control*, when on, blocks unsigned programs: the installer cannot run there.
-- Plan about 9 GB of free space and an Internet connection during the install.
+- Plan about 10 GB of free space (plus 3 GB for HD 2K textures, 6 GB for HD 4K) and an Internet connection during
+  the install.
 
 More: [player guide](docs/GUIDE.md) · [installer details](docs/GUIDE.md#installer-details) (options, files written,
 updating, uninstalling) · [known issues](docs/KNOWN_ISSUES.md) · [cheats](docs/CHEATS.md) ·
@@ -332,6 +366,8 @@ Open an [issue](https://github.com/Stargate-Redial/alliance-redial/issues) or as
   it.
 - **Perception**, who made *The Alliance* on **Epic Games'** Unreal Engine 2.5.
 - **Gate Wanderers**, for the German translation, their servers and the Arch Linux package.
+- **BlueAmulet**, **Kim2091** and **Helaman**, authors of the ESRGAN models 1x-BC1-smooth2, 4x-UltraSharp and
+  4xNomos8kSC, with which the optional HD textures were made ([NOTICE.md](NOTICE.md)).
 
 ---
 
@@ -344,6 +380,13 @@ character and logo belongs to its owner.
 - **What we publish:** our own work (installer, tools, documents) and one title picture credited in
   [NOTICE.md](NOTICE.md). The installer holds no file from the game, and nothing built from one. This page also
   shows a frame of the 2005 trailer and screenshots of the game running with Redial, for illustration only.
+- **Interlude portraits:** the interlude speaker portraits for General Hammond, Jacob Carter, Jonas Quinn, Oma Desala, Shifu, Sgt. Siler, Dr. Fraiser, Anubis and the First Prime of Anubis are images
+  from the *Stargate SG-1* television series, © MGM, used in this free, non-commercial fan project; removed on
+  request ([NOTICE.md](NOTICE.md)).
+- **Optional HD textures:** the HD 2K and 4K textures are copies of the 2005 textures, upscaled with ESRGAN models
+  (credits in [NOTICE.md](NOTICE.md)). They are published apart from this repository, in
+  [alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), free and for non-commercial use only, downloaded
+  only when you choose them, and removed on request.
 - **What stays with you:** the installer turns *your* copy of the 2019 release into a PC game on *your* PC. The files
   it generates come from the game: do not upload, share, bundle or sell them, and do not let a server hand them
   out (see [docs/SERVER.md](docs/SERVER.md)).
@@ -369,7 +412,7 @@ Made by the **Stargate Database team** · [stargatedatabase.link](https://starga
 
 Le prototype inédit *Stargate SG-1: The Alliance* (version Xbox de décembre 2005), en portage PC natif. Il tourne
 sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous faut donc UT2004 pour jouer. Un projet de fans
-[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.1.6**. Retrouvez la communauté sur
+[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.1.9**. Retrouvez la communauté sur
 [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Hormis son image de titre, aucune donnée du jeu n'est incluse : l'installeur reconstruit le jeu sur votre PC à
@@ -392,8 +435,8 @@ sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous fau
    [page Releases](https://github.com/Stargate-Redial/alliance-redial/releases), décompressez-le et lancez
    **Stargate Redial Setup.exe** (si SmartScreen s'affiche : *Informations complémentaires*, puis *Exécuter quand
    même*).
-4. **Installez, puis jouez.** La fenêtre trouve seule le `.7z` et UT2004 : cliquez sur *Installer* (quelques
-   minutes), puis sur *Jouer*. Les fois suivantes, lancez le jeu par son raccourci du menu Démarrer ou du bureau : il cherche seul les
+4. **Installez, puis jouez.** La fenêtre trouve seule le `.7z` et UT2004 : choisissez les textures (HD 2K par
+   défaut ; Originales ne télécharge rien), cliquez sur *Installer* (quelques minutes), puis sur *Jouer*. Les fois suivantes, lancez le jeu par son raccourci du menu Démarrer ou du bureau : il cherche seul les
    mises à jour et les installe en un clic.
 
 **Linux (non officiel) :** la communauté [Gate Wanderers](https://gatewanderers.de/redial/) maintient un paquet
@@ -458,6 +501,30 @@ Voir [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md#français) et le [CHANGELOG](CHANGEL
 ### ✨ Ce qu'apporte Redial
 
 Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste complète) :
+
+**🎨 Nouveau dans la v0.1.9 : la mise à jour graphique**
+- **Textures HD facultatives, 2K ou 4K** (pas dans le jeu de 2005) : les textures de 2005 agrandies, pour un décor,
+  des personnages, des armes, des véhicules et une interface plus nets. Elles sont publiées dans un dépôt séparé,
+  [alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), et téléchargées seulement si vous les choisissez :
+  la HD 2K est le choix par défaut de l'installeur (environ 1,2 Go à télécharger, 3 Go sur le disque), la HD 4K
+  ajoute des textures quatre fois plus grandes pour les objets vus de près (1,5 Go de plus, 5,8 Go sur le disque),
+  Originales ne télécharge rien. Changez de niveau à tout moment sans réinstaller (Options → Vidéo → Textures HD, ou
+  *Changer seulement les textures* dans la fenêtre de l'installeur) : seuls les fichiers qui vous manquent sont
+  téléchargés, et les corrections des fichiers HD arrivent d'elles-mêmes au lancement du jeu. En ligne, joueurs avec
+  et sans textures HD jouent ensemble.
+- **Une interface nette** avec les textures HD : HUD, menus, portraits, écrans de chargement et polices, à leur taille
+  de 2005.
+- **Préréglages Graphics Quality** Low / Medium / High / Extra (Custom dès qu'un réglage change) en haut d'Options →
+  Vidéo, et une ligne **Grass** pour la mission 2 (Off / Near / Medium / Everywhere, sans réinstaller ; l'herbe
+  préparée suit maintenant le réglage de la végétation).
+- **Nos propres effets Direct3D 9** (pas dans le jeu de 2005) : anticrénelage (Auto : MSAA 4x avec des bords d'herbe
+  lisses quand la carte graphique le permet, sinon notre lissage Post), netteté, occlusion ambiante (préréglage
+  Extra) et éclairage par pixel des personnages, des armes et des véhicules avec leurs cartes de normales de 2005.
+  L'installeur place notre `d3d9.dll` dans le dossier `System` de UT2004 (inactif hors de Stargate Redial) ; un
+  `d3d9.dll` d'un autre outil (ReShade, dgVoodoo...) est gardé sous le nom `d3d9_sgaa_next.dll` et continue de
+  fonctionner ; la désinstallation le remet en place.
+- **Flou de mouvement** en option, avec un curseur d'intensité, désactivé par défaut (pas dans le jeu de 2005).
+- **Une seule page Vidéo**, qui défile (molette, barre de défilement, touches, manette), avec une section Effets.
 
 **🧩 Le jeu de 2005, restauré et corrigé**
 - Last Man Standing est de retour dans la liste des modes multijoueur.
@@ -532,6 +599,7 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   d'enregistrements de 2005 qu'aucune carte de 2005 ne joue, sur l'image de chargement de 2005 avec le nom et le
   portrait de celui qui parle, et sous-titrés (sous-titres écrits par le projet à partir des enregistrements,
   inclus). *New Game* commence par le prologue et la dernière mission finit par sa coda.
+- Dans les intermèdes, Thor, Walter et le Gris affichent leur portrait de 2005 à côté de leur nom, comme l'équipe SG-1.
 - Des modèles détaillés de 2005 qu'aucune carte n'utilisait remplacent maintenant les modèles simplifiés dans 28
   cartes (missions 10, 13 et 16, les scènes du SGC et cinq cartes multijoueur), avec les mêmes collisions : tuyaux et
   rambardes arrondis, vraies marches, machines rivetées, textures du SGC plus nettes. Les cartes multijoueur changent
@@ -540,8 +608,16 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   en l'air sur ses collines, et la caisse qui flottait au-dessus de la tente du camp de M16E.
 - Les cinématiques gardent leurs bandes noires avec le bloom, les points de contrôle affichent « Checkpoint Saved »
   comme en 2005, et la lance montre ses arcs crépitants à la première personne pendant qu'elle se charge.
+- Les murs et caisses destructibles sont éclairés comme en 2005 : le mur destructible de M17B ne brille plus en
+  jaune vif et les caisses de M18A ne deviennent plus noires (les lumières d'appoint des personnages les
+  atteignaient).
+- Le filet de camouflage sur le toit du Hummvee est de retour : il s'affichait comme une simple grille grise.
 
 **🛠️ Changements absents du jeu de 2005**
+- Chaque personnage qui parle dans les intermèdes a un portrait (pas dans le jeu de 2005) : le général Hammond, Jacob
+  Carter, Jonas Quinn, Oma Desala, Shifu, le sergent Siler, Anubis et le Premier Prime d'Anubis affichent une image
+  de la série à côté de leur nom, cadrée comme les portraits de l'équipe SG-1 de 2005 (© MGM, crédits dans les
+  mentions légales).
 - L'horizon des événements est rond (pas dans le jeu de 2005). Dans les données de 2005, l'horizon est un ovale debout qui déborde sur l'anneau intérieur en haut et en bas de la porte ; c'est maintenant un cercle qui épouse l'ouverture.
 - L'anneau de symboles de la porte est avancé (pas dans le jeu de 2005). Dans les données de 2005, l'anneau est enfoncé de 33 à 38 unités, derrière l'horizon ; il est avancé de 33 unités pour que les symboles se voient.
 - Le sang (option DÉSACTIVÉE par défaut). Options, Video, Blood : flaques de sang sous les corps et éclaboussures sur les murs et le sol là où un personnage est touché. Le jet de sang d'un impact sur la chair, qui ressemblait à une fontaine, est aussi atténué (pas dans le jeu de 2005).
@@ -625,13 +701,19 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   lieu d'errer après les objets, et un bot coincé en haut d'une échelle la lâche.
 - Les parties en équipe avec des bots ont des équipes égales : le Team Deathmatch de Subterranean se joue à 3
   contre 3 au lieu de 4 contre 3.
+- Les sons perdus en ligne s'entendent sur chaque PC : les tirs en rafale des autres joueurs et des bots, les impacts
+  de Zat, les explosions de grenade et votre propre tir de lance. Les impacts de balles des autres joueurs se voient
+  et s'entendent maintenant chez vous, et le jeu mélange 128 sons à la fois par défaut (avec 32, les combats chargés
+  perdaient des sons).
 
 **⚙️ Simple au quotidien**
-- **Français et allemand** : menus, HUD, sous-titres, objectifs et briefings en français ou en allemand (les voix
-  restent en anglais). Premières versions, ouvertes à la relecture par la communauté. Une nouvelle installation suit
+- **Français et allemand** : menus, HUD, sous-titres, objectifs, briefings et titres des interludes en français ou en
+  allemand (les voix restent en anglais). Premières versions, ouvertes à la relecture par la communauté. Une nouvelle installation suit
   la langue de Windows ; Options → Language la change. En ligne, les messages du jeu s'affichent dans la langue
   de chacun.
-- Mises à jour automatiques en un clic, avec vos réglages et vos sauvegardes conservés.
+- Mises à jour automatiques en un clic, avec vos réglages et vos sauvegardes conservés. La fenêtre de mise à jour
+  montre vos options (herbe, textures HD, clavier, manette) avec vos choix précédents, et une mise à jour ne supprime
+  plus l'herbe préparée de la mission 2.
 - Votre progression solo d'un coup d'œil : un pourcentage dans le menu Solo, une coche sur chaque chapitre terminé,
   et la sélection de chapitre qui s'ouvre sur celui où vous en êtes.
 - *Continue* aussi dans le menu Solo, et aucun profil à gérer : le jeu en crée un pour vous.
@@ -656,7 +738,8 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   *Exécuter quand même*.
 - Le *Contrôle intelligent des applications* de Windows 11, s'il est activé, bloque les programmes non signés :
   l'installeur ne peut pas s'y exécuter.
-- Prévoyez environ 9 Go d'espace libre et une connexion Internet pendant l'installation.
+- Prévoyez environ 10 Go d'espace libre (plus 3 Go pour les textures HD 2K, 6 Go pour la HD 4K) et une connexion
+  Internet pendant l'installation.
 
 Pour aller plus loin : [guide du joueur](docs/GUIDE.md#français) ·
 [détails de l'installeur](docs/GUIDE.md#détails-de-linstalleur) (options, fichiers écrits, mise à jour,
@@ -719,6 +802,8 @@ joignez `<UT2004>\System\UT2004.log` (voir [Signaler un problème](docs/GUIDE.md
   documentée.
 - **Perception**, qui a créé *The Alliance* sur l'Unreal Engine 2.5 d'**Epic Games**.
 - **Gate Wanderers**, pour la traduction allemande, leurs serveurs et le paquet Arch Linux.
+- **BlueAmulet**, **Kim2091** et **Helaman**, auteurs des modèles ESRGAN 1x-BC1-smooth2, 4x-UltraSharp et
+  4xNomos8kSC, avec lesquels les textures HD facultatives ont été faites ([NOTICE.md](NOTICE.md)).
 
 ---
 
@@ -732,6 +817,14 @@ personnages et logos appartiennent à leurs propriétaires.
   dans [NOTICE.md](NOTICE.md). L'installeur ne contient aucun fichier du jeu, rien qui en soit tiré. Cette page
   montre aussi une image de la bande-annonce de 2005 et des captures du jeu lancé avec Redial, à titre
   d'illustration uniquement.
+- **Portraits des intermèdes :** les portraits du général Hammond, de Jacob Carter, Jonas Quinn, Oma Desala, Shifu,
+  du sergent Siler, du docteur Fraiser, d'Anubis et du Premier Prime d'Anubis dans les intermèdes sont des images
+  de la série télévisée *Stargate SG-1*, © MGM, utilisées dans ce projet de fans gratuit et non commercial ;
+  retirées sur simple demande ([NOTICE.md](NOTICE.md)).
+- **Textures HD facultatives :** les textures HD 2K et 4K sont des copies des textures de 2005, agrandies avec des
+  modèles ESRGAN (crédits dans [NOTICE.md](NOTICE.md)). Elles sont publiées à part de ce dépôt, dans
+  [alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), gratuites et réservées à un usage non commercial,
+  téléchargées seulement si vous les choisissez, et retirées sur simple demande.
 - **Ce qui reste chez vous :** l'installeur transforme *votre* copie de la publication de 2019 en un jeu PC sur
   *votre* PC. Les fichiers qu'il génère viennent du jeu : ne les mettez pas en ligne, ne les partagez pas, ne les
   incluez dans aucun paquet, ne les vendez pas, et ne laissez pas un serveur les distribuer (voir

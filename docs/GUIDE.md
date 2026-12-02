@@ -118,6 +118,8 @@ app\tools\sgredial.exe --help
 | `--desktop-shortcut` | also puts the launcher on your desktop (the Start menu always gets it) |
 | `--no-update-check` | the Play shortcut starts the game directly, without checking for a new version |
 | `--no-baked-grass` | does not bake the Mission 2 grass (saves 2.4 GB of disk and up to 1.4 GB of memory; the grass then grows only near you) |
+| `--textures original\|2k\|4k` | the textures: `original` = the 2005 textures, nothing downloaded; `2k` = the optional HD textures (about 1.2 GB to download, 3 GB on disk); `4k` = 2K plus the 4K files (about 1.5 GB more, 5.8 GB on disk). Default: your last choice, else `2k`. Only the files you do not have yet are downloaded |
+| `--textures-only original\|2k\|4k` | changes only the HD textures of the installed game: no rebuild, no game files needed (close the game first) |
 | `--keyboard qwerty\|azerty\|qwertz` | key preset (default: from your Windows keyboard layout; the game's Options > Controls page can switch it later) |
 | `--gamepad on\|off` | forces the controller on or off and records your choice (the game otherwise turns on a controller it finds at start) |
 | `--reset-keys` (or `--reset-video`, `--reset-pad`) | restores the default keys, video settings or pad layout; installs and updates otherwise keep yours |
@@ -167,6 +169,14 @@ deleted it; otherwise the window asks for the `.7z` (found in your Downloads fol
 To turn the check off, untick *Check for updates when the game starts* in the installer window (or install with
 `--no-update-check`): the shortcut then starts the game directly. `Stargate Redial - The Alliance.cmd` in
 `<UT2004>\SGAlliance` never checks.
+
+**HD textures.** The optional HD 2K and 4K textures come from a separate repository,
+[alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), checked against a list signed with the
+same key. Change the level at any time: in the game (Options → Video → HD Textures: applied at the next start from
+the game's shortcut), with *Change only the textures* in the installer window (update and repair pages), or with
+`--textures-only`. Only the files you do not have yet are downloaded; Original downloads nothing and puts your original
+files back. When a fix to the HD files is published, the game's shortcut (update check on) opens a small window that
+downloads only the changed files; *Later* starts the game at once.
 
 **By hand.** When a new version is released, download its zip, extract it (into a new folder, or over the old one)
 and run **Stargate Redial Setup.exe** again: the window shows *Update v0.1 → v0.2* and reuses the options you
@@ -379,12 +389,21 @@ with *Save* (Enter).
 | Texture Detail | UltraLow to UltraHigh | |
 | Brightness | 10 to 100 | 50 (default) = the picture as made; with Direct3D 9, only in full screen |
 | Renderer | Direct3D 9, OpenGL, Direct3D 11 | Direct3D 9 (default) is the original renderer; Direct3D 11 is experimental: anti-aliasing with the bloom, but known glitches ([known issues](KNOWN_ISSUES.md)); applies at the next start (saving offers *Restart now* or *Later*) |
-| Anti-Aliasing | Off, 2x, 4x, 8x | Direct3D 11 or OpenGL only; with Direct3D 11 the bloom stays on; applies at the next start (saving offers *Restart now* or *Later*) |
 | Texture Filtering | Bilinear, Trilinear, Anisotropic 2x to 16x | |
-| Shadows | On, Off | character, tree and scenery shadows (bullet and scorch marks and the torch light stay); applies at once, or from the next level load if the level started with Off |
-| World Detail | High, Low | dynamic lights, light coronas, decals, foliage, detail textures; from the next level load |
+| Shadows | High, Medium, Low, Off | High: characters and scenery; Medium: fewer scenery shadows; Low: characters only (bullet and scorch marks and the torch light stay) |
+| Graphics Quality | Low, Medium, High, Extra (Custom) | the first row of the page: a preset for the grass, shadows, kept decals, dynamic lights, detail textures and the effects below (not motion blur or the HD textures); High by default; Custom as soon as you change one of those rows |
+| Grass | Off, Near, Medium, Everywhere | Mission 2 grass; Everywhere = the grass baked by the installer, up to the fog (Medium when it was not baked); applies at once |
+| Blood | Off, On | pools of blood under bodies and splats where a character is hit (not in 2005); off by default |
+| *Effects section* | | the rows below; the page scrolls (mouse wheel, scroll bar, arrow keys, Page Up/Down, Home/End, controller) |
+| Anti-Aliasing | Auto, Off, Post, MSAA 4x, MSAA 8x, Post + MSAA | our Direct3D 9 effects; Auto = MSAA 4x (with smooth grass and foliage edges) where the graphics card supports it, else Post; applies at the next start |
+| Sharpening | Off, Auto, Light, Strong | Auto: light with Post, none with MSAA; applies at the next start |
+| Ambient Occlusion | Off, On | soft contact shadows in corners and under objects (Extra preset); applies at the next start |
+| Per-Pixel Lighting | On, Off | characters, weapons and vehicles lit per pixel with the relief and shine of their 2005 normal maps; applies at the next start |
 | Bloom | On, Off | the 2005 build's glow around bright lights and the blur behind the pause menu, plus the soft glow of lights and consoles in the late missions (Perception's PC emissive effect); applies at once. Direct3D 9 and Direct3D 11: with OpenGL the row shows Off |
 | Scope Depth of Field | Off, On | in the sniper scope and the binoculars, what the crosshair points at stays sharp and nearer and farther things are softly blurred (Perception's PC effect); off by default; applies at once. Direct3D 9 and Direct3D 11 |
+| Motion Blur | Off, On | blurs the picture when the view moves fast (never in menus, the pause menu or the scope); off by default, in no preset; applies at once |
+| Motion Blur Alpha | 40 to 250 | lower = stronger blur (100 by default) |
+| HD Textures | Original, HD 2K, HD 4K | the level installed is shown under the row; a change is downloaded and applied at the next start from the game's shortcut ([HD textures](#updating-in-detail)) |
 
 ### Audio
 
@@ -589,7 +608,9 @@ opens it; `installer-window.log` there is everything the window showed). The gam
   (experimental) adds anti-aliasing at about the same frame rate on a recent PC. OpenGL also has anti-aliasing,
   but no bloom.
 - **Scope Depth of Field** costs about 1.5 ms per frame, only while you look through the scope or binoculars.
-- On a slow PC: *World Detail* Low, *Shadows* Off, a lower resolution or *Texture Detail*.
+- On a slow PC: *Graphics Quality* Low or Medium, *Shadows* Low or Off, a lower resolution or *Texture Detail*.
+- **HD textures**: HD 2K costs about nothing; HD 4K needs more video memory and lowers the frame rate (13 to 25 %
+  on the test PC): keep it for 4K screens. *Ambient Occlusion* and *MSAA 8x* cost the most of the effects.
 - On a laptop, make sure Windows runs UT2004 on the dedicated graphics card.
 
 ### Reporting a problem
@@ -725,6 +746,8 @@ app\tools\sgredial.exe --help
 | `--desktop-shortcut` | place aussi le lanceur sur votre bureau (le menu Démarrer le reçoit toujours) |
 | `--no-update-check` | le raccourci Jouer lance directement le jeu, sans chercher de nouvelle version |
 | `--no-baked-grass` | ne précalcule pas l'herbe de la mission 2 (économise 2,4 Go de disque et jusqu'à 1,4 Go de mémoire ; l'herbe ne pousse alors qu'autour de vous) |
+| `--textures original\|2k\|4k` | les textures : `original` = celles de 2005, rien à télécharger ; `2k` = les textures HD facultatives (environ 1,2 Go à télécharger, 3 Go sur le disque) ; `4k` = la 2K plus les fichiers 4K (environ 1,5 Go de plus, 5,8 Go sur le disque). Par défaut : votre dernier choix, sinon `2k`. Seuls les fichiers qui vous manquent sont téléchargés |
+| `--textures-only original\|2k\|4k` | change seulement les textures HD du jeu installé : sans reconstruction ni fichiers du jeu (fermez le jeu avant) |
 | `--keyboard qwerty\|azerty\|qwertz` | disposition des touches (par défaut d'après le clavier Windows ; la page Options > Controls du jeu peut la changer ensuite) |
 | `--gamepad on\|off` | force la manette activée ou désactivée et enregistre votre choix (sinon le jeu active une manette trouvée au démarrage) |
 | `--reset-keys` (ou `--reset-video`, `--reset-pad`) | rétablit les touches, les réglages vidéo ou la disposition de la manette par défaut ; sinon installations et mises à jour gardent les vôtres |
@@ -778,6 +801,15 @@ comme la première fois).
 Pour couper cette vérification, décochez *Vérifier les mises à jour au lancement du jeu* dans la fenêtre de
 l'installeur (ou installez avec `--no-update-check`) : le raccourci lance alors directement le jeu.
 `Stargate Redial - The Alliance.cmd` dans `<UT2004>\SGAlliance` ne vérifie jamais.
+
+**Textures HD.** Les textures HD 2K et 4K facultatives viennent d'un dépôt séparé,
+[alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), vérifiées avec une liste signée par la
+même clé. Changez de niveau à tout moment : dans le jeu (Options → Vidéo → Textures HD : appliqué au prochain
+lancement par le raccourci du jeu), avec *Changer seulement les textures* dans la fenêtre de l'installeur (pages de
+mise à jour et de réparation), ou avec `--textures-only`. Seuls les fichiers qui vous manquent sont téléchargés ;
+Originales ne télécharge rien et remet vos fichiers d'origine. Quand une correction des fichiers HD est publiée, le
+raccourci du jeu (vérification des mises à jour active) ouvre une petite fenêtre qui ne télécharge que les fichiers
+modifiés ; *Plus tard* lance le jeu tout de suite.
 
 **À la main.** À la sortie d'une nouvelle version, téléchargez son zip, décompressez-le (dans un nouveau dossier
 ou par-dessus l'ancien) et relancez **Stargate Redial Setup.exe** : la fenêtre affiche *Mettre à jour v0.1 →
@@ -1003,12 +1035,21 @@ s'appliquent avec *Save* (Entrée).
 | Texture Detail | UltraLow à UltraHigh | |
 | Brightness | 10 à 100 | 50 (défaut) = l'image telle quelle ; avec Direct3D 9, seulement en plein écran |
 | Renderer | Direct3D 9, OpenGL, Direct3D 11 | Direct3D 9 (défaut) est le moteur d'origine ; Direct3D 11 est expérimental : anticrénelage avec le bloom, mais défauts connus ([problèmes connus](KNOWN_ISSUES.md)) ; au prochain démarrage (l'enregistrement propose *Restart now* ou *Later*) |
-| Anti-Aliasing | Off, 2x, 4x, 8x | Direct3D 11 ou OpenGL seulement ; avec Direct3D 11, le bloom reste actif ; au prochain démarrage (l'enregistrement propose *Restart now* ou *Later*) |
 | Texture Filtering | Bilinear, Trilinear, Anisotropic 2x à 16x | |
-| Shadows | On, Off | ombres des personnages, des arbres et du décor (impacts, traces de brûlure et lampe torche restent) ; s'applique tout de suite, ou au prochain chargement de niveau si le niveau a démarré avec Off |
-| World Detail | High, Low | lumières dynamiques, halos, impacts, végétation, textures de détail ; au prochain chargement de niveau |
+| Shadows | High, Medium, Low, Off | High : personnages et décor ; Medium : moins d'ombres du décor ; Low : personnages seulement (impacts, traces de brûlure et lampe torche restent) |
+| Graphics Quality | Low, Medium, High, Extra (Custom) | la première ligne de la page : un préréglage pour l'herbe, les ombres, les traces gardées, les lumières dynamiques, les textures de détail et les effets ci-dessous (pas le flou de mouvement ni les textures HD) ; High par défaut ; Custom dès que vous changez une de ces lignes |
+| Grass | Off, Near, Medium, Everywhere | l'herbe de la mission 2 ; Everywhere = l'herbe préparée par l'installeur, jusqu'au brouillard (Medium si elle n'a pas été préparée) ; immédiat |
+| Blood | Off, On | flaques de sang sous les corps et éclaboussures là où un personnage est touché (pas dans le jeu de 2005) ; désactivé par défaut |
+| *Section Effects* | | les lignes ci-dessous ; la page défile (molette, barre de défilement, flèches, Page préc./suiv., Origine/Fin, manette) |
+| Anti-Aliasing | Auto, Off, Post, MSAA 4x, MSAA 8x, Post + MSAA | nos effets Direct3D 9 ; Auto = MSAA 4x (avec des bords d'herbe et de feuillage lisses) quand la carte graphique le permet, sinon Post ; au prochain démarrage |
+| Sharpening | Off, Auto, Light, Strong | Auto : léger avec Post, aucun avec MSAA ; au prochain démarrage |
+| Ambient Occlusion | Off, On | ombres de contact douces dans les coins et sous les objets (préréglage Extra) ; au prochain démarrage |
+| Per-Pixel Lighting | On, Off | personnages, armes et véhicules éclairés par pixel avec le relief et la brillance de leurs cartes de normales de 2005 ; au prochain démarrage |
 | Bloom | On, Off | le halo lumineux de la version de 2005 et le flou derrière le menu pause, plus la lueur douce des lampes et consoles des dernières missions (effet émissif de la version PC de Perception) ; immédiat. Direct3D 9 et Direct3D 11 : avec OpenGL, la ligne affiche Off |
 | Scope Depth of Field | Off, On | dans la lunette du fusil de précision et les jumelles, ce que vise le réticule reste net, l'avant-plan et l'arrière-plan sont légèrement flous (effet de la version PC de Perception) ; désactivé par défaut ; immédiat. Direct3D 9 et Direct3D 11 |
+| Motion Blur | Off, On | floute l'image quand la vue bouge vite (jamais dans les menus, le menu pause ou la lunette) ; désactivé par défaut, dans aucun préréglage ; immédiat |
+| Motion Blur Alpha | 40 à 250 | plus bas = flou plus fort (100 par défaut) |
+| HD Textures | Original, HD 2K, HD 4K | le niveau installé s'affiche sous la ligne ; un changement est téléchargé et appliqué au prochain lancement par le raccourci du jeu ([textures HD](#mise-à-jour-en-détail)) |
 
 #### Audio
 
@@ -1233,7 +1274,11 @@ du jeu est
   un PC récent). Direct3D 11 (expérimental) ajoute l'anticrénelage, à peu près à la même fréquence d'images sur
   un PC récent. OpenGL a aussi l'anticrénelage, mais pas de bloom.
 - **Scope Depth of Field** coûte environ 1,5 ms par image, seulement quand vous regardez dans la lunette ou les jumelles.
-- Sur un PC lent : *World Detail* Low, *Shadows* Off, une résolution ou un *Texture Detail* plus bas.
+- Sur un PC lent : *Graphics Quality* Low ou Medium, *Shadows* Low ou Off, une résolution ou un *Texture Detail*
+  plus bas.
+- **Textures HD** : la HD 2K ne coûte presque rien ; la HD 4K prend plus de mémoire vidéo et fait baisser la
+  fréquence d'images (de 13 à 25 % sur le PC de test) : gardez-la pour les écrans 4K. *Ambient Occlusion* et
+  *MSAA 8x* sont les effets les plus coûteux.
 - Sur un portable, vérifiez que Windows lance UT2004 sur la carte graphique dédiée.
 
 #### Signaler un problème

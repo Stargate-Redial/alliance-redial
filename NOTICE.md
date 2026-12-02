@@ -11,8 +11,10 @@ JoWooD Productions, Microsoft or Epic Games, nor by any other rights holder.
 *Unreal Engine* are trademarks of Epic Games. *Xbox* is a trademark of Microsoft. They are used here only to
 describe what this software works with.
 
-**No game data is included or distributed**, apart from one title picture and the subtitles of the interlude
-conversations (see *Game material* below).
+**No game data is included or distributed with this repository or the installer**, apart from one title picture and the subtitles of the interlude
+conversations (see *Game material* below). The installer also carries nine interlude speaker portraits taken from
+the *Stargate SG-1* television series (see *Television series images* below). The optional HD textures are
+published separately (see *Optional HD textures* below).
 Neither this repository nor the installer contains any other executable, package, map, texture, mesh, animation,
 sound, music, speech, script source, configuration or other file from the game, or any file generated from them. The installer works on a copy of the 2019 release that the
 user obtains independently; every converted file is created locally on the user's machine and stays there.
@@ -40,8 +42,11 @@ par aucun autre ayant droit. *Stargate SG-1* et les noms et marques associés ap
 *Unreal Tournament* et *Unreal Engine* sont des marques d'Epic Games ; *Xbox* est une marque de Microsoft. Ils
 ne sont cités que pour décrire ce avec quoi ce logiciel fonctionne.
 
-**Aucune donnée du jeu n'est incluse ni distribuée**, hormis une image de titre et les sous-titres des
-conversations des intermèdes (voir *Game material* ci-dessous). L'installeur travaille sur une copie de la publication de
+**Aucune donnée du jeu n'est incluse ni distribuée avec ce dépôt ou l'installeur**, hormis une image de titre et les sous-titres des
+conversations des intermèdes (voir *Game material* ci-dessous), ainsi que neuf portraits des personnages des
+intermèdes tirés de la série télévisée *Stargate SG-1* (voir *Television series images* ci-dessous). Les textures HD
+facultatives sont publiées à part (voir *Optional HD textures* ci-dessous). L'installeur
+travaille sur une copie de la publication de
 2019 que l'utilisateur se procure lui-même ; chaque fichier converti est créé sur sa machine et y reste. Si vous
 êtes ayant droit et vous opposez à ce projet, ouvrez une issue ou contactez les mainteneurs : le projet s'y
 conformera.
@@ -98,13 +103,62 @@ Perception), avec un bouton de lecture ajouté, comme lien vers la bande-annonce
 jeu lancé avec Redial. Elles ne sont montrées qu'à titre d'illustration ; tous les droits appartiennent à leurs
 propriétaires. Elles ne font pas partie de l'installeur.
 
+## Television series images
+
+The installer also carries the interlude speaker portraits for General Hammond, Jacob Carter, Jonas Quinn, Oma
+Desala, Shifu, Sgt. Siler, Dr. Fraiser, Anubis and the First Prime of Anubis (`install/portraits/`, packed on your
+PC into `Textures/SGInterludePortraits.utx` in the mod folder; the 2005 build has no picture of these speakers).
+They are images from the *Stargate SG-1* television series, © MGM, cropped and used in this free, non-commercial
+fan project to show who is speaking. They are not material from the game. They will be removed on request.
+
+*En français :* l'installeur contient aussi les portraits des personnages qui parlent dans les intermèdes : le
+général Hammond, Jacob Carter, Jonas Quinn, Oma Desala, Shifu, le sergent Siler, le docteur Fraiser, Anubis et le
+Premier Prime d'Anubis (`install/portraits/`, regroupés sur votre PC dans `Textures/SGInterludePortraits.utx` du
+dossier du mod ; la version de 2005 n'a pas d'image de ces personnages). Ce sont des images de la série télévisée
+*Stargate SG-1*, © MGM, recadrées et utilisées dans ce projet de fans gratuit et non commercial pour montrer qui
+parle. Elles ne viennent pas du jeu. Elles seront retirées sur simple demande.
+
+## Optional HD textures
+
+The optional HD 2K and HD 4K textures are neither in this repository nor in the installer. They are published as
+release assets of a separate repository, [Stargate-Redial/alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd),
+and the installer or the launcher downloads them only when the player chooses HD 2K or HD 4K; each file is checked
+against a list signed with the Stargate Redial release key. They are made from the textures of the 2005 prototype:
+each texture was upscaled on our PC with the publicly released ESRGAN models below, run by our own code, then written
+back in its original format with its mipmaps; normal maps are untouched. On the player's PC they replace converted
+texture packages of the mod; the originals are kept and come back with *Original*. The textures belong to their
+owners. These HD copies are free and for non-commercial use only (the models' licences require it too): never sell
+them or include them in anything sold. They will be removed on request.
+
+| Model | Author | Licence | Used for |
+|---|---|---|---|
+| [1x-BC1-smooth2](https://openmodeldb.info/models/1x-BC1-smooth2) | BlueAmulet | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | removing the block artefacts of the compressed originals |
+| [4x-UltraSharp](https://openmodeldb.info/models/4x-UltraSharp) | Kim2091 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | the upscale, brought back to the target size with Lanczos |
+| [4xNomos8kSC](https://openmodeldb.info/models/4x-Nomos8kSC) | Helaman | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | character faces and the crew portraits of the HUD |
+
+The models themselves are not distributed by this project. Thanks to their authors.
+
+*En français :* les textures HD 2K et HD 4K facultatives ne sont ni dans ce dépôt ni dans l'installeur. Elles sont
+publiées comme fichiers de versions d'un dépôt séparé, [Stargate-Redial/alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd),
+et l'installeur ou le lanceur ne les télécharge que si le joueur choisit HD 2K ou HD 4K ; chaque fichier est vérifié
+avec une liste signée par la clé de publication de Stargate Redial. Elles sont faites à partir des textures du
+prototype de 2005 : chaque texture a été agrandie sur notre PC avec les modèles ESRGAN publiés ci-dessus, exécutés par
+notre propre code, puis réécrite dans son format d'origine avec ses mipmaps ; les cartes de normales n'ont pas été
+modifiées. Sur le PC du joueur, elles remplacent des paquets de textures convertis du mod ; les originaux sont gardés et
+reviennent avec *Originales*. Les textures appartiennent à leurs propriétaires. Ces copies HD sont gratuites et
+réservées à un usage non commercial (les licences des modèles l'exigent aussi) : ne les vendez jamais et ne les incluez
+dans rien de payant. Elles seront retirées sur simple demande. Les modèles eux-mêmes ne sont pas distribués par ce
+projet. Merci à leurs auteurs : BlueAmulet (1x-BC1-smooth2), Kim2091 (4x-UltraSharp) et Helaman (4xNomos8kSC).
+
 ## Licence
 
 The installer and its tools are provided free of charge for non-commercial use, without warranty of any kind.
 They are our own code: the readers of the game's packages, script text, default properties and LIPSinc data
 were written independently from a functional description, and the installer does not download or run any
 third-party GPL tool besides ffmpeg (a separate program, below). The installer window, its starter program
-`Stargate Redial Setup.exe` and its icon are our own work too.
+`Stargate Redial Setup.exe` and its icon are our own work too, and so is the Direct3D 9 effects library
+`d3d9.dll` (anti-aliasing, sharpening, ambient occlusion, per-pixel lighting) that the installer puts in
+UT2004's `System` folder.
 
 ## Third-party software
 

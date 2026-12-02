@@ -3,6 +3,131 @@
 This port aims to reproduce the 2005 prototype exactly. Everything below is a deliberate, documented difference.
 Each entry says why it exists. No game data is in this repository; all fixes are applied locally by the installer.
 
+## Version 0.1.9: the graphics update
+
+### Highlights
+
+- **Optional HD textures, 2K or 4K**, from a separate repository: a sharper world, characters, weapons, vehicles and
+  interface. Change the level at any time; only the files you do not have are downloaded (change, not in 2005).
+- **HD interface** with the HD textures: HUD, menus, portraits, loading screens and fonts drawn sharp at their 2005
+  size (change, not in 2005).
+- **Graphics Quality presets** Low / Medium / High / Extra, and a **Grass** row for Mission 2 (no reinstall).
+- **Our own Direct3D 9 effects**: anti-aliasing (MSAA or Post, Auto by default), sharpening, ambient occlusion and
+  per-pixel lighting from the 2005 normal maps (change, not in 2005).
+- **Motion blur** as an option, off by default (change, not in 2005).
+- **One Video page** that scrolls, with an Effects section.
+- **Online sounds and hits**: automatic fire, Zat hits, grenade blasts and your own staff shot are heard on every PC,
+  other players' bullet impacts show and sound on your screen, and 128 sound channels by default.
+- **Fixes**: breakable walls and crates no longer glow bright yellow or go black under the characters' fill lights,
+  the Hummvee's camouflage net is back, the interlude titles are in French and German too, and an update no longer
+  deletes the baked Mission 2 grass.
+- **Interlude portraits**: Thor, Walter and the Grey show their 2005 picture; nine other speakers show a picture from
+  the TV series, credited to MGM (change, not in 2005).
+
+### En bref (français)
+
+- **Textures HD facultatives, 2K ou 4K**, depuis un dépôt séparé : décor, personnages, armes, véhicules et interface
+  plus nets. Le niveau se change à tout moment ; seuls les fichiers qui vous manquent sont téléchargés (changement,
+  absent du jeu de 2005).
+- **Interface HD** avec les textures HD : HUD, menus, portraits, écrans de chargement et polices nets, à leur taille de
+  2005 (changement, absent du jeu de 2005).
+- **Préréglages graphiques** Low / Medium / High / Extra et une ligne **Grass** pour la mission 2 (sans réinstaller).
+- **Nos propres effets Direct3D 9** : anticrénelage (MSAA ou Post, Auto par défaut), netteté, occlusion ambiante et
+  éclairage par pixel à partir des cartes de normales de 2005 (changement, absent du jeu de 2005).
+- **Flou de mouvement** en option, désactivé par défaut (changement, absent du jeu de 2005).
+- **Une seule page Vidéo**, qui défile, avec une section Effets.
+- **Sons et impacts en ligne** : les tirs en rafale, les impacts de Zat, les explosions de grenade et votre propre tir
+  de lance s'entendent sur chaque PC, les impacts de balles des autres joueurs se voient et s'entendent chez vous, et
+  128 canaux sonores par défaut.
+- **Corrections** : les murs et caisses destructibles ne brillent plus en jaune vif et ne deviennent plus noirs sous
+  les lumières d'appoint des personnages, le filet de camouflage du Hummvee est de retour, les titres des interludes
+  sont aussi en français et en allemand, et une mise à jour ne supprime plus l'herbe préparée de la mission 2.
+- **Portraits des interludes** : Thor, Walter et le Gris affichent leur image de 2005 ; neuf autres personnages
+  affichent une image de la série, créditée à MGM (changement, absent du jeu de 2005).
+
+### Details
+
+- **Optional HD textures, 2K or 4K** (change, not in 2005). The 2005 textures, upscaled on our PC with publicly
+  released ESRGAN models (credits in [NOTICE.md](NOTICE.md)) and written back in their original format with all
+  their mipmaps; normal maps are untouched. They are published apart from this repository, as release assets of
+  [alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), and downloaded only when you choose them; each file is
+  checked against a list signed with the release key.
+  - **HD 2K** (the installer's default): world textures at twice their size, sharper characters, weapons, vehicles
+    and interface; about 1.2 GB to download and 3 GB on disk; about the same frame rate as the 2005 textures.
+  - **HD 4K**: HD 2K plus four-times textures for close-up objects and the interface; about 1.5 GB more to download
+    and 5.8 GB on disk; more video memory and a lower frame rate, worth it mainly on 4K screens.
+  - **Original**: the 2005 textures, nothing to download.
+  - **Change the level at any time**, without reinstalling: in the game (Options → Video → HD Textures, applied at the
+    next start from the game's shortcut), in the installer window (*Change only the textures*: no rebuild and no game
+    files needed), or with `--textures-only <level>` on the command line. Only the files you do not have yet are
+    downloaded; going back to Original downloads nothing (your original files are kept and come back).
+  - **HD fixes without a game update**: when the game starts from its shortcut (update check on, HD 2K or 4K
+    installed) and a newer signed list exists, a small window downloads only the changed files, with a *Later* button
+    that starts the game at once.
+  - An HD file is used only when it was made from the original you have installed; otherwise that file is skipped
+    and the original stays. A failed or interrupted download never breaks the game: the next run tries again.
+  - Online, players with and without HD textures play together.
+- **HD interface** (with HD 2K or 4K; change, not in 2005): the HUD (portrait frames, name bars, subtitle and
+  notification boxes, weapon icons, controller prompts, order icons), the menus and their character pictures, the
+  interlude and loading screens and the game's bitmap fonts use the HD pack's sharper copies, drawn at exactly their
+  2005 size and place. Without HD textures the interface is drawn as before.
+- **Graphics Quality presets** (PC settings): Low, Medium, High (default) or Extra, and Custom as soon as one setting
+  is changed by hand, at the top of Options → Video. Low: near grass, character shadows only, no dynamic lights or
+  detail textures, Post anti-aliasing, no per-pixel lighting. Medium: medium grass, fewer scenery shadows. High: the
+  0.1.8 look plus anti-aliasing, sharpening and per-pixel lighting. Extra: High plus ambient occlusion. Every install
+  starts on High. Details under *Additions*: *Graphics Quality presets*.
+- **Grass row for Mission 2** (PC settings): Off, Near, Medium or Everywhere (the grass baked by the installer, up to
+  the fog), applied at once without reinstalling. The baked grass now also follows the engine's foliage setting.
+- **Our own Direct3D 9 effects** (change, not in 2005; Effects section of the Video page, applied at the next start):
+  anti-aliasing (Auto = MSAA 4x with smooth grass and foliage edges where the graphics card supports it, else our Post
+  smoothing; also Off, Post, MSAA 4x, MSAA 8x, Post + MSAA), sharpening (Auto: light with Post, none with MSAA),
+  ambient occlusion (soft contact shadows; off by default, on in Extra) and per-pixel lighting (on by default):
+  characters, first-person weapons and vehicles are lit per pixel by the level's lights with the relief and shine of
+  their 2005 normal maps, instead of the engine's per-vertex lighting; the scenery keeps its baked lighting. They come
+  from our own `d3d9.dll`, which the installer puts in UT2004's `System` folder (inactive outside Stargate Redial; a
+  `d3d9.dll` of another tool is kept and keeps working; uninstalling puts it back).
+- **Motion blur** (option, off by default; change, not in 2005): UT2004's own motion blur, with a strength slider;
+  never in menus, the pause menu or the scope, and no preset turns it on. Our `d3d9.dll` keeps the grass from
+  darkening under it and keeps the anti-aliasing.
+- **One Video page** (PC settings): Graphics Quality at the top, the PC rows, then an *Effects* section (a 2005 menu
+  line and title) with anti-aliasing, sharpening, ambient occlusion, per-pixel lighting, bloom, scope depth of field,
+  motion blur and the HD texture level (with the level installed). The page scrolls with the mouse wheel, the game's
+  scroll bar, the arrow keys, Page Up/Down, Home/End and the controller (d-pad, LB/RB); the *Effects...* sub-page is
+  gone. The restart question after saving no longer runs over its *Quit now* and *Later* buttons.
+- **Sounds that were lost online** (fix): network players did not hear other players' and bots' automatic fire (the
+  P90's firing loop), Zat hits and grenade blasts, and a shooter did not hear his own staff shot on his PC. These
+  sounds now play on every PC, each once (the shooter's Zat sound and a host's Zat hit were heard twice).
+- **Other players' bullet impacts online** (fix): the dust, sparks, holes and impact sounds of other players' P90,
+  pistol, shotgun and sniper rifle shots now show on every PC (only the shooter saw his); a listen server's impacts no
+  longer show twice on its clients. Servers and players need the same version.
+- **128 sound channels by default** (PC settings): with 32, busy fights ran out of voices and new sounds were dropped
+  (online especially). New installs start with 128; an update moves a setting still at 32 to 128 once (64 or 128
+  chosen by hand are kept). Options → Audio → Sound Channels.
+- **Breakable walls and crates lit as in 2005** (fix): Perception lit the characters with special fill lights (415 of
+  them, in M00, M10, M15A, M17 and M18) that the 2005 game never applied to the scenery. UT2004 also lit with them the
+  scenery objects it lights while playing: the breakable wall of M17B glowed bright yellow and M18A crates went black.
+  These fill lights light only the characters again.
+- **The Hummvee's roof camouflage net** (restored): the 2005 camouflage cloth with its net holes is back instead of a
+  plain grey grid (the converted package's lookup picked an unused grid of the same name). The HD Hummvee follows.
+- **Interlude portraits**: Thor, Walter and the Grey show their 2005 picture from the game's menus next to their name;
+  General Hammond, Jacob Carter, Jonas Quinn, Oma Desala, Shifu, Sgt. Siler, Dr. Fraiser, Anubis and the First Prime
+  of Anubis show a picture from the *Stargate SG-1* television series, © MGM (change, not in 2005; see *A portrait for
+  every interlude speaker* under *Additions*).
+- **Interlude titles in French and German** (fix): the title of the interludes of missions 2, 5, 7, 10, 12, 13, 14,
+  17, 18 and 20 stayed in English; it is translated like the chapter names now.
+- **Installer and launcher**:
+  - an update that converted the game's content again deleted the baked Mission 2 grass and stopped with "not built:
+    grass"; fixed;
+  - an update could fail while baking the grass when the game's scripts were extracted at the same moment; the grass
+    now waits for them;
+  - the update window shows the installer's options (grass, HD textures, keyboard, controller) with your previous
+    choices;
+  - the textures option says that the level can be changed at any time, and the hint of *Change only the textures*
+    no longer runs off the window in French;
+  - test versions (0.1.9-rc1, 0.1.9-rc2) update to 0.1.9 like any older version;
+  - a repair puts our `d3d9.dll` back when it is missing (a `d3d9.dll` of another tool found there is kept and
+    chained, as at install).
+
 ## Fixes to bugs present in the 2005 build (approved by the project lead)
 
 - **Characters no longer slide upright for up to 2 seconds before their walk starts.** After a small drop (a step,
@@ -510,6 +635,30 @@ Each entry says why it exists. No game data is in this repository; all fixes are
   bloom on/off (Direct3D 9 / Direct3D 11), scope depth of field (off by default), 3D audio (HRTF), sound channels, mouse smoothing. A new install starts with every graphics
   setting at its highest (UltraHigh textures, 16x anisotropic filtering, shadows, world detail, bloom), with only the 2005
   build's effects; an update keeps your own settings.
+- **Graphics Quality presets (PC settings).** Options → Video → Graphics Quality: Low, Medium, High (default, the
+  0.1.8 look) or Extra (High plus ambient occlusion), and Custom as soon as one setting is changed by hand. A preset
+  sets the grass, the shadows (characters and scenery), the kept decals, dynamic lights and detail textures, and the
+  Direct3D 9 effects (anti-aliasing, sharpening, ambient occlusion, per-pixel lighting); resolution, frame cap,
+  texture detail, filtering, the motion blur, the HD texture level and the other rows stay as you set them. Every
+  install starts on High. The Graphics Quality row is the first row of the Video page.
+  - **Grass** row (no reinstall): Off, Near, Medium (the engine's grass near you) or Everywhere (the grass baked by
+    the installer, up to the fog; Medium when it is not installed). The baked grass now follows the engine's foliage
+    setting too: with foliage off (the Low preset keeps it on) it is neither loaded nor drawn.
+  - **Effects** section of the Video page (one page, which scrolls with the mouse wheel, the scroll bar, the keys
+    and the controller; the former *Effects...* sub-page is gone): Anti-Aliasing (Auto, Off, Post, MSAA 4x, MSAA 8x,
+    Post + MSAA; Auto = MSAA 4x where the graphics card allows it, else Post), Sharpening (Off, Auto, Light, Strong;
+    Auto = light with Post, none with MSAA), Ambient Occlusion (Off, On), Per-Pixel Lighting (On, Off), Bloom, Scope
+    Depth of Field, **Motion Blur** (off by default and in no preset; a Motion Blur Alpha slider from 40 to 250:
+    lower = stronger blur, 100 by default; applies at once, off in menus, the pause menu and the scope), and the HD
+    texture level (Original / 2K / 4K, with the level installed; applied at the next start from the game's
+    shortcut). Anti-aliasing, sharpening, ambient occlusion and per-pixel lighting apply at the next start from the
+    launcher.
+  - **Direct3D 9 effects file**: these effects come from our own `d3d9.dll`, which the installer puts in UT2004's
+    `System` folder (it does nothing unless the game is started as Stargate Redial). A `d3d9.dll` of another tool
+    found there (ReShade, dgVoodoo...) is kept as `d3d9_sgaa_next.dll` and keeps working through ours; an update
+    or a repair replaces only our file, and uninstalling puts the other tool's file back.
+- **Updates show the installer's options page** (grass, HD textures Original / 2K / 4K, keyboard, controller) with your
+  previous choices ticked: clicking *Update* keeps them.
 - **Bloom together with anti-aliasing**: the bloom, the pause-menu blur and the sniper scope's live lens now also
   work on the Direct3D 11 renderer, so its 2x–8x anti-aliasing no longer costs the 2005 glow. The glow now sits on
   its light and is blurred smoothly: before, it was pulled toward the middle of wide screens (a ceiling light's
@@ -833,6 +982,12 @@ Each entry says why it exists. No game data is in this repository; all fixes are
 - **Shorter muzzle effects.** The muzzle light of the P90, pistol, sniper rifle, shotgun and Kull disruptor goes out
   0.08 second after each shot (it lingered), the flame lasts 0.1 second and the smoke 0.3 second (it hung in front of
   the weapon during bursts). The ribbon device keeps its 2005 timing (change, not in 2005).
+- **A portrait for every interlude speaker.** The 2005 portraits cover the SG-1 team, Thor, Walter and the Grey;
+  General Hammond, Jacob Carter, Jonas Quinn, Oma Desala, Shifu, Sgt. Siler, Anubis and the First Prime of Anubis
+  showed their name only. They now have a picture from the *Stargate SG-1* television series next to their name,
+  framed like the 2005 portraits (Dr. Fraiser has one too, for her lines that no interlude plays yet). © MGM, used
+  in this free, non-commercial fan project and removed on request (NOTICE.md). The installer packs them on your PC
+  into the mod's `Textures/SGInterludePortraits.utx` (change, not in 2005).
 
 ## Perception's own PC code used instead of the Xbox variant
 
