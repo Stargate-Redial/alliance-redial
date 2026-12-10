@@ -2,7 +2,7 @@
 
 **English** · [Français](#français)
 
-How to install and play *Stargate SG-1: The Alliance — Redial* **V0.1**. The port aims to play like the
+How to install and play *Stargate SG-1: The Alliance — Redial* **V0.2**. The port aims to play like the
 December 2005 Xbox build; every deliberate difference is in [CHANGELOG.md](../CHANGELOG.md). Other documents:
 [README](../README.md) (short overview), [installer details](#installer-details) (options, files written, updates),
 [known issues](KNOWN_ISSUES.md), [cheats and console commands](CHEATS.md).
@@ -220,7 +220,7 @@ settings and statistics* only if you want that. From a command prompt: `app\tool
 
 1. Start **Stargate Redial - The Alliance**. The game opens in full screen at your desktop resolution, shows
    the original logo screen, then the main menu over a Stargate scene. The main menu shows "Stargate Redial
-   V0.1" in its bottom-right corner. The installer has already prepared the map list of the mod; if UT2004 itself
+   V0.2.0" in its bottom-right corner. The installer has already prepared the map list of the mod; if UT2004 itself
    was never started before, its first start still lists UT2004's own maps once, so the logo screen stays a little
    longer that one time.
 2. **Nothing to set up.** The game keeps your saves, progress, difficulty, volumes, keys, mouse settings and
@@ -302,14 +302,16 @@ layout (the Xbox's white and black buttons are LB and RB, as on the Xbox 360).
 | Take cover | Z | W | LB |
 | Squad: hold position | H | H | — |
 | Squad: follow me | G | G | — |
-| Mission information | Tab | Tab | Back |
+| Mission information (co-op: the squad page, hold) | Tab | Tab | Back |
 | Scores (multiplayer) | F1 | F1 | — |
 | Quick save / quick load | F5 / F9 | F5 / F9 | — |
 | Chat / team chat (multiplayer) | T / Y | T / Y | — |
 | Torch on/off (P90 with torch; every P90 in the campaign) | L | L | — |
-| Quick voice menu (multiplayer) | V | V | — |
+| Quick voice menu (multiplayer, co-op) | V | V | — |
+| Voice chat: talk (hold; your team in team games) | N | N | — |
+| Voice chat: talk to everyone (hold) | M | M | — |
 | Pause menu | Escape | Escape | Start |
-| Console | `` ` `` (left of 1) | `²` or `ù` | — |
+| Console (in game and in the menus) | `` ` `` (left of 1) | `²` or `ù` | — |
 | Screenshot | F12 | F12 | — |
 
 QWERTZ keyboards (German, Austrian, Swiss and most Central European ones) have their own preset: the QWERTY keys,
@@ -616,12 +618,12 @@ opens it; `installer-window.log` there is everything the window showed). The gam
 ### Reporting a problem
 
 Open an issue on the [GitHub repository](https://github.com/Stargate-Redial/alliance-redial/issues) with the
-version (V0.1), what you did, what you saw, and `<UT2004>\System\UT2004.log` (and the installer's logs for an
+version (for example V0.2.0), what you did, what you saw, and `<UT2004>\System\UT2004.log` (and the installer's logs for an
 installation problem). Check [KNOWN_ISSUES.md](KNOWN_ISSUES.md) first.
 
 ## Français
 
-Comment installer et jouer à *Stargate SG-1: The Alliance — Redial* **V0.1**. Le portage vise à jouer comme
+Comment installer et jouer à *Stargate SG-1: The Alliance — Redial* **V0.2**. Le portage vise à jouer comme
 la version Xbox de décembre 2005 ; chaque différence voulue est listée dans [CHANGELOG.md](../CHANGELOG.md) (en
 anglais). Autres documents : [README](../README.md#français) (présentation courte), [détails de l'installeur](#détails-de-linstalleur) (options, fichiers
 écrits, mises à jour), [problèmes connus](KNOWN_ISSUES.md#français), [codes de triche et commandes console](CHEATS.md#français).
@@ -859,7 +861,7 @@ commandes : `app\tools\sgredial.exe --uninstall` (ajoutez `--dry-run` pour voir 
 
 1. Lancez **Stargate Redial - The Alliance**. Le jeu s'ouvre en plein écran à la résolution du bureau, affiche
    l'écran des logos d'origine, puis le menu principal devant une scène de la Porte des étoiles. Le menu
-   principal affiche « Stargate Redial V0.1 » dans son coin en bas à droite. L'installeur a déjà préparé la liste
+   principal affiche « Stargate Redial V0.2.0 » dans son coin en bas à droite. L'installeur a déjà préparé la liste
    des cartes du mod ; si UT2004 lui-même n'a jamais été lancé, son premier lancement liste encore une fois ses
    propres cartes, et l'écran des logos reste alors un peu plus longtemps.
 2. **Rien à configurer.** Le jeu garde lui-même vos sauvegardes, votre progression, la difficulté, les volumes, les
@@ -941,14 +943,16 @@ d'origine de 2005 (les boutons blanc et noir de la Xbox sont LB et RB, comme sur
 | Se mettre à couvert | W | Z | LB |
 | Équipe : tenir la position | H | H | — |
 | Équipe : me suivre | G | G | — |
-| Informations de mission | Tab | Tab | Back |
+| Informations de mission (coop : la page d'escouade, maintenir) | Tab | Tab | Back |
 | Scores (multijoueur) | F1 | F1 | — |
 | Sauvegarde rapide / chargement rapide | F5 / F9 | F5 / F9 | — |
 | Discussion / discussion d'équipe (multijoueur) | T / Y | T / Y | — |
 | Lampe torche on/off (P90 avec lampe ; tous les P90 de la campagne) | L | L | — |
-| Menu vocal rapide (multijoueur) | V | V | — |
+| Menu vocal rapide (multijoueur, coop) | V | V | — |
+| Chat vocal : parler (maintenir ; votre équipe en jeu par équipes) | N | N | — |
+| Chat vocal : parler à tous (maintenir) | M | M | — |
 | Menu pause | Échap | Échap | Start |
-| Console | `²` ou `ù` | `` ` `` (à gauche de 1) | — |
+| Console (en jeu et dans les menus) | `²` ou `ù` | `` ` `` (à gauche de 1) | — |
 | Capture d'écran | F12 | F12 | — |
 
 Les claviers QWERTZ (allemands, autrichiens, suisses et de la plupart de l'Europe centrale) ont leur propre
@@ -1284,5 +1288,5 @@ du jeu est
 #### Signaler un problème
 
 Ouvrez une issue sur le [dépôt GitHub](https://github.com/Stargate-Redial/alliance-redial/issues) avec la version
-(V0.1), ce que vous avez fait, ce que vous avez vu, et `<UT2004>\System\UT2004.log` (plus les journaux de
+(par exemple V0.2.0), ce que vous avez fait, ce que vous avez vu, et `<UT2004>\System\UT2004.log` (plus les journaux de
 l'installeur pour un problème d'installation). Consultez d'abord [KNOWN_ISSUES.md](KNOWN_ISSUES.md#français).

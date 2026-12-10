@@ -3,6 +3,385 @@
 This port aims to reproduce the 2005 prototype exactly. Everything below is a deliberate, documented difference.
 Each entry says why it exists. No game data is in this repository; all fixes are applied locally by the installer.
 
+## Version 0.2.0: the co-op update
+
+### Highlights
+
+- **Co-op campaign for up to four players** (change, not in 2005: Perception planned a four-player co-op and left an
+  unfinished start of it in the build): one player per SG-1 member, the AI plays the free members. Host a game or
+  join one from the new **Co-op** entry of the main menu (LAN or Internet, optional password); join at any time by
+  taking over a member the AI plays. The join page says who leads the team and offers only the free members.
+- **The story together**: cutscenes and interludes for everyone at once (the lead skips them), any player can hack,
+  decipher, set C4 and use the DHD, everyone can be revived, the team restarts from the last checkpoint only when
+  every player is down, and a *Campaign complete* page at the end. A player who joins late gets the Mission Info
+  page with the current objectives, each player closes his own Mission Info page, the checkpoint notice shows on
+  every screen, the host is told once that he skips the cutscenes and restarts or changes the map from the Esc menu,
+  and in M20A and M20B a hint says where to start Carter's hack.
+- **The SG-1 Team page before the start** (co-op; the 2005 lobby page, redesigned): with the Host page's *Wait for
+  players* box (checked by default), the game waits on a page with four cards, O'Neill, Carter, Jackson and Teal'c,
+  each with its portrait and the name of the player who holds it, or "AI"; the team lead is marked. Players can chat
+  there, in text (with the history) or by voice. The lead clicks *Start* when he wants, alone if he likes; the others
+  wait. Box unchecked: the game starts at once.
+- **The squad page (Tab)** in co-op: each member's portrait, the player or "AI", state, kills, revives, ping and
+  voice; a click on a player's row mutes or unmutes him. While the page is up, the mouse moves a cursor: the view
+  does not turn and you do not fire.
+- **Voice chat** (hold N to talk, M to talk to everyone), **game passwords** (Enter confirms, and the password is
+  remembered for that server), and **hosting from the game** through a hidden server on your PC so the host has
+  voice too, in co-op and multiplayer (changes, not in 2005).
+- **The official co-op server**, "Stargate Redial - Co-op": the campaign from M02A for up to four players, in the
+  Co-op server list, with a live player count. When it was empty, the first player gets the SG-1 Team page and can
+  start alone. The player there the longest leads the team (he skips the cutscenes and restarts or changes the map
+  from the Esc menu, and is told so) and stays the lead after a map change or a restart until he leaves; a line
+  tells the others while they wait for him. The server goes back to M02A when the last player leaves.
+- **Co-op, more**: everyone reads a chat line when a player joins or leaves; one click joins once ("Connecting to
+  the server...", with Cancel); vehicles: get in and out freely (the M16F car leaves once a player is in it, the
+  M16E APC once a player drives it); the M12E gliders fly smoothly; after a team restart, a player who takes his
+  member back from the AI has all his weapons, and they fire.
+- **Co-op: everything the story moves now moves for every player**: ships, planes, missiles, the train, grates,
+  crates and pod doors moved by the level's scenes, cutscene camera pans and Hummvees driven by a scene move smoothly
+  on every player's screen (they stayed frozen or jumped: the M10A planes never flew). Enemy cannons aim at the
+  players, gun emplacements and vehicle guns turn on the other players' screens, and a SuperSoldier's grab plays
+  for everyone. Your SG-1 member is no longer taken from you to walk somewhere: you walk there yourself, and the
+  story waits for you, or goes on as soon as a teammate gets there (the M20C side grate no longer opens only for
+  Carter's player).
+- **Co-op, also fixed**: skipping a cutscene right away no longer leaves joining players outside the map (M07A),
+  teammates shut in the start room (M20C) or enemies standing idle after a restart (M10D); enemy gunners (the M10B
+  cannons and others) keep firing at the other players and the squad when one player hides; card readers, office
+  props, fires, torches, smoke and other placed effects show for joining players, barrels, force fields, pipe
+  glass and C4 charges keep their size and look, and the C4 countdown shows for everyone. In M10D Anubis's
+  mothership is drawn whole in the sky, in single player too.
+- **Co-op looks and sounds like single player**: every player now hears the mission music, sees the gate's chevrons
+  light up and its iris open and close, and gets the same fires, explosions, Haaken pods, alarm panels, mind-control
+  crystal, fog changes and first-person hands as in single player; the C4, card reader and Goa'uld console messages
+  come in each player's own language. A player left behind a grate the story closes is brought past it (M10D), and the
+  SuperSoldier blasts the M17A B-5 door as in single player.
+- **Props react to shots on servers** (fix, co-op and multiplayer): crates, barrels, chairs and the other loose props
+  of the maps move when shot on a dedicated server (the hidden server of *Host*, the official servers), as in single
+  player; they stayed frozen.
+- **Send the report** (installer and update window): after a failure, the report goes straight to the Stargate
+  Redial team with your comment and a contact, only once you tick the consent box.
+- **Retry and Continue after a checkpoint** (fix, single player and co-op): when a checkpoint falls in the middle of
+  a level script, the rest of that script is no longer lost. In M10D the mines doors open again after a Retry at
+  'SuperSoldier troubles', and in M20C ('More Vents') the squad is no longer sent back to its arrival point. In
+  co-op, the M10D restart no longer gives a black screen.
+- **Single-player fixes**: the game no longer closes in M12E after the smelter cinematic, when a pod crystal breaks in
+  M21B or M21D, or at some level changes; the M16F convoy always leaves; Carter goes on to the control room in M20A;
+  the M00 range targets are visible again; the checkpoint notice no longer vanishes when a cutscene follows the
+  checkpoint; the console key (² on an AZERTY keyboard) also opens the console in the menus.
+- **Transport rings** (fix, single player and co-op): the rings move smoothly; their animation was jerky.
+- **M15A's gate room lit** (change, not in 2005): in the 2005 map the lighting of most models was never computed, so
+  the gate, its ramp and the doorways were almost black; the installer computes it from the map's own lights.
+- **Force fields** drawn with the game's Goa'uld shield texture, and **squad names in normal case** on the HUD
+  (changes, not in 2005).
+- **Multiplayer fixes**: the Stargate's event horizon opens in its ring on every PC, no Zat arcs through walls, kill
+  and objective sounds on time, other players' reload animation, and names when you aim at a character.
+- **Camera shakes online** (fix, co-op and multiplayer): explosions, hits and the levels' shakers now shake the view
+  of every network player, not only in single player and on the host's screen.
+- **No more spectator start** (fix): once UT2004's *Spectate* button had been used, every game (single player, co-op,
+  multiplayer) could start as a spectator; the game now clears that saved option when its first menu opens.
+- **German proofreaders wanted**: about 220 German texts of this version (co-op menus and messages, the report
+  form) are drafts. Ask on Discord for the translation table.
+
+### En bref (français)
+
+- **Campagne en coopération jusqu'à quatre joueurs** (changement, absent du jeu de 2005 : Perception prévoyait une
+  coop à quatre et en a laissé un début inachevé dans la version) : un joueur par membre de SG-1, l'IA joue les
+  membres libres. Hébergez ou rejoignez une partie depuis la nouvelle entrée **Coop** du menu principal (réseau local
+  ou Internet, mot de passe facultatif) ; rejoignez à tout moment en prenant un membre joué par l'IA. La page pour
+  rejoindre indique qui dirige l'équipe et ne propose que les membres libres.
+- **L'histoire ensemble** : cinématiques et interludes pour tous en même temps (le chef d'équipe les passe),
+  n'importe quel joueur peut pirater, déchiffrer, poser le C4 et utiliser le DHD, tout le monde peut être relevé,
+  l'équipe ne repart du dernier point de sauvegarde que quand tous les joueurs sont à terre, et une page *Campagne
+  terminée* à la fin. Un joueur qui arrive en cours de partie reçoit la page Infos de mission avec les objectifs en
+  cours, chaque joueur ferme sa propre page Infos de mission, l'annonce du point de sauvegarde s'affiche sur chaque
+  écran, l'hôte apprend une fois qu'il passe les cinématiques et relance ou change la carte depuis le menu Échap, et
+  en M20A et M20B une aide indique où lancer le piratage de Carter.
+- **La page Composition de SG-1 avant le départ** (coop ; la page d'attente de 2005, redessinée) : avec la case
+  *Attendre les joueurs* de la page d'hébergement (cochée par défaut), la partie attend sur une page à quatre cartes,
+  O'Neill, Carter, Jackson et Teal'c, chacune avec son portrait et le nom du joueur qui la tient, ou « IA » ; le chef
+  d'équipe est indiqué. On peut y discuter, par écrit (avec l'historique) ou à la voix. Le chef clique sur *Lancer*
+  quand il le veut, seul s'il le souhaite ; les autres attendent. Case décochée : la partie démarre tout de suite.
+- **La page d'escouade (Tab)** en coop : le portrait de chaque membre, le joueur ou « IA », l'état, les ennemis
+  tués, les relevés, le ping et la voix ; un clic sur la ligne d'un joueur coupe ou rétablit sa voix. Tant que la
+  page est affichée, la souris déplace un curseur : la vue ne tourne pas et vous ne tirez pas.
+- **Chat vocal** (N maintenu pour parler, M pour parler à tous), **mots de passe** (Entrée valide, et le mot de passe
+  est retenu pour ce serveur) et **hébergement depuis le jeu** par un serveur caché sur votre PC, pour que l'hôte ait
+  aussi la voix, en coop et en multijoueur (changements, absents du jeu de 2005).
+- **Le serveur coop officiel**, « Stargate Redial - Co-op » : la campagne depuis M02A jusqu'à quatre joueurs, dans
+  la liste des serveurs coop, avec le nombre de joueurs à jour. Quand il était vide, le premier joueur a la page
+  Composition de SG-1 et peut lancer seul. Le joueur présent depuis le plus longtemps dirige l'équipe (il passe les
+  cinématiques, relance ou change la carte depuis le menu Échap, et en est averti) et le reste après un changement de
+  carte ou une reprise, jusqu'à ce qu'il parte ; une ligne prévient les autres pendant qu'ils l'attendent. Le serveur
+  revient à M02A quand le dernier joueur part.
+- **La coop, en plus** : tout le monde lit une ligne de discussion quand un joueur arrive ou part ; un clic ne lance
+  qu'une connexion (« Connexion au serveur... », avec Annuler) ; véhicules : montez et descendez librement (la
+  voiture de M16F part dès qu'un joueur y est monté, le blindé de M16E dès qu'un joueur le conduit) ; les
+  planeurs de M12E volent de façon fluide ; après une reprise de l'équipe, un joueur qui reprend son membre à l'IA a
+  toutes ses armes, et elles tirent.
+- **Coop : tout ce que l'histoire fait bouger bouge pour chaque joueur** : vaisseaux, avions, missiles, train,
+  grilles, caisses et portes des capsules déplacés par les scènes du niveau, mouvements de caméra des cinématiques et
+  Hummvee conduits par une scène bougent de façon fluide sur l'écran de chaque joueur (ils restaient figés ou
+  sautaient : les avions de M10A ne volaient jamais). Les canons ennemis visent les joueurs, les canons et
+  mitrailleuses fixes et les armes des véhicules tournent sur l'écran des autres joueurs, et l'empoignade d'un
+  super-soldat se joue pour tous ; la vue du joueur saisi ne tremble plus. Votre membre de SG-1 ne vous est plus
+  pris pour aller quelque part : vous y allez vous-même, et l'histoire vous attend, ou continue dès qu'un coéquipier
+  y arrive (la grille latérale de M20C ne s'ouvre plus seulement pour le joueur de Carter).
+- **La coop, autres corrections** : passer une cinématique tout de suite ne laisse plus les joueurs qui arrivent
+  hors de la carte (M07A), ni des coéquipiers enfermés dans la salle de départ (M20C), ni des ennemis immobiles
+  après une reprise (M10D) ; les tireurs ennemis (les canons de M10B et d'autres) continuent de tirer sur les
+  autres joueurs et sur l'équipe quand un joueur se cache ; lecteurs de cartes, objets de bureau, feux, torches,
+  fumées et autres effets placés s'affichent pour les joueurs qui arrivent, les barils, champs de force, verres
+  des tuyaux et charges de C4 gardent leur taille et leur aspect, et le compte à rebours du C4 s'affiche pour
+  tous. En M10D le vaisseau-mère d'Anubis est dessiné en entier dans le ciel, en solo aussi.
+- **La coop ressemble au solo, à l'image comme au son** : chaque joueur entend maintenant la musique de la mission,
+  voit les chevrons de la porte s'allumer et son iris s'ouvrir et se fermer, et a les mêmes feux, explosions, capsules
+  de Haaken, panneaux d'alarme, cristal de contrôle mental, changements de brouillard et mains à la première personne
+  qu'en solo ; les messages du C4, des lecteurs de cartes et des consoles goa'uld s'affichent dans la langue de chaque
+  joueur. Un joueur resté derrière une grille que l'histoire ferme est amené de l'autre côté (M10D), et le
+  super-soldat fait sauter la porte B-5 de M17A comme en solo.
+- **Les objets réagissent aux tirs sur les serveurs** (correction, coop et multijoueur) : caisses, barils, chaises et
+  autres objets mobiles des cartes bougent quand on leur tire dessus sur un serveur dédié (le serveur caché de
+  *Héberger*, les serveurs officiels), comme en solo ; ils restaient figés.
+- **Envoyer le rapport** (fenêtre d'installation et fenêtre de mise à jour) : après un échec, le rapport part
+  directement à l'équipe Stargate Redial avec votre commentaire et un contact, seulement après avoir coché la case
+  d'accord.
+- **Réessayer et Continuer après un point de sauvegarde** (correction, solo et coop) : quand un point de sauvegarde
+  tombe au milieu d'un script du niveau, la suite de ce script n'est plus perdue. En M10D les portes des mines
+  s'ouvrent de nouveau après Réessayer à « Ennuis avec le super-soldat », et en M20C (« More Vents ») l'équipe n'est
+  plus renvoyée à son point d'arrivée. En coop, la reprise de M10D ne donne plus d'écran noir.
+- **Corrections en solo** : le jeu ne se ferme plus en M12E après la cinématique de la fonderie, quand un cristal de
+  capsule se brise en M21B ou M21D, ni à certains changements de niveau ; le convoi de M16F part toujours ; Carter
+  continue jusqu'à la salle de contrôle en M20A ; les cibles du stand de tir de M00 sont de nouveau visibles ;
+  l'annonce du point de sauvegarde ne disparaît plus quand une cinématique suit le point de sauvegarde ; la touche de
+  la console (² sur un clavier AZERTY) ouvre aussi la console dans les menus.
+- **Anneaux de transport** (correction, solo et coop) : les anneaux se déplacent de façon fluide ; leur
+  animation était saccadée.
+- **La salle de la porte de M15A éclairée** (changement, absent du jeu de 2005) : dans la carte de 2005, l'éclairage
+  de la plupart des modèles n'avait jamais été calculé, si bien que la porte, sa rampe et les embrasures étaient
+  presque noires ; l'installeur le calcule à partir des lumières de la carte elle-même.
+- **Champs de force** dessinés avec la texture de bouclier goa'uld du jeu, et **noms de l'équipe écrits normalement**
+  dans le HUD, plus en capitales (changements, absents du jeu de 2005).
+- **Corrections en multijoueur** : l'horizon des événements de la porte s'ouvre dans son anneau sur chaque PC, plus
+  d'arcs de Zat à travers les murs, des sons de victimes et d'objectifs à l'heure, l'animation de rechargement des
+  autres joueurs, et les noms quand vous visez un personnage.
+- **Secousses de la vue en ligne** (correction, coop et multijoueur) : les explosions, les coups reçus et les
+  secousses des niveaux font maintenant trembler la vue de chaque joueur en réseau, plus seulement en solo et chez
+  l'hôte.
+- **Plus de départ en spectateur** (correction) : après un clic sur le bouton *Spectate* d'UT2004, toutes les parties
+  (solo, coop, multijoueur) pouvaient démarrer en spectateur ; le jeu efface maintenant cette option enregistrée à
+  l'ouverture de son premier menu.
+- **Relecteurs allemands recherchés** : environ 220 textes allemands de cette version (menus et messages de la coop,
+  formulaire de rapport) sont des premiers jets. Demandez le tableau de traduction sur Discord.
+
+### Details
+
+- **Co-op campaign** (change, not in 2005). The 2005 build holds the unfinished start of a co-op story mode (a
+  four-slot story game filled by the AI, a choice of SG-1 member, a lobby page that nothing opens); Redial completes
+  it on PC.
+  - **Menus**: main menu → **Co-op**, under Single Player. *Host a game*: any of the 61 story maps in campaign order,
+    the difficulty, LAN or Internet, an optional password. *Join*: the LAN or Internet list shows the co-op games (its
+    *All modes* button shows the others), then a page offers the SG-1 members still free. That page asks the server
+    first: it says who leads ("The host plays ...", or "The team lead plays ..." on a dedicated server; on an empty
+    dedicated server, "you will lead the team as ..."), and members other players hold are not offered. One click,
+    double-click or Enter starts one connection: the page shows "Connecting to the server..." and its Back button
+    becomes Cancel. On a locked game the password box accepts Enter, and the password is remembered for that server.
+    Everything works with a mouse click.
+  - **Players and members**: one player per SG-1 member, never two on the same one. The host plays the mission's lead
+    (the member single player plays) and his difficulty is used. The AI plays the free members; a player who joins
+    takes over a member the AI plays, where it stands, and the AI takes it back when he leaves. On maps without some
+    members (M04A, M04B) the players fill the members present first. Everyone reads a chat line, in his own language,
+    when a player joins (with his SG-1 member) or leaves; a map change shows none.
+  - **Story moments**: everyone sees the cutscenes, interludes and briefings at the same time; only the host (the team
+    lead on a dedicated server) can skip them, for everyone. When a scene or a map script moves a player's member, the
+    player loses control for that action and cannot be hurt meanwhile; a conversation no longer holds him. A player
+    whose member is not on stage yet watches through the lead's eyes until it arrives (Fire switches between first and
+    third person).
+  - **Mission Info page**: each player reads it at his own pace; his *Continue* closes only his page (in M12E it
+    vanished before it could be read). A player who joins a running game gets it a few seconds after he arrives, with
+    the objectives that are still current; it is not shown again after a team restart or a map change back.
+  - **Every player can act**: any player can hack, decipher, set C4, use levers, doors and the DHD, and release a guide
+    or a script that waits for "the player". The lead gives the squad orders (keys, menu, binoculars) to the members
+    the AI plays; those members spread among the players and follow them.
+  - **Down, revived, restarted**: everyone, the lead included, can be revived by another player or by an AI member. A
+    downed player gets up by himself after 30 seconds; when every player is down the team restarts from the last
+    checkpoint after 20 seconds, grouped around the lead. Checkpoints live in the session: nothing is saved on disk,
+    and a co-op game cannot be resumed later yet. No friendly fire, as in single player. After a restart, a player
+    who takes his member back from the AI has all his weapons, and they fire (in M10D the P90 could not fire). In
+    M10D the level's opening scene no longer plays over the checkpoint's scene after a restart (the screen stayed
+    black and the scene could not be skipped).
+  - **Vehicles**: up to four players ride a Hummvee or a Semektet (wheel, gun and the two inside seats), and the riders
+    are visible. Players get in and out freely: the scripted departures no longer seat anyone or lock anyone in; the
+    M16F car leaves once a player is in it, the M16E APC once a player drives it, and the AI members board as in 2005.
+    A hint shows the Use and seat keys.
+  - **Moving scenery and cutscene cameras**: what a level scene moves now moves on every player's screen, every
+    frame and on the server's clock, also for a player who joins during the scene: the M16F Ha'tak, the M07A
+    Tel'tak, the M10A planes (they never flew) and their sounds, missiles, the M21C grates and crates, and the
+    look-at points of cutscene camera pans (M15). They stayed at their map place or jumped about once a second.
+    Also smooth now: a Hummvee driven by a scene (M04A, M16F), the M10C and M10D train with its wheels turning, the
+    crates pushed in M10A, the doors of the M21 pods, and the M16C drop turret, which now lands and opens. The
+    Death Gliders crossing the M12E sky fly smoothly too; they moved in jerks, the host's screen included.
+  - **Your member stays yours**: a map script no longer takes a player's member just to walk him somewhere (a few
+    steps, a pose, a look, or a walk to the place the story needs him; seen in M07A). The player walks there
+    himself, and the story waits for him to arrive, about a minute at most, or goes on as soon as another player
+    reaches the spot (the M20C side grate opened only for Carter's player). Cutscenes still move him.
+  - **Skipping a cutscene right away** no longer leaves players who join outside the map (M07A) or teammates
+    shut in the start room (M20C), and no longer leaves enemies standing idle after a team restart (the M10D
+    SuperSoldier).
+  - **Enemy gunners** (the M10B cannons and others) keep firing at the other players and at the squad when one
+    player hides; they stopped firing at everyone.
+  - **Placed effects and props for players who join**: card readers, office props, fires, torches, smoke and the
+    other effects placed in the maps now show for them. Barrels, force fields, pipe glass and C4 charges keep their
+    size and look, and the C4 countdown shows for every player.
+  - **Cannons, gun emplacements and vehicle guns**: on the co-op server a manned enemy cannon never aimed (it fired
+    straight ahead); it now aims at the players, as in single player. A gun emplacement, enemy or manned by a
+    teammate, turns on the other players' screens, and so do the guns on vehicles: the Hummvee's top gun, and
+    through the same code the Al'kesh bomber's gun and the Semektet's guns.
+  - **SuperSoldier grab**: a SuperSoldier's grab now plays for every player, and a grabbed player's own view no
+    longer shakes.
+  - **Like single player, on every screen**: every player hears the mission music (players on a server heard none);
+    the gate's chevrons light up (M02A) and its iris opens and closes (M17D); placed fires and braziers (M20C), the
+    damage and blasts of explosive props, the Haaken pods (thaw, doors, launch), alarm panels, texture changes, the
+    mind-control crystal's look and hum (M21A) and fog changes (M19C) show for every player; first-person hands are
+    there after an opening scene (M02A); the C4, card reader and Goa'uld console messages come in each player's own
+    language (they came in the server's).
+  - **Gates and doors the story closes**: a player left behind a grate the 2005 flow closes is brought past it (M10D),
+    and the SuperSoldier blasts the M17A B-5 door as in single player (it stayed intact).
+  - **Tab, the squad page**: the mission and the current objective, then one row per member in the menus' style: his
+    portrait, the player's name or "AI" (dimmed), the team lead, state (OK or down), enemies killed, revives, ping and
+    voice (Audible or Muted). A click on a player's row mutes or unmutes his voice. While Tab is held the mouse moves a
+    cursor on the page: the view does not turn and a click does not fire. Release Tab and you play on.
+  - **Names**: aiming at a character shows its name for 2 seconds (the 2005 identify code, which Perception had
+    commented out): "player - member" for a player, "member (AI)" for the AI. Each teammate's player name shows over
+    his head.
+  - **Voice lines**: every player has the quick voice menu (V) with his member's 2005 lines.
+  - **The host's pause menu**: *Restart map* and *Change map*, each with a confirmation. *Change Character* is hidden in
+    co-op. Once per session, when he first has control, the host reads a notice: he can skip the cutscenes for
+    everyone, and the Esc menu lets him restart or change the map.
+  - **Notices**: the checkpoint notice shows on every player's screen, in his own language (only the host saw it), and
+    after the cutscene when one follows the checkpoint. In M20A and M20B, when a player plays Carter, every player gets
+    once the hint "Press [E] at Carter's panel to start the hack" (with your Use key).
+  - **End of the campaign**: after the last interlude, a *Campaign complete* page shows the squad's summary on every
+    screen; the host chooses another mission or ends the session for everyone.
+  - When the host quits, everyone goes back to the main menu with a notice. The loading screen says "Starting Co-op
+    Story Mode Game".
+- **Voice chat** (change, not in 2005; co-op and multiplayer): UT2004's push-to-talk voice chat. Hold **N** to talk
+  (your team in Team Deathmatch and Capture the Flag, everyone in co-op, Deathmatch and Last Man Standing), hold **M**
+  to talk to everyone; both keys can be changed in Controls. The pause menu's *Voice Chat* page mutes a player, and so
+  does a click on his row of the co-op squad page. Game sounds are lowered a little (about 6 dB) while someone speaks
+  (Voice Chat Volume 2 by default).
+- **Hosting with a hidden server** (change, not in 2005; the co-op and multiplayer Host pages): the game starts a small
+  dedicated server on your PC (UT2004's UCC.exe, no window) and joins it, so the host talks and hears like everyone
+  else (UT2004 gives no voice chat to a listen-server host). It stops when your game quits. Our `d3d9.dll` (v1.3.3)
+  starts it. A co-op game hosted for the Internet is always listed on the public server list; a LAN game never is.
+  Windows may ask to let UCC.exe through its firewall.
+- **Game passwords** (change, not in 2005): an optional password on every Host page (co-op and multiplayer). Locked
+  games are listed with a lock, and joining one opens a password box (Enter confirms); the password is remembered for
+  that server. Dedicated servers set it in their ini.
+- **SG-1 Team page** (co-op; change, not in 2005: the 2005 lobby page, which nothing opened, redesigned): it holds a
+  co-op game before its start. On the Host page, *Wait for players* (checked by default, remembered) makes the game
+  wait there. Four cards across the page, always in the same order (O'Neill, Carter, Jackson, Teal'c): the member's
+  portrait and name, the player's name with "(You)" on yours, "Team lead" on the lead's; a member no player holds is
+  dimmed and marked "AI". Under the cards, a text chat: click the line, type, Enter; the messages scroll (mouse wheel
+  or scroll bar) and players already in the level read them too. The voice keys work on the page. The lead clicks
+  *Start* whenever he wants, alone or not; the others wait with a line saying for whom. Nothing of the level runs
+  before *Start*. Esc opens the pause menu over the page. Box unchecked: the game starts at once, as before.
+- **Official co-op server** "Stargate Redial - Co-op", next to the other official servers: the campaign from M02A for
+  up to four players. A player who arrives on an empty server gets the SG-1 Team page and can start alone; the next
+  ones wait for his *Start*. The lead is the player there the longest (then the next one when he leaves): he skips
+  the cutscenes, has *Restart map* and *Change map* in the Esc menu, and is told so once. He stays the lead after a
+  map change or a team restart, even when his PC loads the map last: the others wait for him (a minute at most)
+  with the line "Waiting for the team lead (name)...". When the last player leaves, the server goes back to M02A
+  after 3 seconds, for a fresh start. Dedicated servers turn this on in
+  `UT2004\System\Tweak_MP_GameModes.ini`, section `[StargateGame.StoryModeGame]`: `bSGLobbyDedicated=True`,
+  `bSGEmptyResetToFirstMap=True`, `SGEmptyResetMap=SGA-M02A`.
+- **One server list for every mode**: the Internet and LAN lists also show co-op games (Mode "Coop", the mission as
+  the map, players out of 4). The co-op player count stays live while the list is open (it showed the master
+  server's old number); a player still choosing his member is not counted yet.
+- **M12E no longer closes the game** (fix): about three minutes after the smelter cinematic the game closed without a
+  message, in single player too (a crash of the sound library that comes with the OldUnreal patch, on a looping sound
+  played faster than recorded). The three fans of M12E now play their sound at its recorded speed, lower than in 2005;
+  every other sound is unchanged.
+- **Breaking a pod crystal in M21B or M21D no longer crashes the game** (fix): an effect of the crystal asked for a
+  sound that is not in the build. The installer removes that empty sound from three maps (M21B, M21D, M04B), so the
+  last mission can be finished.
+- **A crash at a level change** (fix): the game could crash while loading the next level (seen after M21D): a footstep
+  or impact sound kept a link to a character of the level being left.
+- **Retry, Continue and co-op restarts from a checkpoint** (fix, single player and co-op; in v0.1.9 too): a checkpoint
+  reloads the level and starts its level scripts again from their first step. When the checkpoint was taken in the
+  middle of a script started by something that cannot happen again (a one-time trigger, another script), that
+  script waited forever and everything after the checkpoint was lost. Such a script now goes on from the step after
+  its checkpoint. In M10D, after a Retry at 'SuperSoldier troubles', the mines entrance scene, the objectives and the
+  mines doors play again (they never opened); in M20C, at 'More Vents', the squad is no longer sent back to its
+  arrival point and Carter goes into the vents again. The same rule covers checkpoints in M10A, M15E, M16B, M16D,
+  M20B, M21A, M21B and M21D, where the same loss could stop the mission. A level-start script no longer sends the
+  squad back to the start of the level after a checkpoint load.
+- **The checkpoint notice** (fix, single player and co-op): a checkpoint saved just before a cutscene (M10D
+  'SuperSoldier troubles', for example) had its notice used up, unseen, during the scene. The notice now waits for the
+  end of the scene and then shows for its full time.
+- **The console key in the menus** (fix): with an AZERTY keyboard, ² opened the console in game but did nothing over
+  a menu; it now opens and closes the console in the menus too.
+- **Props react to shots on servers** (fix, co-op and multiplayer): the Karma props of the maps (crates, barrels,
+  chairs, desk lamps and others, as in M17A, M17B, M18A, M18B and M18D) move when shot in single player, as in 2005,
+  but stayed frozen on a dedicated server (the hidden server of *Host*, the official servers): the engine stops their
+  physics there. The server now starts it again, and every player sees the props move.
+- **No more spectator start** (fix): UT2004 rebuilds a missing Stargate Redial settings file from your UT2004
+  settings, which keep the spectator option once UT2004's *Spectate* button was used; every game (single player,
+  co-op, multiplayer) then started as a spectator. The game now clears that saved option when its first menu opens.
+- **Transport rings** (fix, single player and co-op): the animation of the transport rings was jerky; the rings
+  now move smoothly.
+- **M10D: Anubis's mothership** (fix, single player and co-op): the mothership in the sky is drawn whole; pieces of it
+  popped in and out.
+- **M15A's gate room** (change, not in 2005): the 2005 map holds the lights of the SGC gate room but the lighting of
+  465 of its models (the gate, its ramp and frame, the doorways) was never computed, so they were almost black in a
+  lit room. The installer now computes it from the map's own lights, with a rule fitted on the models the 2005 tools
+  did light (about 2 seconds more at install; an update reconverts the maps once).
+- **M16F** (fix): the convoy did not leave when you bumped into the Hummvee before getting in; a seated AI driver now
+  ignores a teammate's bump.
+- **M16G** (fix): the M60 emplacement lying on its side could be taken but never left again.
+- **M20A** (fix): Carter's script broke at the end of the vents and she never went on to hack the control room; a new
+  script now always starts clean.
+- **M21C** (fix): Carter's walk to her hacking spot counts as done when someone already stands on it (she waited
+  forever).
+- **M15A** (fix): skipping the opening cutscene left the alarm Jaffa it brings in outside the scene: he walked up to
+  the gate room's force field after it had closed and stayed behind it for good, passive and out of reach. Skipping a
+  cutscene now also fast-forwards the scripts of the characters it brought in.
+- **M00** (fixes): the pistol and shotgun targets of the shooting range were not drawn (v0.1.9's fill-light fix also
+  reached moving scenery); the doctor no longer stays stuck in her doorway when you walk through it before her.
+- **Force fields** (change, not in 2005): the shields of M15A to M15F, M19A, M19D, M20A to M20C and DM-Ha'tak use a
+  distortion material UT2004 cannot draw, so most were invisible. Those without a material of their own now show the
+  game's translucent blue Goa'uld shield texture.
+- **Squad names in normal case** (change, not in 2005): your portrait and the squad portraits show "Carter", "O'Neill",
+  "Teal'c" written in the HUD font instead of the 2005 name pictures in capitals.
+- **The Use prompt follows your aim** (fix): moving the aim straight from one usable object to another kept the first
+  one's text (the C4, then the DHD).
+- **Developer lines hidden** (fix): two 2005 test lines starting with "DEBUG" (M20B, M12E) are no longer shown on
+  screen.
+- **Dropped Jaffa weapons** rest on the ground instead of floating above it (fix). In the campaign they now stay 90
+  seconds, at most 20 at once, so a staff weapon can be picked up after a fight (change, not in 2005: 7 seconds);
+  multiplayer keeps 7 seconds.
+- **Translations**: the squad's "I'm low on health" line, the co-op messages and the new co-op menus are in French and
+  German. The German texts of this version (about 220: co-op menus and messages, the report form of the installer)
+  are drafts. German speakers who want to proofread them can ask on [Discord](https://discord.gg/SgHPP4mZyB) for the
+  translation table: a spreadsheet with the English text and the German draft side by side, to correct and send back.
+- **Multiplayer**:
+  - the Stargate's event horizon and its burst open inside the ring on every PC (on a client they could be tilted and
+    off the ring, as on DM-Tomb);
+  - the Zat's electric arcs no longer show through walls;
+  - kill and objective notification sounds play once per event and on time (they queued up and played late);
+  - other players see your reload animation;
+  - aiming at a character shows its name, friend or foe (the 2005 identify code);
+  - camera shakes (explosions, hits, the levels' shakers) reach every network player, not only the host's screen.
+  Servers and players need v0.2.0.
+- **Installer and launcher**:
+  - *Create a report* after a failed install or update: a zip on your Desktop with the logs and your PC's details
+    (UT2004, Windows, antivirus); nothing is sent. In the console installer: R at the end, or `sgredial.exe --report`;
+  - *Send the report* (installer window and update window): the report goes to the Stargate Redial team with your
+    comment and a contact, only after you tick the consent box; it is kept 90 days in a private place. If sending
+    fails, the zip stays on your Desktop to attach on Discord or GitHub;
+  - an update adds the voice chat keys (N, M) and Voice Chat Volume 2 to your settings;
+  - our `d3d9.dll` v1.3.3 also starts the hidden server when you host; uninstalling also removes the hidden server's
+    settings and logs.
+
 ## Version 0.1.9: the graphics update
 
 ### Highlights

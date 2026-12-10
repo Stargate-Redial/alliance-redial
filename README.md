@@ -13,7 +13,7 @@
 
 The unreleased *Stargate SG-1: The Alliance* (an Xbox prototype from December 2005), as a native PC port. It runs
 on the **Unreal Tournament 2004** engine with the OldUnreal patch, so you need UT2004 to play. A [Stargate Redial](https://github.com/Stargate-Redial)
-fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.1.9**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
+fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.2.0**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Apart from its title picture, no game data is included: the installer rebuilds the game on your PC from your
 > own copy of the 2019 release. Fan project, not affiliated with or endorsed by MGM, Perception, JoWooD,
@@ -84,10 +84,11 @@ and fix what exists and add nothing new.
   - the assault on Tartarus, Anubis' fortress;
   - and the Haaken mothership.
 
-  And multiplayer: DeathMatch, Team DeathMatch, Capture the Flag and Last Man Standing, on ten maps.
+  The campaign also plays in co-op, for up to four players. And multiplayer: DeathMatch, Team DeathMatch, Capture
+  the Flag and Last Man Standing, on ten maps.
 - **Expect flaws:** some surfaces are plain white or grey where the 2005 data has no texture; a few sounds and HUD
   icons are missing; mouths move only in some dialogues; some features were never built
-  (co-op, split-screen, the *Extras* page) and are hidden; Capture the Flag with bots is rough.
+  (split-screen, the *Extras* page) and are hidden; Capture the Flag with bots is rough.
 - **The story may not make full sense:** seven missions are not in the build (the first one, *Replicator Attack*
   aboard Thor's ship, was cut), so the story jumps between missions, and some recorded scenes are never played.
 
@@ -97,7 +98,63 @@ See [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) and the [CHANGELOG](CHANGELOG.md).
 
 A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 
-**🎨 New in v0.1.9: the graphics update**
+**🤝 New in v0.2.0: the co-op update**
+- **Co-op campaign for up to four players** (not in 2005: Perception planned it and left only its unfinished start in
+  the build): main menu → **Co-op** → *Host a game* (any story mission, the difficulty, LAN or Internet, an optional
+  password) or *Join*. One player per SG-1 member, the AI plays the free ones; join at any time by taking over a
+  member the AI plays, where it stands. The join page says who leads and offers only the free members.
+- **The story together**: everyone sees the cutscenes and interludes at once and only the lead skips them; any player
+  can hack, decipher, set C4 and use the DHD; everyone can be revived, by a player or an AI member, and the team
+  restarts from the last checkpoint only when every player is down. Vehicles carry up to four players, who get in
+  and out freely. At the end, a *Campaign complete* page shows the squad's summary.
+- Each player reads the Mission Info page at his own pace, and a player who joins late gets it with the current
+  objectives; the checkpoint notice shows on every screen; everyone reads a chat line when a player joins or leaves;
+  the host is told once that he skips the cutscenes and restarts or changes the map from the Esc menu; in M20A and
+  M20B a hint says where to start Carter's hack.
+- **Everything the story moves now moves for every player**: ships, planes, the train, grates, pod doors, cutscene
+  camera pans and scene-driven Hummvees move smoothly on every screen; enemy cannons aim at the players, and gun
+  emplacements and vehicle guns turn for everyone; your member is no longer taken from you to walk somewhere (you
+  walk there and the story waits, or goes on once a teammate gets there); joining players see every placed effect
+  and prop.
+- **Co-op looks and sounds like single player**: the mission music, the gate's chevrons and iris, fires, explosions,
+  the Haaken pods, alarm panels, fog changes and your first-person hands play and show for every player, and messages
+  come in each player's own language. On a server, loose props move when shot, and camera shakes reach every player
+  (co-op and multiplayer).
+- **The SG-1 Team page before the start**: the Host page's *Wait for players* box (checked by default) holds the game
+  on a page with four cards (O'Neill, Carter, Jackson, Teal'c), each with its portrait and its player's name, or
+  "AI"; chat there in text or by voice, and the lead clicks *Start* when he wants, alone if he likes. Unchecked, the
+  game starts at once.
+- **Tab** shows the squad page (portraits, player or AI, state, kills, revives, ping, voice): a click on a player's
+  row mutes him, and the view never turns while the page is up. Aiming at a character shows its name, and each
+  teammate's name shows over his head. The host can restart or change the map from the pause menu.
+- **Voice chat** in co-op and multiplayer (not in 2005): hold **N** to talk, **M** to talk to everyone.
+- **Host from the game, with voice**: *Host* starts a hidden server on your PC, so the host talks and hears too.
+  Optional **passwords** on every Host page, remembered for each server; locked games are marked in the server list.
+- **The official co-op server** "Stargate Redial - Co-op": the campaign from M02A for up to four players, with a live
+  player count in the list. When it was empty, the first player gets the SG-1 Team page and can start alone; the
+  player there the longest leads the team (he is told so) and stays the lead across map changes and restarts until
+  he leaves; the server goes back to M02A when the last player leaves.
+- **Send the report**: when an install or update fails, the report can go straight to the Stargate Redial team,
+  only after you tick the consent box (see [NOTICE](NOTICE.md)).
+- **Retry and Continue after a checkpoint** (single player and co-op): a checkpoint taken in the middle of a level
+  script no longer loses the rest of it: in M10D the mines doors open again after a Retry, and in M20C the squad is
+  no longer sent back to its arrival point. The same fix covers checkpoints in M10A, M15E, M16B, M16D, M20B, M21A,
+  M21B and M21D.
+- **Fixes for everyone**: the game no longer closes in M12E after the smelter cinematic, when a pod crystal breaks in
+  M21B or M21D (the last mission can be finished), or at some level changes; the M16F convoy always leaves; Carter
+  goes on to the control room in M20A; skipping the M15A opening no longer leaves a Jaffa stuck behind the force
+  field; the M00 range targets are visible again; the checkpoint notice no longer vanishes when a cutscene follows;
+  the console key (² on AZERTY) also opens the console in the menus; a game no longer starts as a spectator after
+  UT2004's *Spectate* button was used.
+- **Transport rings** move smoothly (their animation was jerky), in single player and co-op.
+- **Small changes** (not in 2005): M15A's gate room is lit (the 2005 map never had the lighting of most of its models
+  computed: the gate and its ramp were almost black), force fields show the game's Goa'uld shield texture (most were
+  invisible), squad names are written in normal case on the HUD, and dropped Jaffa weapons rest on the ground and
+  stay 90 seconds in the campaign.
+- **German proofreaders wanted**: about 220 German texts of this version are drafts; ask on
+  [Discord](https://discord.gg/SgHPP4mZyB) for the translation table.
+
+**🎨 v0.1.9: the graphics update**
 - **Optional HD textures, 2K or 4K** (not in 2005): the 2005 textures upscaled, for a sharper world, characters,
   weapons, vehicles and interface. They are published in a separate repository,
   [alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), and downloaded only if you choose them: HD 2K is the
@@ -246,6 +303,8 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
 **🌐 Online**
 - **Official servers online 24/7** (Deathmatch, Team Deathmatch, Last Man Standing), with bots so there is always
   a game going: *Multi-Player → Internet → Find Match*.
+- **The official co-op server** "Stargate Redial - Co-op": the campaign from M02A for up to four players, in the
+  Internet list: *Co-op → Join Internet Game*.
 - Internet and LAN games, and dedicated servers for Windows and Linux.
 - Bots in every multiplayer mode, and fair ones: they fire at a player's rate, and Zat, shock grenade and ribbon
   device hits count on them too.
@@ -257,6 +316,11 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   their damage (blasts still push you as in UT2004, but you keep control). The shock grenade no longer hits your own
   team or through walls, and the cloak works online for every player, not only for the host.
 - A quick voice menu (V) with each character's own 2005 voice, and text chat that servers can relay to Discord.
+- **Voice chat** (not in 2005): hold N to talk, M to talk to everyone; mute a player from the pause menu or, in
+  co-op, with a click on the squad page (Tab). *Host* starts a hidden server on your PC so the host has voice too,
+  and every Host page takes an optional password.
+- The Stargate's event horizon opens inside its ring on every PC, Zat arcs no longer show through walls, kill and
+  objective sounds play on time, you see other players reload, and aiming at a player shows his name.
 - You respawn with your pack's main weapon in hand and every pack weapon listed at once. Other players' bullet
   tracers reach your screen, the shock grenade's flash no longer floods rooms through walls, every character holds
   its weapon (the Tok'ra included), and Team Deathmatch names show their team colour.
@@ -294,6 +358,9 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   logo screen. A UT2004 started from another folder no longer blocks the install.
 - An incomplete UT2004 is caught before the install starts: the installer names the missing file at once instead
   of failing ten minutes in.
+- *Create a report* when an install or update fails: a zip on your Desktop with the logs and your PC's details, to
+  attach to your message (creating it sends nothing). Or *Send the report*: describe the problem, say how to reach
+  you, tick the consent box, and it goes straight to the Stargate Redial team.
 
 ---
 
@@ -328,7 +395,9 @@ Open an [issue](https://github.com/Stargate-Redial/alliance-redial/issues) or as
 ## 🗺️ Roadmap (ideas, no promises)
 
 - **Translations**: French and German arrived in v0.1.8 as first drafts; proofreading by the community and other
-  languages are welcome.
+  languages are welcome. German speakers: ask on [Discord](https://discord.gg/SgHPP4mZyB) for the translation table, a
+  spreadsheet with the English text and the German draft side by side, to correct and send back (about 220 German
+  texts of v0.2.0 are drafts).
 - **Replicators**: the 2005 build still holds unused Replicator code and models (the spider-like Replicator, the
   Queen, a playable Replicator with its own HUD) from a cut mission. We will see whether they can be brought
   back to life.
@@ -337,9 +406,7 @@ Open an [issue](https://github.com/Stargate-Redial/alliance-redial/issues) or as
   are allies. We will see whether the hostile ones can be brought back to life too.
 - **Unused creatures**: pterodactyls (one of them a boss), scarabs and the Extrenites of a cut mission are in the
   2005 code but appear nowhere in the game. We will see whether they can find a place in it.
-- **Co-op campaign**: play the story missions with friends online. The 2005 build still holds traces of a
-  co-op mode (a lobby screen, a split co-op mode with two squads, objects reserved for co-op games). We will see
-  how far they can take us.
+- **Co-op, next steps**: resuming a co-op campaign later.
 - **Kull disruptor in multiplayer**: the 2005 build has the Kull disruptor (Disruptor MKI) in the single-player
   campaign only. We would like to try it in multiplayer on the Tau'ri / Tok'ra side, if it fits the balance.
 - **TER in multiplayer**: the TER (Transphase Eradication Rod) is a complete weapon in the 2005 code, but no map
@@ -412,7 +479,7 @@ Made by the **Stargate Database team** · [stargatedatabase.link](https://starga
 
 Le prototype inédit *Stargate SG-1: The Alliance* (version Xbox de décembre 2005), en portage PC natif. Il tourne
 sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous faut donc UT2004 pour jouer. Un projet de fans
-[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.1.9**. Retrouvez la communauté sur
+[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.2.0**. Retrouvez la communauté sur
 [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Hormis son image de titre, aucune donnée du jeu n'est incluse : l'installeur reconstruit le jeu sur votre PC à
@@ -487,10 +554,11 @@ corrigeons l'existant, sans rien ajouter de nouveau.
   - l'assaut de Tartarus, la forteresse d'Anubis ;
   - et le vaisseau-mère des Haakens.
 
-  Et le multijoueur : DeathMatch, Team DeathMatch, Capture du drapeau et Last Man Standing, sur dix cartes.
+  La campagne se joue aussi en coopération, jusqu'à quatre joueurs. Et le multijoueur : DeathMatch, Team
+  DeathMatch, Capture du drapeau et Last Man Standing, sur dix cartes.
 - **Attendez-vous à des défauts :** certaines surfaces sont blanches ou grises faute de texture dans les données de
   2005 ; quelques sons et icônes d'interface manquent ; les bouches ne bougent que dans certains dialogues ;
-  certaines fonctions n'ont jamais été faites (coop, écran partagé, la page *Extras*) et sont masquées ; la Capture du drapeau
+  certaines fonctions n'ont jamais été faites (écran partagé, la page *Extras*) et sont masquées ; la Capture du drapeau
   avec bots est rudimentaire.
 - **L'histoire peut manquer de cohérence :** sept missions ne sont pas dans la version (la première, *Replicator
   Attack* à bord du vaisseau de Thor, a été coupée) : l'histoire saute d'une mission à l'autre, et certaines scènes
@@ -502,7 +570,73 @@ Voir [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md#français) et le [CHANGELOG](CHANGEL
 
 Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste complète) :
 
-**🎨 Nouveau dans la v0.1.9 : la mise à jour graphique**
+**🤝 Nouveau dans la v0.2.0 : la mise à jour coop**
+- **Campagne en coopération jusqu'à quatre joueurs** (pas dans le jeu de 2005 : Perception la prévoyait et n'en a
+  laissé qu'un début inachevé) : menu principal → **Coop** → *Héberger une partie* (n'importe quelle mission de
+  l'histoire, la difficulté, réseau local ou Internet, un mot de passe facultatif) ou *Rejoindre*. Un joueur par
+  membre de SG-1, l'IA joue les membres libres ; rejoignez à tout moment en prenant un membre joué par l'IA, là où il
+  se trouve. La page pour rejoindre indique qui dirige l'équipe et ne propose que les membres libres.
+- **L'histoire ensemble** : tout le monde voit les cinématiques et les interludes en même temps et seul le chef
+  d'équipe les passe ; n'importe quel joueur peut pirater, déchiffrer, poser le C4 et utiliser le DHD ; tout le monde
+  peut être relevé, par un joueur ou un équipier IA, et l'équipe ne repart du dernier point de sauvegarde que quand
+  tous les joueurs sont à terre. Les véhicules emmènent jusqu'à quatre joueurs, qui montent et descendent librement.
+  À la fin, une page *Campagne terminée* montre le bilan de l'équipe.
+- Chaque joueur lit la page Infos de mission à son rythme, et un joueur qui arrive en cours de partie la reçoit avec
+  les objectifs en cours ; l'annonce du point de sauvegarde s'affiche sur chaque écran ; tout le monde lit une ligne
+  de discussion quand un joueur arrive ou part ; l'hôte apprend une fois qu'il passe les cinématiques et relance ou
+  change la carte depuis le menu Échap ; en M20A et M20B une aide indique où lancer le piratage de Carter.
+- **Tout ce que l'histoire fait bouger bouge pour chaque joueur** : vaisseaux, avions, train, grilles, portes des
+  capsules, mouvements de caméra des cinématiques et Hummvee conduits par une scène bougent de façon fluide sur chaque
+  écran ; les canons ennemis visent les joueurs, et les armes fixes et celles des véhicules tournent pour tous ;
+  votre membre ne vous est plus pris pour aller quelque part (vous y allez, l'histoire vous attend ou continue dès
+  qu'un coéquipier y arrive) ; les joueurs qui arrivent voient tous les effets et objets placés.
+- **La coop ressemble au solo, à l'image comme au son** : la musique de la mission, les chevrons et l'iris de la
+  porte, les feux, les explosions, les capsules de Haaken, les panneaux d'alarme, les changements de brouillard et vos
+  mains à la première personne s'entendent et s'affichent pour chaque joueur, et les messages arrivent dans la langue
+  de chaque joueur. Sur un serveur, les objets mobiles bougent quand on leur tire dessus, et les secousses de la vue
+  atteignent chaque joueur (coop et multijoueur).
+- **La page Composition de SG-1 avant le départ** : la case *Attendre les joueurs* de la page d'hébergement (cochée
+  par défaut) retient la partie sur une page à quatre cartes (O'Neill, Carter, Jackson, Teal'c), chacune avec son
+  portrait et le nom de son joueur, ou « IA » ; on y discute par écrit ou à la voix, et le chef clique sur *Lancer*
+  quand il le veut, seul s'il le souhaite. Décochée, la partie démarre tout de suite.
+- **Tab** affiche la page d'escouade (portraits, joueur ou IA, état, ennemis tués, relevés, ping, voix) : un clic sur
+  la ligne d'un joueur coupe sa voix, et la vue ne tourne jamais tant que la page est affichée. Viser un personnage
+  affiche son nom, et le nom de chaque coéquipier s'affiche au-dessus de lui. L'hôte peut relancer ou changer la
+  carte depuis le menu pause.
+- **Chat vocal** en coop et en multijoueur (pas dans le jeu de 2005) : N maintenu pour parler, M maintenu pour parler
+  à tous.
+- **Héberger depuis le jeu, avec la voix** : *Héberger* lance un serveur caché sur votre PC, pour que l'hôte parle et
+  entende lui aussi. **Mots de passe** facultatifs sur chaque page d'hébergement, retenus pour chaque serveur ; les
+  parties verrouillées sont signalées dans la liste des serveurs.
+- **Le serveur coop officiel** « Stargate Redial - Co-op » : la campagne depuis M02A jusqu'à quatre joueurs, avec le
+  nombre de joueurs à jour dans la liste. Quand il était vide, le premier joueur a la page Composition de SG-1 et
+  peut lancer seul ; le joueur présent depuis le plus longtemps dirige l'équipe (il en est averti) et le reste après
+  un changement de carte ou une reprise, jusqu'à ce qu'il parte ; le serveur revient à M02A quand le dernier joueur
+  part.
+- **Envoyer le rapport** : quand une installation ou une mise à jour échoue, le rapport peut partir directement à
+  l'équipe Stargate Redial, seulement après avoir coché la case d'accord (voir [NOTICE](NOTICE.md)).
+- **Réessayer et Continuer après un point de sauvegarde** (solo et coop) : un point de sauvegarde pris au milieu d'un
+  script du niveau n'en perd plus la suite : en M10D les portes des mines s'ouvrent de nouveau après Réessayer, et en
+  M20C l'équipe n'est plus renvoyée à son point d'arrivée. La même correction couvre des points de sauvegarde de
+  M10A, M15E, M16B, M16D, M20B, M21A, M21B et M21D.
+- **Corrections pour tous** : le jeu ne se ferme plus en M12E après la cinématique de la fonderie, quand un cristal de
+  capsule se brise en M21B ou M21D (la dernière mission peut être terminée), ni à certains changements de niveau ; le
+  convoi de M16F part toujours ; Carter continue jusqu'à la salle de contrôle en M20A ; passer l'ouverture de M15A ne
+  laisse plus de Jaffa bloqué derrière le champ de force ; les cibles du stand de tir de M00 sont de nouveau
+  visibles ; l'annonce du point de sauvegarde ne disparaît plus quand une cinématique suit ; la touche de la console
+  (² en AZERTY) ouvre aussi la console dans les menus ; une partie ne démarre plus en spectateur après un clic sur
+  le bouton *Spectate* d'UT2004.
+- Les **anneaux de transport** se déplacent de façon fluide (leur animation était saccadée), en solo et en
+  coop.
+- **Petits changements** (pas dans le jeu de 2005) : la salle de la porte de M15A est éclairée (l'éclairage de la
+  plupart de ses modèles n'avait jamais été calculé dans la carte de 2005 : la porte et sa rampe étaient presque
+  noires), les champs de force montrent la texture de bouclier goa'uld du jeu (la plupart étaient invisibles), les
+  noms de l'équipe sont écrits normalement dans le HUD, plus en capitales, et les armes jaffas lâchées reposent au sol
+  et restent 90 secondes dans la campagne.
+- **Relecteurs allemands recherchés** : environ 220 textes allemands de cette version sont des premiers jets ;
+  demandez le tableau de traduction sur [Discord](https://discord.gg/SgHPP4mZyB).
+
+**🎨 v0.1.9 : la mise à jour graphique**
 - **Textures HD facultatives, 2K ou 4K** (pas dans le jeu de 2005) : les textures de 2005 agrandies, pour un décor,
   des personnages, des armes, des véhicules et une interface plus nets. Elles sont publiées dans un dépôt séparé,
   [alliance-redial-hd](https://github.com/Stargate-Redial/alliance-redial-hd), et téléchargées seulement si vous les choisissez :
@@ -667,6 +801,8 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
 **🌐 En ligne**
 - **Des serveurs officiels en ligne 24 h/24** (Deathmatch, Team Deathmatch, Last Man Standing), avec des bots pour
   qu'il y ait toujours une partie en cours : *Multi-Player → Internet → Find Match*.
+- **Le serveur coop officiel** « Stargate Redial - Co-op » : la campagne depuis M02A jusqu'à quatre joueurs, dans la
+  liste Internet : *Coop → Rejoindre via Internet*.
 - Parties Internet et en réseau local, et serveurs dédiés pour Windows et Linux.
 - Des bots dans tous les modes multijoueur, et des bots loyaux : ils tirent à la cadence d'un joueur, et les coups de
   Zat, de grenade à choc et de ruban les touchent aussi.
@@ -679,6 +815,12 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   gardez le contrôle). La grenade à choc ne touche plus votre équipe ni à travers les murs, et l'invisibilité marche
   en ligne pour tous les joueurs, pas seulement pour l'hôte.
 - Un menu vocal rapide (V) avec la voix d'origine de 2005 de chaque personnage, et un chat texte que les serveurs peuvent relayer vers Discord.
+- **Chat vocal** (pas dans le jeu de 2005) : N maintenu pour parler, M pour parler à tous ; coupez la voix d'un joueur
+  depuis le menu pause ou, en coop, d'un clic sur la page d'escouade (Tab). *Héberger* lance un serveur caché sur
+  votre PC pour que l'hôte ait aussi la voix, et chaque page d'hébergement accepte un mot de passe facultatif.
+- L'horizon des événements de la porte s'ouvre dans son anneau sur chaque PC, plus d'arcs de Zat à travers les murs,
+  les sons de victimes et d'objectifs arrivent à l'heure, vous voyez les autres joueurs recharger, et viser un joueur
+  affiche son nom.
 - Vous réapparaissez avec l'arme principale de votre pack en main et toutes ses armes listées d'emblée. Les traçantes
   des autres joueurs arrivent sur votre écran, le flash de la grenade à choc n'inonde plus les pièces à travers les
   murs, chaque personnage tient son arme (Tok'ra compris), et les noms du Team Deathmatch ont la couleur de leur
@@ -721,6 +863,10 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
   construit donc plus sur l'écran du logo. Un UT2004 lancé depuis un autre dossier ne bloque plus l'installation.
 - Un UT2004 incomplet est repéré avant le début de l'installation : l'installeur nomme tout de suite le fichier
   manquant au lieu d'échouer au bout de dix minutes.
+- *Créer un rapport* quand une installation ou une mise à jour échoue : un zip sur votre Bureau avec les journaux et
+  les informations de votre PC, à joindre à votre message (le créer n'envoie rien). Ou *Envoyer le rapport* :
+  décrivez le problème, dites comment vous joindre, cochez la case d'accord, et il part directement à l'équipe
+  Stargate Redial.
 
 ---
 
@@ -759,7 +905,10 @@ joignez `<UT2004>\System\UT2004.log` (voir [Signaler un problème](docs/GUIDE.md
 ### 🗺️ Feuille de route (idées, sans promesse)
 
 - **Traductions** : le français et l'allemand sont arrivés dans la v0.1.8 en premières versions ; la relecture par
-  la communauté et d'autres langues sont les bienvenues.
+  la communauté et d'autres langues sont les bienvenues. Germanophones : demandez sur
+  [Discord](https://discord.gg/SgHPP4mZyB) le tableau de traduction, une feuille de calcul avec le texte anglais et le
+  premier jet allemand côte à côte, à corriger et à nous renvoyer (environ 220 textes allemands de la v0.2.0 sont
+  des premiers jets).
 - **Réplicateurs** : la version de 2005 contient encore du code et des modèles de Réplicateurs inutilisés (le
   Réplicateur araignée, la reine, un Réplicateur jouable avec son propre HUD), issus d'une mission coupée. Nous
   regarderons s'il est possible de leur redonner vie.
@@ -770,9 +919,7 @@ joignez `<UT2004>\System\UT2004.log` (voir [Signaler un problème](docs/GUIDE.md
 - **Créatures inutilisées** : des ptérodactyles (dont un « boss »), des scarabées et les Extrenites d'une mission
   coupée existent dans le code de 2005 mais n'apparaissent nulle part dans le jeu. Nous regarderons s'ils peuvent
   y trouver leur place.
-- **Campagne en coopération** : jouer les missions de l'histoire à plusieurs, en ligne. La version de 2005
-  contient encore des traces d'un mode coopératif (un écran d'attente des joueurs, un mode coop à deux escouades,
-  des objets réservés aux parties coop). Nous verrons jusqu'où elles peuvent nous mener.
+- **Coop, la suite** : reprendre plus tard une campagne en coopération.
 - **Disrupteur Kull en multijoueur** : dans la version de 2005, le disrupteur Kull (Disruptor MKI) n'existe que
   dans la campagne solo. Nous aimerions l'essayer en multijoueur, côté Tau'ri / Tok'ra, s'il trouve sa place dans
   l'équilibrage.

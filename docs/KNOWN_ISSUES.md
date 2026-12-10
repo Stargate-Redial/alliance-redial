@@ -1,8 +1,8 @@
-# Known issues (V0.1)
+# Known issues (V0.2)
 
 **English** · [Français](#français)
 
-An honest list for V0.1. It has three parts: what the 2005 build itself did and the port keeps on purpose, the
+An honest list for V0.2. It has three parts: what the 2005 build itself did and the port keeps on purpose, the
 limits of the port on PC, and what no person has checked yet. Bugs of the 2005 build that the port fixes, and
 features it restores, are in [CHANGELOG.md](../CHANGELOG.md). How to play: [GUIDE.md](GUIDE.md).
 
@@ -16,7 +16,7 @@ change in a later version if the project decides so.
 - Missions 1, 3, 5, 6, 8, 9 and 11 are not in the build: the story jumps between missions.
 - Many recorded voice lines (mission interludes, briefings, an ending that was never built) are in the files,
   but no level plays them.
-- Not in the build, or never finished: co-op, split-screen and the *Edit Game Modes* page (both buttons are hidden), the
+- Not in the build, or never finished: split-screen and the *Edit Game Modes* page (both buttons are hidden), the
   *System Lord*, *Jaffa! Kree!* and *Enslave* multiplayer modes (their code is missing; *System Lord*, listed in
   2005, is hidden), Thor and the Kull as multiplayer characters (no animations),
   the vehicles and creatures that no level uses, Jackson's astral sight (no level uses it), the credits.
@@ -66,8 +66,8 @@ change in a later version if the project decides so.
 - **Effects of the Xbox's pixel shaders** are approximated. The bloom and the blur behind the pause menu are
   drawn with the Direct3D 9 (default) and Direct3D 11 renderers, not with OpenGL (on by default; Options → Video
   → Bloom turns them off). The heat haze
-  and distortion of fires, explosions and force fields is not reproduced, and the Reetou's invisibility shows as
-  a see-through sheen.
+  and distortion of fires, explosions and force fields is not reproduced (force fields show the game's Goa'uld
+  shield texture instead), and the Reetou's invisibility shows as a see-through sheen.
 - **The sniper scope's lens** shows the view with Direct3D 9 and Direct3D 11; with OpenGL it is black.
 - **Brightness** applies only in full screen with Direct3D 9 (OldUnreal behaviour); Direct3D 11 applies it in a
   window too.
@@ -85,18 +85,40 @@ change in a later version if the project decides so.
   ([CHEATS.md](CHEATS.md#not-available)).
 - **Internet play** uses OldUnreal's master servers: the Xbox Live sign-in, friends and player lists are not
   available. Everyone must have the same Redial version and the same OldUnreal build.
-- Only one copy of the game runs at a time on a PC (OldUnreal behaviour).
+- **Two copies of the game on one PC**: a second copy started normally closes at once, because UT2004 hands its
+  command line to the copy already running. To run two copies (for example to try co-op alone), start the second
+  one with the `-NewWindow` option: copy the game's shortcut and add ` -NewWindow` at the end of its
+  *Target*.
 - Now and then a squad member still fails to board the Hummvee. The `assemblemembers` console command brings the
   squad back to you.
 - Vehicle physics lose a little speed at very high frame rates (a few percent at 144 fps, about 10 % at 300 fps):
   prefer a frame rate limit of 144 or 240.
 - The Xbox build's checkpoint files (`.sgs`) cannot be loaded.
 
+## Co-op (first version)
+
+- A co-op game is not saved: checkpoints restart the team during the session, but quitting ends it, and a co-op
+  campaign cannot be resumed later yet.
+- After a restart from a checkpoint, a few maps play a dialogue scene again (seen in M12C) or announce an objective
+  that is already done (seen in M10D, after a single-player Retry too).
+- A few texts stay in English in a French or German game, in single player too: the decipher prompt and bar
+  ("Press [E] to start deciphering", "DECIPHERING..."), the "Press [E]" part of some Use prompts, and some
+  checkpoint names.
+- Hosting starts UCC.exe (UT2004's server program) in the background: Windows may ask to let it through its
+  firewall. Allow it for Internet games; a LAN game on one PC works either way. Everyone needs the same Redial
+  version as the host.
+- Players who share one CD key (for example several copies of the game on one PC) cannot be muted separately: a
+  click on one of them mutes the other one, or nobody. A player with his own key is muted on his own.
+
 ## Not yet checked by a person
 
 Automated tests played every story part to its end, and the menus, HUD and main features were checked on
-screen. These have not yet been checked by a person playing V0.1:
+screen. These have not yet been checked by a person playing V0.2:
 
+- co-op with four players, co-op between players on different PCs (the tests by a person ran up to three copies of
+  the game on one PC, on a LAN and on an Internet server), voice chat between two PCs, and most co-op maps from
+  start to end: the automated tests often had to help (invincibility, teleports), so tell us where a co-op game
+  gets stuck;
 - Internet games through the master servers (LAN games were tested), several real players on one server, Team
   DeathMatch from a player's side, a dedicated server on a real Linux machine;
 - brightness in full screen with Direct3D 9, 3D audio (HRTF) by ear, the reverb of caves and halls, the bloom on
@@ -113,7 +135,7 @@ If something goes wrong, see [Troubleshooting](GUIDE.md#troubleshooting) and rep
 
 ## Français
 
-Une liste honnête pour la V0.1, en trois parties : ce que faisait la version de 2005 elle-même et que le portage
+Une liste honnête pour la V0.2, en trois parties : ce que faisait la version de 2005 elle-même et que le portage
 garde volontairement, les limites du portage sur PC, et ce que personne n'a encore vérifié. Les bugs de 2005
 corrigés par le portage et les fonctions restaurées sont dans [CHANGELOG.md](../CHANGELOG.md) (en anglais).
 Comment jouer : [GUIDE.md](GUIDE.md#français).
@@ -128,7 +150,7 @@ des bugs du portage. Certains pourront changer dans une version future si le pro
 - Les missions 1, 3, 5, 6, 8, 9 et 11 ne sont pas dans la version : l'histoire saute d'une mission à l'autre.
 - Beaucoup de répliques enregistrées (interludes, briefings, une fin jamais construite) sont dans les fichiers,
   mais aucun niveau ne les joue.
-- Absents ou jamais terminés : la coopération, l'écran partagé et la page *Edit Game Modes* (les deux boutons sont
+- Absents ou jamais terminés : l'écran partagé et la page *Edit Game Modes* (les deux boutons sont
   masqués),
   les modes multijoueur *System Lord*, *Jaffa! Kree!* et *Enslave* (leur code manque ; *System Lord*, listé en
   2005, est masqué), Thor et les Kull comme personnages multijoueur (pas
@@ -185,7 +207,8 @@ des bugs du portage. Certains pourront changer dans une version future si le pro
 - **Les effets des pixel shaders de la Xbox** sont approchés. Le bloom et le flou derrière le menu pause sont
   dessinés avec les moteurs de rendu Direct3D 9 (par défaut) et Direct3D 11, pas avec OpenGL (activés par
   défaut ; Options → Video → Bloom les désactive). La
-  distorsion de chaleur des feux, explosions et champs de force n'est pas reproduite, et l'invisibilité
+  distorsion de chaleur des feux, explosions et champs de force n'est pas reproduite (les champs de force montrent à
+  la place la texture de bouclier goa'uld du jeu), et l'invisibilité
   des Reetou apparaît comme un reflet transparent.
 - **La lentille de la lunette du fusil de précision** montre l'image avec Direct3D 9 et Direct3D 11 ; avec
   OpenGL, elle est noire.
@@ -207,18 +230,41 @@ des bugs du portage. Certains pourront changer dans une version future si le pro
 - **Le jeu sur Internet** passe par les serveurs maîtres d'OldUnreal : la connexion Xbox Live, les amis et les
   listes de joueurs ne sont pas disponibles. Tout le monde doit avoir la même version de Redial et le même build
   OldUnreal.
-- Une seule copie du jeu peut tourner à la fois sur un PC (comportement d'OldUnreal).
+- **Deux copies du jeu sur un même PC** : une deuxième copie lancée normalement se ferme aussitôt, car UT2004 passe sa
+  ligne de commande à la copie déjà ouverte. Pour lancer deux copies (par exemple pour essayer la coop seul),
+  démarrez la deuxième avec l'option `-NewWindow` : copiez le raccourci du jeu et ajoutez ` -NewWindow` à la fin de
+  sa *Cible*.
 - Il arrive encore qu'un équipier ne monte pas dans le Hummvee. La commande console `assemblemembers` ramène
   l'équipe près de vous.
 - La physique des véhicules perd un peu de vitesse à très haute fréquence d'images (quelques pour cent à
   144 images/s, environ 10 % à 300) : préférez une limite de 144 ou 240.
 - Les fichiers de points de contrôle de la version Xbox (`.sgs`) ne peuvent pas être chargés.
 
+### Coop (première version)
+
+- Une partie en coop n'est pas sauvegardée : les points de sauvegarde font repartir l'équipe pendant la session, mais
+  quitter y met fin, et une campagne en coop ne peut pas encore être reprise plus tard.
+- Après une reprise à un point de sauvegarde, quelques cartes rejouent une scène de dialogue (vu en M12C) ou
+  annoncent de nouveau un objectif déjà atteint (vu en M10D, aussi après Réessayer en solo).
+- Quelques textes restent en anglais dans un jeu en français ou en allemand, en solo aussi : l'invite et la barre
+  de déchiffrage (« Press [E] to start deciphering », « DECIPHERING... »), la partie « Press [E] » de certaines
+  invites d'action, et certains noms de points de sauvegarde.
+- Héberger lance UCC.exe (le programme serveur d'UT2004) en arrière-plan : Windows peut demander de l'autoriser
+  dans son pare-feu. Acceptez pour les parties Internet ; une partie en réseau local sur un seul PC marche dans les
+  deux cas. Tout le monde doit avoir la même version de Redial que l'hôte.
+- Les joueurs qui partagent une même clé CD (par exemple plusieurs copies du jeu sur un PC) ne peuvent pas être
+  coupés séparément : un clic sur l'un d'eux coupe la voix de l'autre, ou ne coupe rien. La voix d'un joueur qui a
+  sa propre clé se coupe bien à part.
+
 ### Pas encore vérifié par une personne
 
 Des tests automatiques ont joué chaque partie de l'histoire jusqu'à sa fin, et les menus, l'interface et les
-principales fonctions ont été vérifiés à l'écran. Personne n'a encore vérifié, en jouant à la V0.1 :
+principales fonctions ont été vérifiés à l'écran. Personne n'a encore vérifié, en jouant à la V0.2 :
 
+- la coop à quatre joueurs, la coop entre joueurs sur des PC différents (les essais faits par une personne ont lancé
+  jusqu'à trois copies du jeu sur un même PC, en réseau local et sur un serveur Internet), le chat vocal entre deux
+  PC, et la plupart des cartes en coop du début à la fin : les tests automatiques ont souvent dû aider
+  (invincibilité, téléportations), alors dites-nous où une partie en coop se bloque ;
 - les parties Internet par les serveurs maîtres (les parties en LAN ont été testées), plusieurs vrais joueurs sur
   un serveur, le Team DeathMatch du côté d'un joueur, un serveur dédié sur une vraie machine Linux ;
 - la luminosité en plein écran avec Direct3D 9, le son 3D (HRTF) à l'oreille, la réverbération des grottes et des

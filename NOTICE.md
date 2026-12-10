@@ -150,6 +150,29 @@ réservées à un usage non commercial (les licences des modèles l'exigent auss
 dans rien de payant. Elles seront retirées sur simple demande. Les modèles eux-mêmes ne sont pas distribués par ce
 projet. Merci à leurs auteurs : BlueAmulet (1x-BC1-smooth2), Kim2091 (4x-UltraSharp) et Helaman (4xNomos8kSC).
 
+## Sending a report
+
+When an install or an update fails, the installer can create a problem report: a zip file on your Desktop with the
+log files (your user name, user folders and computer name hidden) and your PC's details (UT2004 and Windows
+versions, antivirus, free space). Creating it sends nothing. Only if you click *Send the report*, fill in the form
+and tick the consent box, the installer sends that zip, your comment, the contact you give, its version and its
+language over an encrypted connection (HTTPS) to the Stargate Redial server (reports.stargatedatabase.link). The
+server writes no IP address in its logs (it counts sends per connection, in memory only, to limit abuse) and files
+the report in a private place on GitHub that only the Stargate Redial team can read. After 90 days the zip, your
+comment, your contact and your PC's details are deleted and the report is closed. Nothing is ever sent in the
+background.
+
+*En français :* quand une installation ou une mise à jour échoue, l'installeur peut créer un rapport de problème :
+un fichier zip sur votre Bureau avec les journaux (votre nom d'utilisateur, vos dossiers et le nom de votre PC
+masqués) et les informations de votre PC (versions d'UT2004 et de Windows, antivirus, espace libre). Le créer
+n'envoie rien. Seulement si vous cliquez sur *Envoyer le rapport*, remplissez le formulaire et cochez la case
+d'accord, l'installeur envoie ce zip, votre commentaire, le contact que vous indiquez, sa version et sa langue par
+une connexion chiffrée (HTTPS) au serveur de Stargate Redial (reports.stargatedatabase.link). Le serveur n'écrit
+aucune adresse IP dans ses journaux (il compte les envois par connexion, en mémoire seulement, pour limiter les
+abus) et range le rapport dans un espace privé sur GitHub que seule l'équipe Stargate Redial peut lire. Après 90
+jours, le zip, votre commentaire, votre contact et les informations de votre PC sont supprimés et le rapport est
+clos. Rien n'est jamais envoyé en arrière-plan.
+
 ## Licence
 
 The installer and its tools are provided free of charge for non-commercial use, without warranty of any kind.
@@ -157,8 +180,8 @@ They are our own code: the readers of the game's packages, script text, default 
 were written independently from a functional description, and the installer does not download or run any
 third-party GPL tool besides ffmpeg (a separate program, below). The installer window, its starter program
 `Stargate Redial Setup.exe` and its icon are our own work too, and so is the Direct3D 9 effects library
-`d3d9.dll` (anti-aliasing, sharpening, ambient occlusion, per-pixel lighting) that the installer puts in
-UT2004's `System` folder.
+`d3d9.dll` (anti-aliasing, sharpening, ambient occlusion, per-pixel lighting, and the start of the hidden local
+server when you host a game from the menus) that the installer puts in UT2004's `System` folder.
 
 ## Third-party software
 
