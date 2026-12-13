@@ -13,7 +13,7 @@
 
 The unreleased *Stargate SG-1: The Alliance* (an Xbox prototype from December 2005), as a native PC port. It runs
 on the **Unreal Tournament 2004** engine with the OldUnreal patch, so you need UT2004 to play. A [Stargate Redial](https://github.com/Stargate-Redial)
-fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.2.0**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
+fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.2.1**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Apart from its title picture, no game data is included: the installer rebuilds the game on your PC from your
 > own copy of the 2019 release. Fan project, not affiliated with or endorsed by MGM, Perception, JoWooD,
@@ -97,6 +97,18 @@ See [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) and the [CHANGELOG](CHANGELOG.md).
 ## ✨ What Redial brings
 
 A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
+
+**🔧 New in v0.2.1: fixes**
+- The installer's downloads work on every PC again (some fresh Windows PCs stopped at the first download with
+  "CERTIFICATE_VERIFY_FAILED").
+- A clear message, with the link to OldUnreal's full-game installer, when the chosen UT2004 folder holds only the
+  OldUnreal patch.
+- Mission 4 (M04A, Vantage Point 2): the staff-cannon gunners can be sniped from the bunker corridor again, and the
+  cannons and their gunners no longer vanish when the checkpoint is loaded again.
+- Mission 4 (M04A): the Jaffa ambush at the end of the bunker corridor can always be completed; the exit door opens.
+- Online: 0.2.1 and 0.2.0 cannot play together; the official servers move to v0.2.1. If the game does not offer the
+  update, download v0.2.1 from the [Releases page](https://github.com/Stargate-Redial/alliance-redial/releases/latest)
+  and run its **Stargate Redial Setup.exe** over your install (your settings and saves are kept).
 
 **🤝 New in v0.2.0: the co-op update**
 - **Co-op campaign for up to four players** (not in 2005: Perception planned it and left only its unfinished start in
@@ -479,7 +491,7 @@ Made by the **Stargate Database team** · [stargatedatabase.link](https://starga
 
 Le prototype inédit *Stargate SG-1: The Alliance* (version Xbox de décembre 2005), en portage PC natif. Il tourne
 sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous faut donc UT2004 pour jouer. Un projet de fans
-[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.2.0**. Retrouvez la communauté sur
+[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.2.1**. Retrouvez la communauté sur
 [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Hormis son image de titre, aucune donnée du jeu n'est incluse : l'installeur reconstruit le jeu sur votre PC à
@@ -569,6 +581,21 @@ Voir [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md#français) et le [CHANGELOG](CHANGEL
 ### ✨ Ce qu'apporte Redial
 
 Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste complète) :
+
+**🔧 Nouveau dans la v0.2.1 : corrections**
+- Les téléchargements de l'installeur marchent de nouveau sur tous les PC (certains PC sous Windows fraîchement
+  installé s'arrêtaient au premier téléchargement sur « CERTIFICATE_VERIFY_FAILED »).
+- Un message clair, avec le lien de l'installeur complet d'OldUnreal, quand le dossier UT2004 choisi ne contient que
+  le patch OldUnreal.
+- Mission 4 (M04A, Vantage Point 2) : on peut de nouveau abattre au fusil de précision les servants des canons
+  depuis le couloir du bunker, et les canons et leurs servants ne disparaissent plus quand on recharge le point de
+  sauvegarde.
+- Mission 4 (M04A) : l'embuscade des Jaffa au bout du couloir du bunker peut toujours être terminée ; la porte de
+  sortie s'ouvre.
+- En ligne : la 0.2.1 et la 0.2.0 ne peuvent pas jouer ensemble ; les serveurs officiels passent en v0.2.1. Si le jeu
+  ne propose pas la mise à jour, téléchargez la v0.2.1 sur la
+  [page Releases](https://github.com/Stargate-Redial/alliance-redial/releases/latest) et lancez son
+  **Stargate Redial Setup.exe** sur votre installation (vos réglages et vos sauvegardes sont gardés).
 
 **🤝 Nouveau dans la v0.2.0 : la mise à jour coop**
 - **Campagne en coopération jusqu'à quatre joueurs** (pas dans le jeu de 2005 : Perception la prévoyait et n'en a

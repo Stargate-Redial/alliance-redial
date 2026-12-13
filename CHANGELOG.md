@@ -3,6 +3,82 @@
 This port aims to reproduce the 2005 prototype exactly. Everything below is a deliberate, documented difference.
 Each entry says why it exists. No game data is in this repository; all fixes are applied locally by the installer.
 
+## Version 0.2.1: fixes
+
+### Highlights
+
+- **The installer's downloads work on every PC again**: on some freshly installed Windows PCs, the first download
+  (ffmpeg, from GitHub) stopped with "CERTIFICATE_VERIFY_FAILED" and the install could not go on. The installer and
+  the game's update check now carry the root certificates of the authorities GitHub uses, so they no longer depend on
+  Windows having them already. Every download is still checked against its pinned SHA-256.
+- **A clear message when the chosen UT2004 folder holds only the OldUnreal patch**: the installer now says that the
+  folder is the OldUnreal patch without the game, and links OldUnreal's full-game installer, instead of a long list
+  of missing UT2004 files.
+- **Mission 4 (M04A, Vantage Point 2): the staff-cannon gunners can be sniped from the bunker corridor again**, as in
+  2005. The far cannon's gunner could not be hit: UT2004 stopped the shot on the cannon's collision box, which
+  surrounds him. A shot that meets a manned cannon that cannot be damaged now goes on to its gunner, so "Snipe the
+  Jaffa in staff cannons" completes and the corridor's exit door opens after the ambush.
+- **Mission 4 (M04A): the cannons and their gunners no longer vanish when the checkpoint is loaded again.** Retry or
+  Continue at the "Vantage Point 2" checkpoint brought the mission back without them, and the player stayed shut in
+  the corridor. Checkpoints now keep the cannons placed during the mission and seat their gunners again.
+- **Mission 4 (M04A): the Jaffa ambush at the end of the bunker corridor can always be completed; the exit door
+  opens.** One of the three ambush Jaffa could turn suspicious on his way to the corridor and slide out of reach, and
+  the exit door stayed shut. An enemy that turns suspicious in the middle of a move now stops where he is, and goes
+  on with his orders once the suspicion fades.
+- **Online**: 0.2.1 and 0.2.0 cannot play together. Update; the official servers move to v0.2.1. If the game does
+  not offer the update when it starts (the update check of 0.2.0 can fail on the PCs where the installer's downloads
+  failed), download v0.2.1 from the Releases page and run its **Stargate Redial Setup.exe**: it updates your install
+  and keeps your settings and saves.
+
+### En bref (français)
+
+- **Les téléchargements de l'installeur marchent de nouveau sur tous les PC** : sur certains PC sous Windows
+  fraîchement installé, le premier téléchargement (ffmpeg, depuis GitHub) s'arrêtait sur « CERTIFICATE_VERIFY_FAILED »
+  et l'installation ne pouvait pas continuer. L'installeur et la recherche de mises à jour du jeu contiennent
+  maintenant les certificats racines des autorités qu'utilise GitHub et ne dépendent plus de leur présence dans
+  Windows. Chaque téléchargement est toujours vérifié par son empreinte SHA-256.
+- **Un message clair quand le dossier UT2004 choisi ne contient que le patch OldUnreal** : l'installeur dit que le
+  dossier est le patch OldUnreal sans le jeu et donne le lien de l'installeur complet d'OldUnreal, au lieu d'une longue
+  liste de fichiers UT2004 manquants.
+- **Mission 4 (M04A, Vantage Point 2) : on peut de nouveau abattre au fusil de précision les servants des canons
+  depuis le couloir du bunker**, comme en 2005. Le servant du canon éloigné ne pouvait pas être touché : UT2004
+  arrêtait le tir sur la boîte de collision du canon, qui l'entoure. Un tir qui rencontre un canon occupé et
+  indestructible continue maintenant jusqu'à son servant : « Snipe the Jaffa in staff cannons » s'accomplit et la
+  porte de sortie du couloir s'ouvre après l'embuscade.
+- **Mission 4 (M04A) : les canons et leurs servants ne disparaissent plus quand on recharge le point de sauvegarde.**
+  Retry ou Continue au point « Vantage Point 2 » relançait la mission sans eux, et le joueur restait enfermé dans le
+  couloir. Les points de sauvegarde gardent maintenant les canons placés pendant la mission et y réinstallent leurs
+  servants.
+- **Mission 4 (M04A) : l'embuscade des Jaffa au bout du couloir du bunker peut toujours être terminée ; la porte de
+  sortie s'ouvre.** L'un des trois Jaffa de l'embuscade pouvait devenir méfiant en chemin vers le couloir et glisser
+  hors d'atteinte, et la porte de sortie restait fermée. Un ennemi qui devient méfiant au milieu d'un déplacement
+  s'arrête maintenant sur place, puis reprend ses ordres quand le doute est passé.
+- **En ligne** : la 0.2.1 et la 0.2.0 ne peuvent pas jouer ensemble. Mettez à jour ; les serveurs officiels passent
+  en v0.2.1. Si le jeu ne propose pas la mise à jour à son lancement (la recherche de mises à jour de la 0.2.0 peut
+  échouer sur les PC où les téléchargements de l'installeur échouaient), téléchargez la v0.2.1 sur la page Releases
+  et lancez son **Stargate Redial Setup.exe** : il met à jour votre installation et garde vos réglages et vos
+  sauvegardes.
+
+### Details
+
+- **Downloads** (installer: ffmpeg and 7-Zip's 7zr; game launcher: update check, updates, HD textures): the HTTPS
+  connection uses Python's default checks (Windows certificate stores, host name check) plus six public root
+  certificates from Mozilla's list (ISRG Root X1 and X2, USERTrust ECC and RSA, Sectigo Public Server Authentication
+  Root E46 and R46). GitHub's release downloads now chain to ISRG Root X1, which a fresh Windows may not have yet.
+- **UT2004 folder check**: a folder with no `Animations/*.ukx` and no `StaticMeshes/*.usx` is reported as "only the
+  OldUnreal patch"; the list of missing files is still written to the installer's log for problem reports.
+- **Shots through a manned gun emplacement** (fix, port): a hitscan shot that hits a vehicle that cannot be damaged
+  (the M04A staff cannons) goes on along its line and hits the living gunner only where the line crosses him.
+  Damageable vehicles, empty emplacements, projectiles and splash damage are unchanged. In 2005 the same shot reached
+  the gunner through the cannon (PC playthrough of the 2005 build).
+- **Checkpoints and emplacements** (fix, port): a checkpoint records the gun emplacements spawned during the mission
+  and their seated gunners; loading it makes them again and seats each gunner before his script goes on. Saves made
+  with 0.2.0 still load as before.
+- **Enemies that turn suspicious during a move** (fix, port): an enemy that hears a noise in the middle of a scripted
+  or ordered move now stops where he is; UT2004 kept the move's acceleration, so he slid on while standing
+  suspicious. In M04A, one ambush Jaffa slid off the path network and never went back to his script, so the ambush
+  never counted three deaths and the exit door stayed shut. Enemies that go and investigate a noise move as before.
+
 ## Version 0.2.0: the co-op update
 
 ### Highlights
