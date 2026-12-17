@@ -13,7 +13,7 @@
 
 The unreleased *Stargate SG-1: The Alliance* (an Xbox prototype from December 2005), as a native PC port. It runs
 on the **Unreal Tournament 2004** engine with the OldUnreal patch, so you need UT2004 to play. A [Stargate Redial](https://github.com/Stargate-Redial)
-fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.2.1**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
+fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.2.2**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Apart from its title picture, no game data is included: the installer rebuilds the game on your PC from your
 > own copy of the 2019 release. Fan project, not affiliated with or endorsed by MGM, Perception, JoWooD,
@@ -97,6 +97,17 @@ See [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) and the [CHANGELOG](CHANGELOG.md).
 ## ✨ What Redial brings
 
 A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
+
+**🔧 New in v0.2.2: fixes**
+- Mission 10 (M10D): the mine entrance doors open after the Goa'uld's death again, even when the mine-entrance cutscene was skipped.
+- New: the DHD lights up as it dials, one key per chevron, then the red dome at the lock (every mode, online too).
+- Players who join a network game get the bloom, emissive glow, scope depth of field and pause blur; the bloom is cheaper for everyone.
+- Multiplayer: picking up a weapon you already hold tops up its ammo instead of giving you a second copy.
+- Online: everyone hears the DHD, the chevrons, the kawoosh and the open gate; enemy shots are drawn once.
+- AI gunfire (enemies, squadmates, bots) is heard across a fight.
+- Online: the closed OpenSpy master server is no longer listed.
+- Discord now shows "Stargate SG-1 The Alliance" while you play (menus, campaign mission, co-op, multiplayer) instead of Unreal Tournament 2004. To turn it off: `DiscordPresence=False` under `[SGRedial.Launcher]` in `SGAlliance\System\SGAlliance.ini`.
+- Online: 0.2.2 and 0.2.1 cannot play together; the official servers move to v0.2.2. If the game does not offer the update, download v0.2.2 from the [Releases page](https://github.com/Stargate-Redial/alliance-redial/releases/latest) and run its **Stargate Redial Setup.exe** over your install (your settings and saves are kept).
 
 **🔧 New in v0.2.1: fixes**
 - The installer's downloads work on every PC again (some fresh Windows PCs stopped at the first download with
@@ -311,6 +322,9 @@ A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
   one click shows the briefing and Start launches the mission.
 - Pausing also pauses dialogue and music, and the campaign's one-weapon-per-slot rule works again.
 - Its own name and icon in the Windows taskbar, with desktop and Start menu shortcuts.
+- Discord shows "Stargate SG-1 The Alliance" while you play (menus, campaign mission, co-op, multiplayer), not
+  Unreal Tournament 2004. To turn it off, add `DiscordPresence=False` under `[SGRedial.Launcher]` in
+  `SGAlliance\System\SGAlliance.ini`.
 
 **🌐 Online**
 - **Official servers online 24/7** (Deathmatch, Team Deathmatch, Last Man Standing), with bots so there is always
@@ -491,7 +505,7 @@ Made by the **Stargate Database team** · [stargatedatabase.link](https://starga
 
 Le prototype inédit *Stargate SG-1: The Alliance* (version Xbox de décembre 2005), en portage PC natif. Il tourne
 sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous faut donc UT2004 pour jouer. Un projet de fans
-[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.2.1**. Retrouvez la communauté sur
+[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.2.2**. Retrouvez la communauté sur
 [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Hormis son image de titre, aucune donnée du jeu n'est incluse : l'installeur reconstruit le jeu sur votre PC à
@@ -581,6 +595,17 @@ Voir [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md#français) et le [CHANGELOG](CHANGEL
 ### ✨ Ce qu'apporte Redial
 
 Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste complète) :
+
+**🔧 Nouveau dans la v0.2.2 : corrections**
+- Mission 10 (M10D) : les portes de l'entrée de la mine s'ouvrent de nouveau après la mort du Goa'uld, même si l'on a passé la cinématique de l'entrée de la mine.
+- Nouveau : le DHD s'allume pendant la composition, une touche par chevron, puis le dôme rouge au verrouillage (tous les modes, en ligne aussi).
+- Les joueurs qui rejoignent une partie en réseau ont le bloom, la lueur émissive, la profondeur de champ de la lunette et le flou de la pause ; le bloom est plus léger pour tous.
+- Multijoueur : ramasser une arme que vous avez déjà recharge ses munitions au lieu de vous en donner une seconde.
+- En ligne : tout le monde entend le DHD, les chevrons, le kawoosh et la porte ouverte ; les tirs ennemis ne sont plus dessinés deux fois.
+- Les tirs de l'IA (ennemis, équipiers, bots) s'entendent dans tout le combat.
+- En ligne : le serveur maître OpenSpy, fermé, n'est plus listé.
+- Discord affiche désormais « Stargate SG-1 The Alliance » pendant que vous jouez (menus, mission de la campagne, coop, multijoueur) au lieu d'Unreal Tournament 2004. Pour le désactiver : `DiscordPresence=False` sous `[SGRedial.Launcher]` dans `SGAlliance\System\SGAlliance.ini`.
+- En ligne : la 0.2.2 et la 0.2.1 ne peuvent pas jouer ensemble ; les serveurs officiels passent en v0.2.2. Si le jeu ne propose pas la mise à jour, téléchargez la v0.2.2 sur la [page Releases](https://github.com/Stargate-Redial/alliance-redial/releases/latest) et lancez son **Stargate Redial Setup.exe** sur votre installation (vos réglages et vos sauvegardes sont gardés).
 
 **🔧 Nouveau dans la v0.2.1 : corrections**
 - Les téléchargements de l'installeur marchent de nouveau sur tous les PC (certains PC sous Windows fraîchement
@@ -824,6 +849,9 @@ Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste 
 - La pause arrête aussi les dialogues et la musique, et la règle d'une arme par emplacement de la campagne fonctionne de
   nouveau.
 - Son propre nom et sa propre icône dans la barre des tâches, avec des raccourcis sur le bureau et dans le menu Démarrer.
+- Discord affiche « Stargate SG-1 The Alliance » pendant que vous jouez (menus, mission de la campagne, coop,
+  multijoueur), et non plus Unreal Tournament 2004. Pour le désactiver, ajoutez `DiscordPresence=False` sous
+  `[SGRedial.Launcher]` dans `SGAlliance\System\SGAlliance.ini`.
 
 **🌐 En ligne**
 - **Des serveurs officiels en ligne 24 h/24** (Deathmatch, Team Deathmatch, Last Man Standing), avec des bots pour
