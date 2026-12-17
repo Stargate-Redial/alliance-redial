@@ -13,7 +13,7 @@
 
 The unreleased *Stargate SG-1: The Alliance* (an Xbox prototype from December 2005), as a native PC port. It runs
 on the **Unreal Tournament 2004** engine with the OldUnreal patch, so you need UT2004 to play. A [Stargate Redial](https://github.com/Stargate-Redial)
-fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.2.2**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
+fan project by the [Stargate Database](https://stargatedatabase.link/en/) team. Current release: **V0.2.3**. Join the community on [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Apart from its title picture, no game data is included: the installer rebuilds the game on your PC from your
 > own copy of the 2019 release. Fan project, not affiliated with or endorsed by MGM, Perception, JoWooD,
@@ -97,6 +97,10 @@ See [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) and the [CHANGELOG](CHANGELOG.md).
 ## ✨ What Redial brings
 
 A few highlights (the [CHANGELOG](CHANGELOG.md) has the full list):
+
+**🔧 New in v0.2.3: fixes**
+- Tok'ra base (mission 13, part 3, M13C): the Jaffa behind the crystal wall could miss Jacob's signal, leaving the wall closed and Jacob waiting; fixed.
+- Online: 0.2.3 and 0.2.2 cannot play together; the official servers move to v0.2.3. If the game does not offer the update, download v0.2.3 from the [Releases page](https://github.com/Stargate-Redial/alliance-redial/releases/latest) and run its **Stargate Redial Setup.exe** over your install (your settings and saves are kept).
 
 **🔧 New in v0.2.2: fixes**
 - Mission 10 (M10D): the mine entrance doors open after the Goa'uld's death again, even when the mine-entrance cutscene was skipped.
@@ -505,7 +509,7 @@ Made by the **Stargate Database team** · [stargatedatabase.link](https://starga
 
 Le prototype inédit *Stargate SG-1: The Alliance* (version Xbox de décembre 2005), en portage PC natif. Il tourne
 sur le moteur d'**Unreal Tournament 2004** avec le patch OldUnreal : il vous faut donc UT2004 pour jouer. Un projet de fans
-[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.2.2**. Retrouvez la communauté sur
+[Stargate Redial](https://github.com/Stargate-Redial) par l'équipe [Stargate Database](https://stargatedatabase.link/fr/). Version actuelle : **V0.2.3**. Retrouvez la communauté sur
 [Discord](https://discord.gg/SgHPP4mZyB).
 
 > Hormis son image de titre, aucune donnée du jeu n'est incluse : l'installeur reconstruit le jeu sur votre PC à
@@ -595,6 +599,10 @@ Voir [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md#français) et le [CHANGELOG](CHANGEL
 ### ✨ Ce qu'apporte Redial
 
 Quelques points forts (le [CHANGELOG](CHANGELOG.md), en anglais, donne la liste complète) :
+
+**🔧 Nouveau dans la v0.2.3 : corrections**
+- Base Tok'ra (mission 13, partie 3, M13C) : le Jaffa derrière le mur de cristal pouvait manquer le signal de Jacob, et le mur restait fermé pendant que Jacob attendait ; corrigé.
+- En ligne : la 0.2.3 et la 0.2.2 ne peuvent pas jouer ensemble ; les serveurs officiels passent en v0.2.3. Si le jeu ne propose pas la mise à jour, téléchargez la v0.2.3 sur la [page Releases](https://github.com/Stargate-Redial/alliance-redial/releases/latest) et lancez son **Stargate Redial Setup.exe** sur votre installation (vos réglages et vos sauvegardes sont gardés).
 
 **🔧 Nouveau dans la v0.2.2 : corrections**
 - Mission 10 (M10D) : les portes de l'entrée de la mine s'ouvrent de nouveau après la mort du Goa'uld, même si l'on a passé la cinématique de l'entrée de la mine.

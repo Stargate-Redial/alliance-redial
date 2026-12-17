@@ -3,6 +3,22 @@
 This port aims to reproduce the 2005 prototype exactly. Everything below is a deliberate, documented difference.
 Each entry says why it exists. No game data is in this repository; all fixes are applied locally by the installer.
 
+## Version 0.2.3: fixes
+
+### Highlights
+
+- **Tok'ra base (mission 13, part 3, M13C): the crystal wall opens and Jacob moves on.** The Jaffa behind the crystal wall could miss Jacob's signal (for example when he had just heard shots during the dialogue): the wall stayed closed, Jacob kept waiting and the mission could not go on. The Jaffa now always gets the signal, shoots the wall open, and Jacob leads on.
+- **Online**: 0.2.3 and 0.2.2 cannot play together. Update; the official servers move to v0.2.3. If the game does not offer the update when it starts, download v0.2.3 from the Releases page and run its **Stargate Redial Setup.exe**: it updates your install and keeps your settings and saves.
+
+### En bref (français)
+
+- **Base Tok'ra (mission 13, partie 3, M13C) : le mur de cristal s'ouvre et Jacob repart.** Le Jaffa derrière le mur de cristal pouvait manquer le signal de Jacob (par exemple s'il venait d'entendre des tirs pendant le dialogue) : le mur restait fermé, Jacob attendait et la mission ne pouvait plus continuer. Le Jaffa reçoit maintenant toujours le signal, ouvre le mur à coups de feu, et Jacob reprend la route.
+- **En ligne** : la 0.2.3 et la 0.2.2 ne peuvent pas jouer ensemble. Mettez à jour ; les serveurs officiels passent en v0.2.3. Si le jeu ne propose pas la mise à jour à son lancement, téléchargez la v0.2.3 sur la page Releases et lancez son **Stargate Redial Setup.exe** : il met à jour votre installation et garde vos réglages et vos sauvegardes.
+
+### Details
+
+- **M13C crystal wall and Jacob** (change, not in 2005): at the first encounter, Jacob's script (`M13c_Jacob_Script02`) sends `M13c_First_Encounter_GO`, which the Jaffa behind the crystal wall (`M13c_First_Encounter_Medium_Script`, stays on his script) waits for before he shoots the wall open (`M13c_Break_Through_Door`), which Jacob waits for in turn. Both were plain waits: an event that arrives while the waiting character is suspicious (it heard SG-1, Jacob or gunfire) was lost, and when the Jaffa went back to his script he waited again for good. A new server-side helper (`SGTokraWaitsFix`, M13C only) makes these two waits check the level's recent events, as the map's other waits already do, so a signal sent during the suspicion is still seen. The Jaffa still shoots the wall open from his own script. Single player and co-op.
+
 ## Version 0.2.2: fixes
 
 ### Highlights
